@@ -2,7 +2,7 @@
 
 > **[Tiếng Việt bên dưới / Vietnamese below](#tiếng-việt)**
 
-This repository holds the website (yana.vutam.link) and the local web app of the Yana ecosystem. The runtime (`yana-rt`), rules,
+This repository holds the website (yana.horonomos.com) and the local web app of the Yana ecosystem. The runtime (`yana-rt`), rules,
 hooks, agents and skills live in [Yana-AI](https://github.com/Horonomos-laps/Yana-AI); read its
 [CONTRIBUTING.md](https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md) for anything about those. The desktop apps are in
 [Yana-studio](https://github.com/Horonomos-laps/Yana-studio).
@@ -107,7 +107,7 @@ Contributions are licensed under Apache-2.0, the license of this repository. Kee
 
 ## Tiếng Việt
 
-Repo này chứa website (yana.vutam.link) và web app chạy cục bộ. Runtime, rule, hook, agent, skill nằm ở [Yana-AI](https://github.com/Horonomos-laps/Yana-AI); app desktop ở [Yana-studio](https://github.com/Horonomos-laps/Yana-studio). Mọi người tham gia tuân theo [Quy tắc ứng xử](CODE_OF_CONDUCT.md); lỗ hổng bảo mật gửi theo [SECURITY.md](SECURITY.md), không mở issue công khai.
+Repo này chứa website (yana.horonomos.com) và web app chạy cục bộ. Runtime, rule, hook, agent, skill nằm ở [Yana-AI](https://github.com/Horonomos-laps/Yana-AI); app desktop ở [Yana-studio](https://github.com/Horonomos-laps/Yana-studio). Mọi người tham gia tuân theo [Quy tắc ứng xử](CODE_OF_CONDUCT.md); lỗ hổng bảo mật gửi theo [SECURITY.md](SECURITY.md), không mở issue công khai.
 
 **Nguyên tắc:** chỉ dùng dữ liệu thật; mã hoá key khi lưu và không đưa key vào URL; server chỉ bind loopback; mọi route ngoài `/health`, `/login.html`, `/api/auth/*` nằm sau cổng đăng nhập.
 

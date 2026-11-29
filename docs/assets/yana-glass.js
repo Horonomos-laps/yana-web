@@ -1,5 +1,5 @@
 /*
- * Liquid glass surfaces for yana.vutam.link (test copy). Marks the surfaces that wear the glass
+ * Liquid glass surfaces for yana.horonomos.com (test copy). Marks the surfaces that wear the glass
  * look from yana-glass.css. The earlier version also gave each one an SVG refraction filter as
  * its backdrop-filter; measured on 19/10/2026 that took scrolling to 100% GPU, so the look is
  * now drawn without any backdrop filter (see yana-glass.css).

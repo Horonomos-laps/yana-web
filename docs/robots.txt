@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yana.vutam.link/sitemap.xml
+Sitemap: https://yana.horonomos.com/sitemap.xml

@@ -30,7 +30,7 @@
   <a href="#screens">Screens</a> ·
   <a href="#security">Security</a> ·
   <a href="#robot-bridge">Robot bridge</a> ·
-  <a href="https://yana.vutam.link">Website</a>
+  <a href="https://yana.horonomos.com">Website</a>
 </p>
 
 <p align="center">

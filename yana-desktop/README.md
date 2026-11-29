@@ -1,3 +1,8 @@
+> [!WARNING]
+> This Electron shell is retired and is not released. The current apps are in
+> [Yana-studio](https://github.com/Horonomos-laps/Yana-studio). Its packaging settings still expect
+> paths from the old Yana-AI layout.
+
 <p align="center">
   <h1 align="center">🖥️ Yana AI — Desktop</h1>
 </p>
@@ -24,7 +29,7 @@ the web app **is** the desktop app.
 node --version            # Node.js 24+
 cd ../yana-web && npm ci && npm run build:desktop
 cd ../.. && cargo build --release --features cli,pty-bridge --bin yana-rt --bin pty_bridge
-cd tools/yana-desktop && npm ci
+cd yana-desktop && npm ci
 npm start
 ```
 
@@ -111,4 +116,4 @@ a failure rather than a silent skip.
 
 ---
 
-Part of [Yana AI](../../README.md) · Apache 2.0
+Part of [Yana AI](../README.md) · Apache 2.0

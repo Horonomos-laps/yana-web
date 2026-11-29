@@ -44,7 +44,7 @@
             </svg>
             Download Whitepaper (PDF)
           </a>
-          <span style="font-size:0.85rem;color:var(--wp-text-dim);">The PDF is the November 16 edition · 23 pages (2.7 MB)</span>
+          <span style="font-size:0.85rem;color:var(--wp-text-dim);">PDF: November 28 edition · 23 pages (2.7 MB)</span>
         </div>
         <div class="wp-lang-nav">
           <a href="whitepaper.html">Tiếng Việt</a>
@@ -182,7 +182,7 @@
 <div class="wp-prose">
 <ul>
 <li><strong>Agent Hosts (Adapters):</strong> Interceptors for Claude Code (full tool-call interception at runtime), Codex (project-scoped hooks), Cursor (shell filtering), and Antigravity.</li>
-<li><strong>Three repositories (since November 2026):</strong> <strong>Yana-AI</strong> holds the <code>yana-rt</code> runtime, the governance layer, the <code>yana-ai</code> CLI (Python), and the knowledge layer. <strong>Yana-studio</strong> holds the Yana macOS app (SwiftUI), Yana Studio (Electron), and Yana IDE (a Code-OSS customization). <strong>yana-web</strong> holds the yana.horonomos.com website and the local web app (chat, missions, an AES-256-GCM encrypted API-key vault).</li>
+<li><strong>Three repositories (since November 2026):</strong> <strong>Yana-AI</strong> holds the <code>yana-rt</code> runtime, the governance layer, the <code>yana-ai</code> CLI (Python), and the knowledge layer. <strong>Yana-studio</strong> holds the Yana macOS app (SwiftUI), Yana Studio (Electron), and Yana IDE (a Code-OSS customization). <strong>yana-web</strong> holds the yana.horonomos.com website and the local web app (chat, projects, an AES-256-GCM encrypted API-key vault).</li>
 <li><strong>Governance (core/):</strong> The <code>yana-rt</code> runtime (Rust) delivers 43 subcommands with no Python dependency and a native MCP server with 16 tools; <code>core-lock.json</code> pins SHA-256 hashes for about 290 core files; in-session human approval gates; the <code>authority verify</code> command checks that every execution traces back to an allow decision; and <strong>Giám Thị (Supervisor)</strong>, an out-of-band daemon on OS schedulers (launchd, systemd) outside the AI process, locking execution on state divergence. Giám Thị is opt-in and is never installed without explicit consent.</li>
 <li><strong>Knowledge Layer (core/):</strong> 100 role agents, 2,036 operational skills, 170 slash commands, 71 behavioral rules, and 66 pre/post-tool hooks (counted by <code>core/scripts/check_counts.py</code>, enforced in CI). Knowledge educates; it never confers execution authority.</li>
 <li><strong>Model Engine:</strong> A unified router declaring 32 providers: 24 cloud APIs (Anthropic, OpenAI, Gemini, Groq, DeepSeek, OpenRouter, xAI, Novita, NVIDIA, MiniMax, GLM, Hugging Face, Kimi, Mistral, Together, Fireworks, DeepInfra, Cerebras, SambaNova, Perplexity, Qwen, Cohere, AI21, ERNIE) and 8 local runtimes or routers (Ollama, LM Studio, llama.cpp, TurboFieldfare, AirLLM, vLLM, Jan, 9Router). The 13 providers added in 1.5.5 run on the OpenAI-compatible adapter and have not been called with real keys.</li>
@@ -269,7 +269,7 @@
 <tr><td><strong>Giám Thị (Supervisor)</strong></td><td>Out-of-band daemon on a 6-hour OS schedule; locks system commands if control files deviate from signed hashes. Opt-in.</td><td><span class="wp-badge-status wp-badge-status--prod">Production (Active)</span></td></tr>
 <tr><td><strong>Adapters</strong></td><td>Claude Code, Codex, Cursor, Antigravity. Execution enforcement varies across host hooks.</td><td><span class="wp-badge-status wp-badge-status--pre">Host-dependent</span></td></tr>
 <tr><td><strong>Knowledge Layer</strong></td><td>Role agents, skills, slash commands, and behavioral rules instructing agent conduct.</td><td><span class="wp-badge-status wp-badge-status--prod">Production</span></td></tr>
-<tr><td><strong>Website and web app (yana-web)</strong></td><td>The yana.horonomos.com website and a local web app: chat with up to 6 providers, missions, an AES-256-GCM encrypted API-key vault.</td><td><span class="wp-badge-status wp-badge-status--prod">Active</span></td></tr>
+<tr><td><strong>Website and web app (yana-web)</strong></td><td>The yana.horonomos.com website and a local web app: chat with 18 providers, projects, an AES-256-GCM encrypted API-key vault.</td><td><span class="wp-badge-status wp-badge-status--prod">Active</span></td></tr>
 <tr><td><strong>Yana OS</strong></td><td>Local agent management: identities, autonomy boundaries, execution quotas, process isolation.</td><td><span class="wp-badge-status wp-badge-status--dev">In Development</span></td></tr>
 <tr><td><strong>Wheelbot</strong></td><td>Voice-controlled ESP32-S3 robotics platform in a dedicated repository.</td><td><span class="wp-badge-status wp-badge-status--exp">Experimental</span></td></tr>
 </tbody>
@@ -439,7 +439,7 @@
 <p><strong>Corrections relative to the October 26, 2026 edition:</strong></p>
 <ul>
 <li>Agent count: the first edition said 60 (the number of top-level entries in <code>core/agents</code>); the correct figure per <code>check_counts.py</code> is 100.</li>
-<li>November 28 revision: cover and sections 3, 4.1, 5, 7, 8 and 9 updated. Section 4.2 keeps its earlier run. The PDF is still the November 16 edition.</li>
+<li>November 28 revision: cover and sections 3, 4.1, 5, 7, 8 and 9 updated. Section 4.2 keeps its earlier run. The PDF was rebuilt on November 29.</li>
 <li>Section 6 was re-measured on November 28 for <code>yana-rt</code> 1.5.6 (main table); the 1.5.4 figures are given in the comparison paragraph.</li>
 <li>Section 6 was re-measured on November 16 for <code>yana-rt</code> 1.5.4 (main table) with the same interleaved method; the November 15 measurements for 1.5.1 and 1.5.2 are kept below it.</li>
 <li>Section 6 was fully re-measured on November 15 with an interleaved method: skills scan 14.5× (the first edition said 15.4×), <code>doctor</code> 1.4× (the first edition said 2.9×), binary 22.9 MiB (the first edition said 18.2 MiB). Rust scanned 1,791 files and Python 1,795 files, not the entire skill set.</li>

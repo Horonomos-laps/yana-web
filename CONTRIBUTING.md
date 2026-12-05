@@ -101,7 +101,7 @@ One topic per PR, from the latest `main`. Several people or agents at once: one 
 
 ## License
 
-Contributions are licensed under Apache-2.0, the license of this repository. Keep attribution for adapted code.
+Contributions are licensed under GPL-3.0-only, the license of this repository. Keep attribution for adapted code.
 
 ---
 
@@ -117,4 +117,4 @@ Repo này chứa website (yana.horonomos.com) và web app chạy cục bộ. Run
 
 **Chấp nhận:** sửa lỗi kèm test; adapter/connector mới kèm test; màn hình mới dùng endpoint thật. **Không chấp nhận:** dữ liệu mẫu, key trong URL/localStorage/log, credential thật trong test. Làm yếu auth, rate limit, CSP; đổi `vercel.json`, `wrangler.jsonc`, `worker.js`; hoặc thay đổi chạm 5+ file thì thảo luận trước.
 
-Commit theo `type(scope): mô tả ngắn`, mỗi PR một chủ đề. Đóng góp được cấp phép Apache-2.0, giấy phép của repo này.
+Commit theo `type(scope): mô tả ngắn`, mỗi PR một chủ đề. Đóng góp được cấp phép GPL-3.0-only, giấy phép của repo này.

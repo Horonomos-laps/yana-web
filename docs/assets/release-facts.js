@@ -8,6 +8,7 @@
   var RT_API = 'https://crates.io/api/v1/crates/yana-rt';
   var PYPI_API = 'https://pypi.org/pypi/yana-ai/json';
   var APP_TAG = /^app-v(\d+\.\d+\.\d+)$/;
+  var WIN_TAG = /^win-v(\d+\.\d+\.\d+)$/;
   var VERSION = /^\d+\.\d+\.\d+$/;
   var DIGEST = /^sha256:([0-9a-f]{64})$/;
   var TIMEOUT_MS = 8000; // a stalled API must not leave "checking" on the page forever
@@ -40,6 +41,32 @@
         zipUrl: zip ? zip.browser_download_url : '',
         notesUrl: REPO + '/tag/' + release.tag_name,
         size: Math.round(dmg.size / 1e6) + ' MB',
+        sha256: digest ? digest[1] : ''
+      };
+    }
+    return null;
+  }
+
+  // The Windows edition has its own releases (win-v<version>) with one .zip. It is built together with the Mac app and
+  // carries the same number, but this block only ever reads win-v releases.
+  function windowsFacts(releases) {
+    if (!Array.isArray(releases)) return null;
+    for (var i = 0; i < releases.length; i += 1) {
+      var release = releases[i];
+      var tag = WIN_TAG.exec(release.tag_name || '');
+      if (!tag || release.draft || release.prerelease) continue;
+      var zip = (release.assets || []).filter(function (asset) {
+        var prefix = REPO + '/download/' + release.tag_name + '/';
+        return /-win-x64\.zip$/.test(asset.name) && asset.browser_download_url.indexOf(prefix) === 0;
+      })[0];
+      if (!zip) continue;
+      var digest = DIGEST.exec(zip.digest || '');
+      return {
+        version: tag[1],
+        publishedAt: release.published_at,
+        zipUrl: zip.browser_download_url,
+        notesUrl: REPO + '/tag/' + release.tag_name,
+        size: Math.round(zip.size / 1e6) + ' MB',
         sha256: digest ? digest[1] : ''
       };
     }
@@ -82,12 +109,31 @@
     });
   }
 
+  var cache = {};
+
+  // One request per address, shared by every block on the page (the API allows few unauthenticated calls).
   function getJson(url) {
+    if (!cache[url]) cache[url] = fetchJson(url);
+    return cache[url];
+  }
+
+  function fetchJson(url) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
     return fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .finally(function () { clearTimeout(timer); });
+  }
+
+  function showWindows(facts) {
+    setText('[data-win-version]', facts.version);
+    setText('[data-win-size]', facts.size);
+    each('[data-win-zip]', function (el) { el.href = facts.zipUrl; });
+    each('[data-win-notes]', function (el) { el.href = facts.notesUrl; });
+    each('[data-win-sha]', function (el) { el.textContent = facts.sha256 || el.getAttribute('data-sha-missing') || ''; });
+    // A real release exists: show the download, hide the "coming soon" notice.
+    each('[data-win-soon]', function (el) { el.hidden = true; });
+    each('[data-win-ready]', function (el) { el.hidden = false; });
   }
 
   function load(key, selector, url, apply) {
@@ -104,6 +150,11 @@
       if (!facts) throw new Error('no installable app release');
       showApp(facts);
     });
+    load('win', '[data-win-version]', APP_API, function (list) {
+      var facts = windowsFacts(list);
+      if (!facts) throw new Error('no Windows release yet');
+      showWindows(facts);
+    });
     load('rt', '[data-ver-num="rt"]', RT_API, function (data) {
       showVersion('rt', data.crate.max_stable_version, data.crate.updated_at);
     });
@@ -113,6 +164,6 @@
     });
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { appFacts: appFacts, start: start };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { appFacts: appFacts, windowsFacts: windowsFacts, start: start };
   else start();
 })();

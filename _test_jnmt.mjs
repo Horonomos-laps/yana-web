@@ -17,7 +17,7 @@ async function call(body, { method = "POST", origin = "https://horonomos.com", a
   await handler({ method, headers: { origin, host: "horonomos.com", "x-forwarded-for": address }, body }, res);
   return res.code;
 }
-const good = { message: "질문 있어요", elapsed: 9000 };
+const good = { message: "질문 있어요", replyLang: "vi", elapsed: 9000 };
 
 // boundaries
 for (const bad of [null, "", [], {}, { message: "" }, { message: "   " }, { message: 5 },
@@ -25,6 +25,7 @@ for (const bad of [null, "", [], {}, { message: "" }, { message: "   " }, { mess
 assert.equal(parse({ message: "a".repeat(2000) }).message.length, 2000);
 assert.equal(parse({ message: "a\x00b\nc" }).message, "a b\nc");
 assert.equal(parse({ message: "x", name: "a\r\nBcc: z" }).name, "a  Bcc: z");
+assert.equal(parse({ message: "x", replyLang: "__proto__" }).replyLang, "ko");
 
 delete process.env.RESEND_API_KEY;
 assert.equal(await call(good), 503, "unconfigured mail must not look sent");
@@ -40,7 +41,7 @@ assert.equal(sent.length, 0, "bots must not reach the mailbox");
 
 assert.equal(await call(good), 200);
 assert.deepEqual(sent[0].body.to, ["owner@example.invalid"]);
-assert.match(sent[0].body.text, /질문 있어요/);
+assert.match(sent[0].body.text, /Tiếng Việt[\s\S]*질문 있어요/);
 
 mailStatus = 500;
 assert.equal(await call(good), 502);
@@ -65,13 +66,20 @@ sent = [];
 assert.equal(await call({ ...good, contact: "a@b.kr\r\nBcc: z@z.zz" }), 200);
 assert.equal("reply_to" in sent[0].body, false, "a header injection attempt is not an address");
 
-// the page is Korean only: no language switch, no other language's text, and the fonts it no longer needs are gone
+// every language has every text, and the page asks only for keys that exist
+const window = {};
+new Function("window", read("./docs/jnmt/i18n.js"))(window);
 const html = read("./docs/jnmt/index.html");
-assert.ok(!/data-lang|replyLang|i18n/.test(html), "no language machinery left in the page");
-assert.match(html, /<html lang="ko">/);
-for (const gone of ["./docs/jnmt/i18n.js", "./docs/jnmt/assets/noto-sans-khmer-khmer-400-normal.woff2"]) {
-  assert.throws(() => readFileSync(new URL(gone, import.meta.url)), gone + " must be removed");
-}
+const keys = Object.keys(window.JNMT_TEXT.ko).sort();
+const buttons = [...html.matchAll(/data-lang="(\w+)"/g)].map((m) => m[1]);
+assert.deepEqual(buttons.sort(), Object.keys(window.JNMT_TEXT).sort());
+for (const texts of Object.values(window.JNMT_TEXT)) assert.deepEqual(Object.keys(texts).sort(), keys);
+for (const [, key] of html.matchAll(/data-i18n="(\w+)"/g)) assert.ok(keys.includes(key), key);
+
+// the page offers Korean and Vietnamese only
+assert.deepEqual(Object.keys(window.JNMT_TEXT).sort(), ["ko", "vi"]);
+assert.equal(parse({ message: "x", replyLang: "ru" }).replyLang, "ko", "a removed language falls back to Korean");
+assert.equal(parse({ message: "x", replyLang: "vi" }).replyLang, "vi");
 
 // the printed address stays on horonomos.com; everything else still moves on
 const source = JSON.parse(read("./docs/vercel.json")).redirects[0].source;

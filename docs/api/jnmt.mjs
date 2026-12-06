@@ -4,7 +4,7 @@
 
 const LIMITS = { name: 60, klass: 30, contact: 100, message: 2000 };
 const EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
-const REPLY_LANGS = { ko: "한국어", en: "English", vi: "Tiếng Việt", ru: "Русский", mn: "Монгол", si: "සිංහල", km: "ខ្មែរ", uz: "Oʻzbek" };
+const REPLY_LANGS = { ko: "한국어", en: "English", vi: "Tiếng Việt" };
 const MIN_FILL_MS = 3000; // a person cannot read and fill the form faster
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 60; // a whole class may share the school's one address

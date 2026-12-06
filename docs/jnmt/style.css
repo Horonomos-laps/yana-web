@@ -1,8 +1,4 @@
 /* Colours come from the book cover. This page is separate from the rest of the site. */
-@font-face { font-family: "JNMT Sinhala"; font-weight: 400; font-display: swap; src: url("/jnmt/assets/noto-sans-sinhala-sinhala-400-normal.woff2") format("woff2"); unicode-range: U+0D80-0DFF, U+200C-200D; }
-@font-face { font-family: "JNMT Sinhala"; font-weight: 700; font-display: swap; src: url("/jnmt/assets/noto-sans-sinhala-sinhala-700-normal.woff2") format("woff2"); unicode-range: U+0D80-0DFF, U+200C-200D; }
-@font-face { font-family: "JNMT Khmer"; font-weight: 400; font-display: swap; src: url("/jnmt/assets/noto-sans-khmer-khmer-400-normal.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF; }
-@font-face { font-family: "JNMT Khmer"; font-weight: 700; font-display: swap; src: url("/jnmt/assets/noto-sans-khmer-khmer-700-normal.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF; }
 
 :root {
   --navy: #1b3a6b;
@@ -19,13 +15,13 @@ body {
   min-height: 100vh;
   background: linear-gradient(#a4cff2 0, #deeefb 360px, #fff 760px) no-repeat #fff;
   color: var(--navy);
-  font: 400 1.0625rem/1.65 "JNMT Sinhala", "JNMT Khmer", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  font: 400 1.0625rem/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 main { max-width: 34rem; margin: 0 auto; padding: 12px 16px calc(40px + env(safe-area-inset-bottom)); }
 
-.langs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.langs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .langs button { min-height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--blue); font: 700 0.875rem/1.3 inherit; font-family: inherit; }
 .langs button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 
@@ -62,7 +58,7 @@ html { scroll-behavior: smooth; }
 .contact h2 { margin: 0 0 4px; font-size: 1.125rem; }
 .contact a { display: block; padding: 10px 0; color: var(--blue); font-weight: 700; }
 /* The site stylesheets above restyle body; take back the book's sky and fonts. */
-body.sakura-site { background: linear-gradient(#a4cff2 0, #deeefb 420px, #fff 820px) no-repeat #fff; color: var(--navy); font-family: "JNMT Sinhala", "JNMT Khmer", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; }
+body.sakura-site { background: linear-gradient(#a4cff2 0, #deeefb 420px, #fff 820px) no-repeat #fff; color: var(--navy); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; }
 body.sakura-site h1, body.sakura-site h2 { color: var(--navy); font-family: inherit; }
 html body.sakura-site { background: linear-gradient(#a4cff2 0, #deeefb 480px, #fff 900px) no-repeat #fff !important; }
 html body.sakura-site main h1, html body.sakura-site main h1 span, html body.sakura-site main h2 { color: var(--navy) !important; }

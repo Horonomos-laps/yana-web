@@ -57,7 +57,7 @@
       "infra-teams":"시스템 계층 연결", "quick-start":"Studio 설치부터 시작",documentation:"Yana AI 시스템 개요",
       architecture:"제안에서 실행까지",commands:"CLI 및 슬래시 명령 참고",examples:"작업 흐름 예시",
       updates:"생태계 출시 기록",download:"지원 플랫폼 설치 파일",support:"문의 채널",
-      legal:"라이선스 정보",privacy:"데이터 처리 방식",thanks:"출처와 기여",github:"소스 코드와 프로젝트 상태"
+      legal:"라이선스 정보",jnmt:"학생 질문 보내기",privacy:"데이터 처리 방식",thanks:"출처와 기여",github:"소스 코드와 프로젝트 상태"
     };
     const koreanTitles={
       "yana-runtime":"Yana 런타임",safety:"안전 엔진",audit:"감사 시스템",
@@ -65,7 +65,7 @@
       developers:"개발자용","ai-agents":"AI 에이전트용",
       teams:"팀용","infra-teams":"인프라팀용","quick-start":"빠른 시작",documentation:"문서",
       architecture:"아키텍처",commands:"명령어 안내",examples:"예시",updates:"업데이트 / 변경 기록",
-      download:"Yana 다운로드",support:"지원 및 문의",legal:"법적 고지",privacy:"개인정보 보호",thanks:"감사의 말"
+      download:"Yana 다운로드",support:"지원 및 문의",jnmt:"JNMT 학습용어집",legal:"법적 고지",privacy:"개인정보 보호",thanks:"감사의 말"
     };
     const item=(id,path,viTitle,enTitle,viDetail,enDetail,icon,keywords="")=>({
       id,href:/^https?:/.test(path)?path:route(path),title:vi?viTitle:ko?(koreanTitles[id]||enTitle):enTitle,
@@ -83,6 +83,7 @@
         item("integrations","integrations","Tích hợp","Integrations","Dùng Yana với agent bạn đang có","Use Yana with the agent you already have","⇄","integrations agent claude code cursor codex"),
         item("showcase","macbook_3d_showcase","Trình diễn MacBook 3D","3D MacBook showcase","Giao diện Yana Studio trên một chiếc MacBook (minh hoạ)","Yana Studio on a MacBook (illustration)","▣","macbook 3d showcase demo studio"),
         item("updates","updates","Cập nhật / Changelog","Updates / Changelog","Lịch sử phiên bản & lộ trình phát triển","Ecosystem release history & roadmap","◴","releases version changelog updates"),
+        {...item("jnmt","jnmt","Sổ thuật ngữ JNMT","JNMT study word book","Trang hỏi đáp cho học sinh","Questions from students","✎","jnmt glossary students"),href:"/jnmt"},
         item("support","support","Hỗ trợ & Liên hệ","Support & Contact","Email, điện thoại, Facebook, TikTok & GitHub","Official contact channels & creator links","?","help contact support email"),
         item("legal","legal-notices","Bản quyền & Pháp lý","Legal Notices & Copyright","Giấy phép Apache 2.0 & thông báo bản quyền","Apache 2.0 license & legal copyright notices","§","legal license copyright disclaimer"),
         item("github",githubHref,"GitHub Mã nguồn","GitHub Repository","Kho mã nguồn mở chính thức của Yana AI","Official open source repository","↗","source repository github code")
@@ -95,10 +96,14 @@
       return `<details class="global-nav-group" data-nav-group="${key}"><summary aria-haspopup="true" aria-expanded="false" aria-controls="nav-panel-${key}">${data.label}</summary><div class="global-mega-panel" id="nav-panel-${key}"><div class="global-mega-intro"><small>YANA / ${data.label}</small><h3>${data.title}</h3></div><div class="global-mega-column">${data.items.map(navItemHTML).join("")}</div></div></details>`;
     };
     const searchButton='<button class="nav-search-trigger" type="button" aria-label="'+(vi?"Tìm kiếm Yana":"Search Yana")+'" aria-keyshortcuts="Meta+K Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 5 5"/></svg><span>'+copy.search+'</span><kbd>⌘K</kbd></button>';
-    const viHref=vi?page:(englishPages.has(stem)?`${stem}.html`:"index.html");
-    const enHref=vi?(englishPages.has(stem)?`${stem}-en.html`:"en.html"):page;
-    const languageOptions='<a href="'+viHref+'" data-locale="vi"'+(vi?' aria-current="true"':'')+'>'+(vi?'✓ ':'')+'Tiếng Việt</a><a href="'+enHref+'" data-locale="en"'+(!vi?' aria-current="true"':'')+'>'+(!vi?'✓ ':'')+'English</a>';
-    const languageMenu='<details class="nav-language-menu"><summary aria-label="'+(vi?"Chọn ngôn ngữ":"Choose language")+'" aria-haspopup="true" aria-expanded="false">'+(vi?"VI":"EN")+'</summary><div class="nav-language-panel"><small>LANGUAGE</small>'+languageOptions+'</div></details>';
+    const localeCode=vi?"vi":ko?"ko":"en";
+    const home=["index","en","ko"].includes(stem);
+    const viHref=vi?page:(!home&&englishPages.has(stem)?`${stem}.html`:"index.html");
+    const enHref=localeCode==="en"?page:(!home&&englishPages.has(stem)?`${stem}-en.html`:"en.html");
+    // The whitepaper has no Korean version yet: send it to the Korean home page.
+    const koHref=ko?page:(!home&&koreanPages.has(stem)&&stem!=="whitepaper"?`${stem}-ko.html`:"ko.html");
+    const languageOptions=[["vi",viHref,"Tiếng Việt"],["en",enHref,"English"],["ko",koHref,"한국어"]].map(([code,href,label])=>'<a href="'+href+'" data-locale="'+code+'"'+(code===localeCode?' aria-current="true"':"")+'>'+(code===localeCode?"✓ ":"")+label+"</a>").join("");
+    const languageMenu='<details class="nav-language-menu"><summary aria-label="'+(vi?"Chọn ngôn ngữ":"Choose language")+'" aria-haspopup="true" aria-expanded="false">'+localeCode.toUpperCase()+'</summary><div class="nav-language-panel"><small>LANGUAGE</small>'+languageOptions+'</div></details>';
     nav.innerHTML='<a class="brand" href="'+homeHref+'"><img class="brand-mark" src="yana-mark.svg" alt=""><span>Yana</span></a>'
       +liquidKnobButton("menu-button","☰",vi?"Mở menu":ko?"메뉴 열기":"Open menu")
       +'<div class="nav-links">'

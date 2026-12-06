@@ -127,6 +127,125 @@
 
     <!-- Timeline Release Milestones 3D Depth -->
     <div class="timeline-container perspective-container-2026">
+      <p id="live-note" hidden style="text-align:center;opacity:.6;font-size:13px;margin:0 0 12px;"></p>
+      <div id="live-releases"></div>
+      <div id="static-releases">
+
+      <!-- app112 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#2563eb;"></div>
+        <div class="timeline-card has-glow-2026 card-3d-interactive">
+          <div class="timeline-header">
+            <span class="version-tag" style="color:#2563eb;background:#eff6ff;">🍎 Yana 1.1.2 for macOS</span>
+            <span class="date-tag">November 28, 2026</span>
+          </div>
+          <h2 class="timeline-title">Display and extension loading fixes</h2>
+          <div class="timeline-body">
+            <ul>
+              <li>Fixes display problems and extension loading.</li>
+              <li>One download contains two separate apps, <strong>Yana</strong> and <strong>Yana Studio</strong>, both at 1.1.2.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- app111 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#2563eb;"></div>
+        <div class="timeline-card has-glow-2026 card-3d-interactive">
+          <div class="timeline-header">
+            <span class="version-tag" style="color:#2563eb;background:#eff6ff;">🍎 Yana 1.1.1 for macOS</span>
+            <span class="date-tag">November 28, 2026</span>
+          </div>
+          <h2 class="timeline-title">Fix for the yana-rt install and update button</h2>
+          <div class="timeline-body">
+            <ul>
+              <li>Fixes the button that installs and updates <code>yana-rt</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- app110 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#2563eb;"></div>
+        <div class="timeline-card has-glow-2026 card-3d-interactive">
+          <div class="timeline-header">
+            <span class="version-tag" style="color:#2563eb;background:#eff6ff;">🍎 Yana 1.1.0 for macOS</span>
+            <span class="date-tag">November 28, 2026</span>
+          </div>
+          <h2 class="timeline-title">Wallpaper, two connected apps, notch and in-place updates</h2>
+          <div class="timeline-body">
+            <ul>
+              <li>Adds a wallpaper to Yana Studio.</li>
+              <li>Connects the Yana and Yana Studio apps.</li>
+              <li>Grows the notch and puts Yana in the menu bar.</li>
+              <li>Updates the app in place.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- rt156 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#059669;"></div>
+        <div class="timeline-card has-glow-2026 card-3d-interactive">
+          <div class="timeline-header">
+            <span class="version-tag" style="color:#059669;background:#ecfdf5;">📦 yana-ai / yana-rt 1.5.6</span>
+            <span class="date-tag">November 28, 2026</span>
+          </div>
+          <h2 class="timeline-title">App Auto mode works with grants kept outside the project</h2>
+          <div class="timeline-body">
+            <ul>
+              <li>The app's Auto mode works with grants kept outside the project.</li>
+              <li>Approved commands run directly, and Yana says plainly that they are not isolated.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- rt155 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#059669;"></div>
+        <div class="timeline-card has-glow-2026 card-3d-interactive">
+          <div class="timeline-header">
+            <span class="version-tag" style="color:#059669;background:#ecfdf5;">📦 yana-ai / yana-rt 1.5.5</span>
+            <span class="date-tag">November 28, 2026</span>
+          </div>
+          <h2 class="timeline-title">Control levels, remembered approvals, shared provider keys</h2>
+          <div class="timeline-body">
+            <ul>
+              <li><code>yana-rt level get</code> and <code>set</code>: choose a control level, kept outside the repository.</li>
+              <li>Remembers a person's answer for the session or always, kept outside the repository.</li>
+              <li>Lets work continue while the person is away, inside a box.</li>
+              <li>Saves a provider key once for every Yana app, plus 13 more OpenAI-compatible providers.</li>
+              <li>Verifies files produced by external programs.</li>
+              <li>Clears RUSTSEC-2026-0592 (url 2.5.9) and RUSTSEC-2026-0594 (cookie 0.18.3).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- rt154 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#059669;"></div>
+        <div class="timeline-card has-glow-2026 card-3d-interactive">
+          <div class="timeline-header">
+            <span class="version-tag" style="color:#059669;background:#ecfdf5;">📦 yana-ai / yana-rt 1.5.4</span>
+            <span class="date-tag">November 16, 2026</span>
+          </div>
+          <h2 class="timeline-title">Fresh-clone lockout fix, authority checks, repository split</h2>
+          <div class="timeline-body">
+            <ul>
+              <li>Fix: a fresh clone without <code>yana-rt</code> on PATH (a cloud session, for example) no longer has every tool call blocked when the <code>flock-v1</code> marker is missing.</li>
+              <li>Adds <code>yana-rt authority check</code>, <code>authority verify</code> and <code>yana-rt status</code>.</li>
+              <li>Clears RUSTSEC-2026-0538 (quinn-udp 0.5.16).</li>
+              <li>1.5.3 was prepared and withdrawn; it does not exist on any registry.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       
       <!-- v1.7.0 -->
       <div class="timeline-item">
@@ -185,6 +304,7 @@
         </div>
       </div>
 
+      </div>
     </div>
   </main>
 
@@ -192,5 +312,6 @@
 
   <script src="assets/sakura-site.js"></script>
   <script src="assets/site26.js"></script>
+  <script src="assets/updates-live.js?v=20261206"></script>
 </body>
 </html>

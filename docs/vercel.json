@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path((?!jnmt$|jnmt/|api/jnmt$|assets/|yana-mark\\.svg$).*)",
+      "has": [{ "type": "host", "value": "horonomos.com" }],
+      "destination": "https://yana.horonomos.com/:path",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/jnmt/:path*",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}

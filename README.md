@@ -15,7 +15,7 @@
   <a href="https://github.com/Horonomos-laps/yana-web/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Horonomos-laps/yana-web/ci.yml?branch=main&label=CI&style=flat" alt="CI" height="20"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A522.12-339933?style=flat&logo=node.js" alt="Node 22.12 or newer" height="20">
   <img src="https://img.shields.io/badge/keys-AES--256--GCM-7d6aa8?style=flat" alt="Keys encrypted with AES-256-GCM" height="20">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-2563eb?style=flat" alt="Apache 2.0 license" height="20"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2563eb?style=flat" alt="GPL 3.0 license" height="20"></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
   <sub>
     <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a> ·
     <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md">Contributing</a> ·
-    <a href="LICENSE">Apache-2.0 license</a> ·
+    <a href="LICENSE">GPL-3.0 license</a> ·
     <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md">Security policy</a>
   </sub>
 </p>
@@ -126,4 +126,4 @@ been tested are in [ROBOT.md](ROBOT.md).
 
 ---
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Apache 2.0](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [GPL-3.0](LICENSE)

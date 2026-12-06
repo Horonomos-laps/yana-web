@@ -213,7 +213,7 @@ export function Settings({ t, setTweak }) {
             <div>
               <SettingRow
                 label={L("License", "Giấy phép", "라이선스", "许可证")}
-                value="Apache-2.0" />
+                value="GPL-3.0-only" />
               <SettingRow
                 label={L("Storage encryption", "Mã hóa lưu trữ", "저장소 암호화", "存储加密")}
                 desc={L("AES-256-GCM, non-extractable key", "AES-256-GCM, khóa không thể xuất", "AES-256-GCM, 추출 불가능한 키", "AES-256-GCM，密钥不可导出")}

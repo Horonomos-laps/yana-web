@@ -112,5 +112,15 @@ for (const page of ['download.html', 'download-en.html', 'download-ko.html']) {
   assert.ok(html.includes('Get-FileHash'), `${page}: shows how to check the checksum`);
   assert.ok(!/win-v\d/.test(html), `${page}: no hard-coded Windows release, the numbers come from the release`);
   assert.ok(html.includes('data-dl-dmg'), `${page}: the macOS download is still there`);
+  assert.ok(html.includes('[hidden]{display:none!important}'), `${page}: hidden wins over inline display, or the unavailable download would show`);
+  const sectionStart = html.indexOf('id="whats-new-113"');
+  const pills = [...html.matchAll(/class="floating-hero-pill" style="margin-bottom: 12px;">([^<]+)<\/p>/g)].filter(m => m.index > sectionStart).map(m => m[1]);
+  assert.strictEqual(new Set(pills.slice(0, 2)).size, 2, `${page}: the new and the earlier block have different labels`);
+  const newTitle = html.slice(sectionStart, html.indexOf('</h2>', sectionStart));
+  assert.ok(newTitle.includes('1.1.3'), `${page}: the first block is the 1.1.3 one`);
+  const notes = /id="whats-new-113"[\s\S]*?<div class="info-grid[\s\S]*?\n    <\/div>/.exec(html);
+  assert.ok(notes, `${page}: a 1.1.3 section`);
+  assert.strictEqual((notes[0].match(/class="info-card/g) || []).length, 6, `${page}: six cards`);
+  assert.ok(!/menu bar|thanh menu|메뉴 막대/i.test(notes[0].replace(/\([^)]*menu bar[^)]*\)|\([^)]*thanh menu[^)]*\)|\([^)]*메뉴 막대[^)]*\)/gi, '')), `${page}: 1.1.3 notes say nothing new about the Swift app`);
 }
 console.log('windows release facts: PASS');

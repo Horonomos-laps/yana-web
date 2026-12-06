@@ -2,7 +2,7 @@
 'use strict';
 
 const assert = require('node:assert');
-const { appFacts } = require('./docs/assets/release-facts.js');
+const { appFacts, windowsFacts } = require('./docs/assets/release-facts.js');
 
 const BASE = 'https://github.com/Horonomos-laps/Yana-studio/releases';
 const SHA = 'a'.repeat(64);
@@ -63,3 +63,54 @@ assert.strictEqual(appFacts([release('1.0.0/../..')]), null);
 assert.strictEqual(appFacts([{ tag_name: 'app-v' + '1'.repeat(65536), assets: [] }]), null);
 
 process.stdout.write('release facts: all checks passed\n');
+
+// ---- Windows: its own win-v release, built with the Mac app and carrying the same number ----
+const winRelease = (version, extra = {}) => {
+  const tag = `win-v${version}`;
+  return { tag_name: tag, published_at: '2026-11-11T16:00:00Z', assets: [asset(tag, `Yana-Studio-${version}-win-x64.zip`, { size: 190000000 }), asset(tag, `Yana-Studio-${version}-win-x64.zip.sha256`, { size: 100 })], ...extra };
+};
+
+assert.strictEqual(windowsFacts([]), null);
+assert.strictEqual(windowsFacts(null), null);
+assert.strictEqual(windowsFacts({ message: 'rate limit' }), null);
+assert.strictEqual(windowsFacts([{}]), null);
+assert.strictEqual(windowsFacts([release('1.1.3')]), null, 'a Mac release is not a Windows download');
+
+const win = windowsFacts([winRelease('1.1.3')]);
+assert.strictEqual(win.version, '1.1.3');
+assert.strictEqual(win.zipUrl, `${BASE}/download/win-v1.1.3/Yana-Studio-1.1.3-win-x64.zip`);
+assert.strictEqual(win.notesUrl, `${BASE}/tag/win-v1.1.3`, 'notes are the Windows release');
+assert.strictEqual(win.size, '190 MB');
+assert.strictEqual(win.sha256, SHA);
+
+// the two lines never read each other
+assert.strictEqual(appFacts([winRelease('1.1.3'), release('1.1.2')]).version, '1.1.2', 'the Mac block ignores Windows releases');
+assert.strictEqual(windowsFacts([release('1.1.3'), winRelease('1.1.2')]).version, '1.1.2', 'the Windows block ignores Mac releases');
+
+// newest Windows release without a zip is skipped, an older one that has it is used
+assert.strictEqual(windowsFacts([winRelease('1.1.4', { assets: [] }), winRelease('1.1.3')]).version, '1.1.3');
+// drafts, prereleases, release candidates and downloads from elsewhere are ignored
+assert.strictEqual(windowsFacts([winRelease('1.1.3', { draft: true })]), null);
+assert.strictEqual(windowsFacts([winRelease('1.1.3', { prerelease: true })]), null);
+assert.strictEqual(windowsFacts([winRelease('1.1.3', { tag_name: 'win-v1.1.3-rc1' })]), null);
+const otherHost = winRelease('1.1.3');
+otherHost.assets[0].browser_download_url = 'https://evil.example/Yana-Studio-1.1.3-win-x64.zip';
+assert.strictEqual(windowsFacts([otherHost]), null, 'a download from another address is refused');
+const noDigest = winRelease('1.1.3');
+delete noDigest.assets[0].digest;
+assert.strictEqual(windowsFacts([noDigest]).sha256, '', 'no checksum is shown rather than a wrong one');
+
+// ---- the three download pages carry a Windows block wired to those hooks ----
+const fs = require('node:fs');
+for (const page of ['download.html', 'download-en.html', 'download-ko.html']) {
+  const html = fs.readFileSync(`./docs/${page}`, 'utf8');
+  assert.strictEqual((html.match(/id="windows"/g) || []).length, 1, `${page}: one Windows block`);
+  for (const hook of ['data-win-zip', 'data-win-sha', 'data-win-version', 'data-win-size', 'data-win-notes', 'data-win-soon', 'data-win-ready']) assert.ok(html.includes(hook), `${page}: ${hook}`);
+  assert.ok(/data-win-ready hidden/.test(html), `${page}: the download part is hidden until a release exists`);
+  assert.ok(/data-win-soon/.test(html), `${page}: shows "coming soon" first`);
+  assert.ok(html.includes('SmartScreen'), `${page}: tells about the SmartScreen warning`);
+  assert.ok(html.includes('Get-FileHash'), `${page}: shows how to check the checksum`);
+  assert.ok(!/win-v\d/.test(html), `${page}: no hard-coded Windows release, the numbers come from the release`);
+  assert.ok(html.includes('data-dl-dmg'), `${page}: the macOS download is still there`);
+}
+console.log('windows release facts: PASS');

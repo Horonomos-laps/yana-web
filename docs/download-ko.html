@@ -1,25 +1,382 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>macOS용 Yana 다운로드</title><meta name="description" content="Apple Silicon Mac용 Yana와 Yana Studio, 그리고 yana-rt와 yana-ai 설치 안내."><link rel="icon" href="yana-mark.svg"><link rel="stylesheet" href="assets/ecosystem-pages.css?v=20260926a"><link rel="stylesheet" href="assets/sakura-site.css?v=20260926a"><style>.download-grid,.product-grid{grid-template-columns:minmax(0,420px);justify-content:center}</style><link rel="stylesheet" href="assets/yana-white.css?v=20261003kopolish"><link rel="stylesheet" href="assets/yana-nav.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap&subset=vietnamese"><link rel="stylesheet" href="assets/yana-home-type.css"></head><body class="sakura-site home-page"><div class="yana-opening yana-opening--inner" aria-label="Yana"><div class="opening-center"><div class="opening-mark"><img src="yana-mark.svg" alt="" width="58" height="58"></div><div class="opening-word" aria-hidden="true"><span>Y</span><span>a</span><span>n</span><span>a</span></div><p class="opening-caption">AI가 일합니다. 결정권은 당신에게 있습니다.</p></div><button class="opening-skip" type="button">인트로 건너뛰기 <span aria-hidden="true">↗</span></button></div>
-<nav class="site-nav"></nav>
-<main>
-  <section class="page-hero"><p class="eyebrow">MACOS · APPLE SILICON</p><h1>Yana 다운로드.</h1><p class="hero-copy">파일 하나에 두 가지 앱이 들어 있습니다. <strong>Yana</strong>(채팅, 터미널, 플러그인 스토어)와 Yana에서 별도 창으로 여는 <strong>Yana Studio</strong>(Code-OSS 기반 코드 편집기)입니다. macOS 14 이상, M1 이상이 필요합니다.</p></section>
-  <section class="section" style="padding-top:0">
-    <div class="product-grid">
-      <article class="product-card"><div><p class="eyebrow">공식 릴리스</p><h3>Yana <span data-dl-version>1.1.1</span></h3><p><a class="button" data-dl-dmg href="https://github.com/Horonomos-laps/Yana-studio/releases/download/app-v1.1.1/Yana-1.1.1.dmg"><span>Yana <span data-dl-version>1.1.1</span> (.dmg) · <span data-dl-size>478 MB</span> ↓</span></a></p><p><a data-dl-zip href="https://github.com/Horonomos-laps/Yana-studio/releases/download/app-v1.1.1/Yana-1.1.1.zip">.zip 파일</a> · <a data-dl-notes href="https://github.com/Horonomos-laps/Yana-studio/releases/tag/app-v1.1.1">릴리스 노트 ↗</a></p><p style="overflow-wrap:anywhere">SHA-256 (.dmg): <span data-dl-sha data-sha-missing="릴리스 페이지를 확인하세요">8c9087c47f66216a7935ad85eacd2ec7c2e3ea341d35ccf1898c3dcf952d0738</span></p></div></article>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>macOS용 Yana 다운로드: Yana와 Yana Studio를 앱 하나로</title>
+  <link rel="icon" type="image/svg+xml" href="yana-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/ecosystem-pages.css?v=20260926a">
+  <link rel="stylesheet" href="assets/sakura-site.css?v=20260926a">
+  <link rel="stylesheet" href="assets/yana-white.css?v=20261003ko">
+  <link rel="stylesheet" href="assets/yana-home-upgrade.css?v=20260930c">
+  <link rel="stylesheet" href="assets/yana-nav.css">
+  <link rel="stylesheet" href="assets/site26.css">
+  <link rel="stylesheet" href="assets/studio26.css">
+  <style>
+    .download-hero {
+      text-align: center;
+      padding: 120px 24px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .dl-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1080px;
+      margin: 40px auto 60px;
+      padding: 0 24px;
+    }
+    .dl-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 28px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.04);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .dl-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(37,99,235,0.12);
+      border-color: #bfdbfe;
+    }
+    .dl-card.featured {
+      border: 2px solid #2563eb;
+      background: linear-gradient(180deg, rgba(239,246,255,0.8) 0%, rgba(255,255,255,0.95) 100%);
+    }
+    .dl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .dl-card.featured .dl-badge {
+      background: #2563eb;
+      color: #fff;
+    }
+    .dl-card:not(.featured) .dl-badge {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .dl-os-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dl-os-desc {
+      font-size: 14.5px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .dl-btn-group {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-main-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #2563eb;
+      color: #ffffff !important;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px -4px rgba(37,99,235,0.4);
+      transition: all 0.15s ease;
+    }
+    .dl-main-btn:hover {
+      background: #1d4ed8;
+      transform: scale(1.02);
+    }
+    .dl-sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155 !important;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .dl-sub-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .device-preview-card {
+      max-width: 980px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1080px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .info-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .info-card p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+  <style>
+    .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto 72px; padding: 0 24px; }
+    .shot-grid figure { margin: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12); }
+    .shot-grid figure.wide { grid-column: 1 / -1; }
+    .shot-grid img { display: block; width: 100%; height: auto; }
+    .shot-grid figcaption { padding: 14px 18px; font-size: 14px; line-height: 1.5; color: #475569; }
+    .ver-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 1080px; margin: 0 auto 28px; padding: 0 24px; }
+    .ver-card { background: rgba(255, 255, 255, 0.94); border: 1px solid #e2e8f0; border-radius: 24px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 6px; }
+    .ver-kind { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #2563eb; }
+    .ver-name { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #0f172a; margin: 2px 0 0; }
+    .ver-num { font-family: var(--font-mono); font-size: 38px; font-weight: 800; color: #0f172a; line-height: 1.15; }
+    .ver-date { font-size: 13px; color: #64748b; min-height: 20px; }
+    .ver-desc { font-size: 14px; line-height: 1.55; color: #475569; margin: 6px 0 10px; }
+    .ver-how { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 10px 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; margin-top: auto; overflow-x: auto; }
+    .ver-link { margin-top: 12px; font-size: 13.5px; font-weight: 700; color: #2563eb; text-decoration: none; }
+    .ver-note { max-width: 780px; margin: 0 auto 72px; padding: 0 24px; text-align: center; font-size: 14px; line-height: 1.6; color: #64748b; }
+    .dl-sha { font-family: var(--font-mono); font-size: 11.5px; color: #64748b; word-break: break-all; padding: 4px 8px; }
+  </style>
+</head>
+<body class="sakura-site home-page">
+  <div class="site26-bg-canvas" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <nav class="site-nav"></nav>
+
+  <main id="main">
+    <section class="download-hero">
+      <div class="floating-hero-pill">
+        <span>✨ Yana <span data-dl-version>1.1.1</span></span>
+        <span style="opacity: 0.4;">·</span>
+        <span style="color: #059669;">채팅 · 터미널 · Studio</span>
+      </div>
+      <h1 class="studio-hero-2026" style="padding:0;margin:16px 0 20px;">내 Mac에서 실행되는 AI 도우미.<br><span class="text-rainbow-2026">중요한 일은 당신의 승인을 기다립니다.</span></h1>
+      <p class="lead-text" style="margin:0 auto 30px;">한 번 받으면 앱 두 개: <strong>Yana</strong> (채팅, 터미널, 플러그인 스토어)와 <strong>Yana Studio</strong> (Code-OSS 기반 코드 편집기)입니다. Studio는 Yana에서 별도 창으로 열립니다. 내 컴퓨터의 모델을 포함해 원하는 모델을 쓰세요.</p>
+    </section>
+
+    <section class="dl-cards-grid perspective-container-2026" id="download" style="max-width: 680px;">
+      <div class="dl-card featured has-glow-2026 card-3d-interactive" style="padding: 40px 36px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+          <span class="organic-badge-pulse">공식 릴리스 · Apple Silicon</span>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: #059669; font-weight: 700;">macOS 14+</span>
+        </div>
+        <h2 class="dl-os-title" style="font-size: 32px; margin: 12px 0 8px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 3.5c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.35-.58.67-.99 1.74-.86 2.78.99.08 2.01-.51 2.59-1.28z"/></svg>
+          macOS
+          <span class="hand-note-tag" style="font-size: 18px;">Yana <span data-dl-version>1.1.1</span></span>
+        </h2>
+        <p class="dl-os-desc" style="font-size: 15px; margin-bottom: 24px; color: #475569;">macOS 14 Sonoma 이상을 실행하는 Apple silicon(M1 이후) Mac용입니다. 먼저 <strong>.dmg</strong> 파일을 열고 <strong>Yana</strong> 앱을 응용 프로그램 폴더로 끌어다 놓으세요. Yana Studio가 이미 들어 있어 따로 설치할 것이 없습니다.</p>
+        <div class="dl-btn-group" style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="https://github.com/Horonomos-laps/Yana-studio/releases/download/app-v1.1.1/Yana-1.1.1.dmg" data-dl-dmg class="btn-spring-2026 btn-spring-primary dl-main-btn" style="padding: 16px 28px; font-size: 16px; justify-content: center;">
+            Yana 다운로드 <span data-dl-version>1.1.1</span> (.dmg) · <span data-dl-size>478 MB</span> ↓
+          </a>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #64748b; padding: 4px 8px; font-family: var(--font-mono);">
+            <span>DMG ARM64 · 또는 <a href="https://github.com/Horonomos-laps/Yana-studio/releases/download/app-v1.1.1/Yana-1.1.1.zip" data-dl-zip style="color: #2563eb; text-decoration: none; font-weight: 600;">.zip 빌드</a></span>
+            <a href="https://github.com/Horonomos-laps/Yana-studio/releases/tag/app-v1.1.1" data-dl-notes target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: none; font-weight: 600;">SHA-256과 릴리스 노트 ↗</a>
+          </div>
+          <div class="dl-sha">SHA-256 (.dmg): <span data-dl-sha data-sha-missing="see the release page">8c9087c47f66216a7935ad85eacd2ec7c2e3ea341d35ccf1898c3dcf952d0738</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width: 1080px; margin: 0 auto 28px; padding: 0 24px;">
+      <div style="text-align: center; margin-bottom: 4px;">
+        <p class="floating-hero-pill" style="margin-bottom: 12px;">새로운 기능</p>
+        <h2 style="font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #0f172a; margin: 8px 0;">1.1의 새 기능</h2>
+      </div>
+    </section>
+    <div class="info-grid perspective-container-2026" style="margin-bottom: 64px;">
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>📊 메뉴 막대와 백그라운드</h3>
+        <p>메뉴 막대의 Yana를 누르면 CPU, GPU, 메모리, 디스크, 온도와 두 앱이 보입니다. 창을 닫아도 Yana는 계속 실행되고, ⌘Q로 종료합니다.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>🖼️ Studio 배경 화면</h3>
+        <p>화면 뒤에서 움직이는 장면 50개, 또는 내 사진이나 영상.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>🔗 두 앱의 연결</h3>
+        <p>지금 있는 폴더를 Studio로 엽니다. 한 번 저장한 API 키는 두 앱에서 쓸 수 있고, 대화 기록은 따로 관리됩니다.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>🐇 노치</h3>
+        <p>음악, 작업 중이거나 당신을 기다리는 Claude Code와 Codex, 파일 선반, 클립보드, 타이머.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>✅ Auto 모드</h3>
+        <p>yana-rt 1.5.6 이상이 필요합니다. 빌드나 테스트는 프로젝트 코드를 당신의 전체 권한으로 실행합니다.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>⬆️ 앱 안에서 업데이트</h3>
+        <p>1.1.0부터는 업데이트를 누르면 앱이 내려받고 다시 열립니다. 1.0.0에서는 .dmg를 열고 Cap nhat Yana.app을 누르세요.</p>
+      </div>
     </div>
-  </section>
-  <section class="section" style="padding-top:0">
-    <div class="route-grid"><div class="route-card"><h3>1.1의 새 기능</h3><p>메뉴 막대의 Yana에서 CPU, GPU, 메모리, 온도 확인. 창을 닫아도 계속 실행됩니다.</p></div><div class="route-card"><h3>Studio와 노치</h3><p>Studio 배경 화면, 두 앱의 API 키 공유, 노치의 음악과 코딩 에이전트 상태.</p></div><div class="route-card"><h3>업데이트</h3><p>1.1.0부터 앱 안에서 업데이트합니다. 1.0.0 사용자는 .dmg를 열고 Cap nhat Yana.app을 누르세요.</p></div></div>
-  </section>
-  <section class="section" style="padding-top:0">
-    <div class="section-head"><p class="eyebrow">처음 실행</p><h2>macOS가 한 번 경고합니다.</h2><p>앱은 임시 서명(ad-hoc)되었으며 Apple의 공증을 받지 않았습니다. DMG를 열어 <strong>Yana</strong>를 응용 프로그램 폴더로 드래그한 뒤, Control 키를 누른 채 클릭하고 ‘열기’를 선택하세요. 이미 차단되었다면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 선택하세요. Gatekeeper 전체를 끌 필요는 없습니다.</p></div>
-    <div class="route-grid"><a class="route-card" href="install-macos-ko.html"><small>APPLE SILICON</small><h3>macOS</h3><p>Yana 앱 설치와 확인 방법.</p><b>설치 안내 보기 ↗</b></a><a class="route-card" href="install-windows-ko.html"><small>명령줄</small><h3>Windows</h3><p>앱은 아직 없으며 yana-rt를 사용할 수 있습니다.</p><b>설치 안내 보기 ↗</b></a><a class="route-card" href="install-linux-ko.html"><small>명령줄</small><h3>Linux</h3><p>앱은 아직 없으며 yana-rt를 사용할 수 있습니다.</p><b>설치 안내 보기 ↗</b></a></div>
-  </section>
+
+    <section style="max-width: 1080px; margin: 0 auto 28px; padding: 0 24px;">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <p class="floating-hero-pill" style="margin-bottom: 12px;">스크린샷</p>
+        <h2 style="font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #0f172a; margin: 8px 0;">Yana의 실제 모습</h2>
+      </div>
+    </section>
+    <div class="shot-grid">
+      <figure><img src="assets/app110-chat.jpg" alt="Yana 채팅 화면" width="1600" loading="lazy"><figcaption>채팅 화면: 모델, 작업 모드, Auto를 고릅니다. 왼쪽은 대화 기록입니다.</figcaption></figure>
+      <figure><img src="assets/app110-settings.jpg" alt="Yana 일반 설정" width="1600" loading="lazy"><figcaption>설정: 메뉴 막대 항목, 노치, 백그라운드 실행, 로그인 시 열기를 켜고 끕니다.</figcaption></figure>
+      <figure class="wide"><img src="assets/yana-app-studio.jpg" alt="Yana Studio 코드 편집기" width="1600" loading="lazy"><figcaption>Yana Studio(코드 편집기)는 같은 앱에 들어 있으며 Yana에서 별도 창으로 열립니다.</figcaption></figure>
+      <figure><img src="assets/app110-menu.png" alt="Yana 메뉴 막대 패널" width="1600" loading="lazy"><figcaption>메뉴 막대: Yana를 누르면 컴퓨터 상태가 보입니다.</figcaption></figure>
+      <figure><img src="assets/yana-app-dmg.jpg" alt="DMG의 Yana 설치 창" width="1600" loading="lazy"><figcaption>.dmg 설치 창: Yana를 응용 프로그램으로 끌어다 놓습니다.</figcaption></figure>
+    </div>
+
+    <section style="max-width: 1080px; margin: 0 auto 28px; padding: 0 24px;">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <p class="floating-hero-pill" style="margin-bottom: 12px;">현재 릴리스</p>
+        <h2 style="font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #0f172a; margin: 8px 0;">세 부분, 서로 다른 버전 번호</h2>
+        <p style="color: #64748b; font-size: 15px; max-width: 720px; margin: 0 auto;">Yana(앱), yana-rt(Rust 런타임), yana-ai(PyPI 패키지)는 따로 배포되므로 버전 번호가 같지 않아도 됩니다. 아래 번호는 페이지를 열 때마다 GitHub, crates.io, PyPI에서 바로 읽어 옵니다.</p>
+      </div>
+    </section>
+    <div class="ver-grid" id="versions">
+      <div class="ver-card">
+        <span class="ver-kind">앱 · GITHUB 릴리스</span>
+        <h3 class="ver-name">Yana</h3>
+        <div class="ver-num" data-ver-num="app">1.1.1</div>
+        <div class="ver-date" data-ver-date="app" data-loading="1">확인 중…</div>
+        <p class="ver-desc">Yana와 Yana Studio가 들어 있는 macOS 앱입니다. 릴리스 태그 형식: <code>app-v…</code>.</p>
+        <div class="ver-how">업데이트: 앱의 설정 → 업데이트</div>
+        <a class="ver-link" href="https://github.com/Horonomos-laps/Yana-studio/releases" target="_blank" rel="noopener noreferrer">모든 릴리스 보기 ↗</a>
+      </div>
+      <div class="ver-card">
+        <span class="ver-kind">런타임 · CRATES.IO</span>
+        <h3 class="ver-name">yana-rt</h3>
+        <div class="ver-num" data-ver-num="rt">1.5.6</div>
+        <div class="ver-date" data-ver-date="rt" data-loading="1">확인 중…</div>
+        <p class="ver-desc">대화를 실행하고 AI가 할 수 있는 일을 통제하는 Rust 런타임입니다. 앱과 별도로 설치하고 업데이트합니다.</p>
+        <div class="ver-how">cargo install yana-rt</div>
+        <a class="ver-link" href="https://crates.io/crates/yana-rt" target="_blank" rel="noopener noreferrer">크레이트 페이지 열기 ↗</a>
+      </div>
+      <div class="ver-card">
+        <span class="ver-kind">PYTHON 패키지 · PYPI</span>
+        <h3 class="ver-name">yana-ai</h3>
+        <div class="ver-num" data-ver-num="pypi">1.5.6</div>
+        <div class="ver-date" data-ver-date="pypi" data-loading="1">확인 중…</div>
+        <p class="ver-desc">저장소 보호 도구: AI 에이전트용 안전 규칙, 훅, 명령.</p>
+        <div class="ver-how">pip install yana-ai &amp;&amp; yana-ai install</div>
+        <a class="ver-link" href="https://pypi.org/project/yana-ai/" target="_blank" rel="noopener noreferrer">PyPI 페이지 열기 ↗</a>
+      </div>
+    </div>
+    <p class="ver-note">Yana는 세 가지를 모두 다음 메뉴에서 확인합니다: <strong>설정 → 업데이트</strong> yana-rt와 yana-ai는 앱 안에서 설치할 수도 있습니다. API가 응답하지 않으면 페이지는 마지막으로 알고 있던 번호를 보여 줍니다.</p>
+
+    <section style="max-width: 1080px; margin: 0 auto 80px; padding: 0 24px;">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <p class="floating-hero-pill" style="margin-bottom: 12px;">CLI &amp; 저장소 도구</p>
+        <h2 style="font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #0f172a; margin: 8px 0;">명령줄 도구 설치 (PyPI &amp; Cargo)</h2>
+        <p style="color: #64748b; font-size: 15px; max-width: 680px; margin: 0 auto;">이 두 도구는 Yana 앱 없이도 동작합니다. 저장소에 안전 규칙과 모니터링을 더할 때 쓰세요.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;" class="perspective-container-2026">
+        <div class="has-glow-2026 card-3d-interactive" style="background: rgba(255, 255, 255, 0.92); border: 1px solid #e2e8f0; border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.04);">
+          <div style="margin-bottom: 16px;"><span class="organic-badge-pulse">PYTHON 패키지 인덱스</span></div>
+          <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 8px;">yana-ai: 저장소를 위한 AI 보호 도구</h3>
+          <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin-bottom: 20px;">AI가 코드를 고치기 전에 확인하는 안전 규칙(Truth Gate, Action Gate), 슬래시 명령, 드리프트 검사를 위한 Python CLI를 설치하세요.</p>
+          <div style="background: #0f172a; border-radius: 16px; padding: 18px 20px; color: #f8fafc; font-family: var(--font-mono); font-size: 13.5px; position: relative;">
+            <button type="button" class="code-copy-floating" data-copy-text="pip install yana-ai && yana-ai install">복사</button>
+            <div style="color: #94a3b8; margin-bottom: 8px;"># 1. PyPI에서 설치:</div>
+            <div style="color: #38bdf8; font-weight: 700; font-size: 15px; margin-bottom: 12px;">pip install yana-ai</div>
+            <div style="color: #94a3b8; margin-bottom: 8px;"># 2. 프로젝트 폴더에 설정:</div>
+            <div style="color: #a78bfa;">cd your-project</div>
+            <div style="color: #34d399;">yana-ai install</div>
+          </div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <a href="https://pypi.org/project/yana-ai/" target="_blank" rel="noopener" style="font-size: 13.5px; font-weight: 700; color: #2563eb; text-decoration: none;">PyPI 페이지 열기 ↗</a>
+          </div>
+        </div>
+
+        <div class="has-glow-2026 card-3d-interactive" style="background: rgba(255, 255, 255, 0.92); border: 1px solid #e2e8f0; border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.04);">
+          <div style="margin-bottom: 16px;"><span class="organic-badge-pulse" style="background:#fef3c7;border-color:#fde68a;color:#d97706;">RUST 크레이트</span></div>
+          <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 8px;">yana-rt: 런타임과 터미널</h3>
+          <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin-bottom: 20px;">Yana의 핵심 런타임: 로컬 모델(Ollama)이나 클라우드 모델과 스트리밍 대화를 하며, 모든 명령은 당신의 승인을 기다립니다.</p>
+          <div style="background: #0f172a; border-radius: 16px; padding: 18px 20px; color: #f8fafc; font-family: var(--font-mono); font-size: 13.5px; position: relative;">
+            <button type="button" class="code-copy-floating" data-copy-text="cargo install yana-rt && yana-rt chat --provider ollama">복사</button>
+            <div style="color: #94a3b8; margin-bottom: 8px;"># 1. Cargo로 런타임 설치:</div>
+            <div style="color: #38bdf8; font-weight: 700; font-size: 15px; margin-bottom: 12px;">cargo install yana-rt</div>
+            <div style="color: #94a3b8; margin-bottom: 8px;"># 2. 로컬 모델로 채팅 터미널 열기:</div>
+            <div style="color: #34d399;">yana-rt chat --provider ollama</div>
+          </div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <a href="https://crates.io/crates/yana-rt" target="_blank" rel="noopener" style="font-size: 13.5px; font-weight: 700; color: #d97706; text-decoration: none;">크레이트 페이지 열기 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="info-grid perspective-container-2026">
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>🔒 macOS에서 처음 열 때</h3>
+        <p>처음에는 응용 프로그램 폴더에서 우클릭(Control-클릭)하세요: <strong>Yana</strong> 그다음 선택하세요: <strong>열기</strong>. 이 앱은 ad-hoc 서명이며 Apple 공증을 받지 않아 macOS가 한 번 경고합니다. 이미 차단되었다면: 시스템 설정 → 개인정보 보호 및 &amp; 보안 → <strong>그래도 열기</strong>.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>🧩 Studio는 Yana 안에</h3>
+        <p>Yana Studio는 Yana.app 안에 있고 Yana와 함께 업데이트됩니다. 별도 다운로드는 더 이상 없습니다. <strong>코드 편집기</strong> 버튼을 Yana에서 눌러 여세요.</p>
+      </div>
+      <div class="info-card has-glow-2026 card-3d-interactive">
+        <h3>🦙 내 컴퓨터의 AI</h3>
+        <p>Ollama로 오프라인 모델을 쓰거나, 내 API 키로 클라우드 모델을 쓰세요. API 키는 macOS 키체인에 보관됩니다.</p>
+      </div>
+    </div>
     <div style="max-width: 460px; margin: 0 auto 80px; padding: 0 24px;">
-      <img src="assets/install-guide-mac.jpg" alt="macOS에서 Yana를 처음 여는 방법(영어)" width="1013" height="1552" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #e2e8f0;border-radius:20px;">
+      <img src="assets/install-guide-mac.jpg" alt="macOS에서 Yana를 처음 여는 방법" width="1013" height="1552" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #e2e8f0;border-radius:20px;">
     </div>
-  <section class="section" style="padding-top:0">
-    <div class="section-head"><p class="eyebrow">명령줄 도구</p><h2>앱과 별도로 설치합니다.</h2><p>버전 번호는 crates.io와 PyPI에서 직접 읽어 옵니다.</p></div>
-    <div class="registry-row"><a class="registry" href="https://pypi.org/project/yana-ai/"><strong>yana-ai <span data-ver-num="pypi">1.5.6</span> · PyPI</strong><small>저장소를 위한 규칙, 훅과 명령.</small><code>pip install yana-ai</code></a><a class="registry" href="https://crates.io/crates/yana-rt"><strong>yana-rt <span data-ver-num="rt">1.5.6</span> · crates.io</strong><small>Rust 런타임과 CLI.</small><code>cargo install yana-rt</code></a></div>
-  </section>
-</main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="ko.html"><img src="yana-mark.svg" alt=""><span>Yana</span></a><p>사람이 통제하는 AI 작업을 위한 개인 에이전트 운영체제.</p></div><div class="footer-links"><strong>제품</strong><a href="studio-ko.html">Studio</a><a href="runtime-ko.html">런타임</a><a href="wheelbot-ko.html">Wheelbot</a></div><div class="footer-links"><strong>출처</strong><a href="https://github.com/Horonomos-laps/Yana-AI">GitHub</a><a href="https://gitlab.com/yana-ai-group/Yana-AI-project">GitLab 미러</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md">로드맵</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md">안전</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md">감사의 말</a></div><div class="footer-links"><strong>연락</strong><a href="mailto:phamlongh230@gmail.com">phamlongh230@gmail.com</a><a href="https://yana.horonomos.com">yana.horonomos.com</a><a href="https://github.com/Horonomos-laps/Yana-AI">Horonomos-laps/Yana-AI</a></div></div><div class="footer-ack"><strong>감사의 말</strong><p>Yana AI는 Apache 2.0, MIT 및 기타 허용 라이선스 하에 라이선스된 프로젝트를 포함하여 오픈소스 커뮤니티의 아이디어, 패턴 및 도구를 기반으로 구축되었습니다. 모든 제3자 소스는 각 라이선스에 따라 준수하여 사용됩니다. 이 프로젝트는 개인이나 조직의 지적 재산권을 복사, 오해하거나 침해할 의도가 없습니다. 특정 프로젝트가 디자인 결정에 직접적인 영향을 미친 경우, 관련 소스 파일 및 규칙 문서에 출처가 명시됩니다.</p></div><div class="footer-bottom">© 2026 Yana AI · Apache 2.0</div></footer><script src="assets/ecosystem-pages.js?v=20261001ko"></script><script src="assets/sakura-site.js?v=20261003kopolish"></script><script src="assets/yana-motion.js?v=20260929b"></script><script src="assets/release-facts.js" defer></script></body></html>
+  <script src="assets/release-facts.js" defer></script>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="assets/sakura-site.js"></script>
+  <script src="assets/site26.js"></script>
+</body>
+</html>

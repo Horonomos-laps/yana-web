@@ -67,5 +67,7 @@ body.sakura-site h1, body.sakura-site h2 { color: var(--navy); font-family: inhe
 html body.sakura-site { background: linear-gradient(#a4cff2 0, #deeefb 480px, #fff 900px) no-repeat #fff !important; }
 html body.sakura-site main h1, html body.sakura-site main h1 span, html body.sakura-site main h2 { color: var(--navy) !important; }
 body.sakura-site .site-nav a { text-decoration: none; }
+/* The menu's VI/EN/KO switch jumps to the Yana home pages; this page switches language with the buttons below. */
+body.sakura-site .site-nav .nav-language-menu { display: none; }
 .school small { display: block; font-weight: 400; }
 html body.sakura-site main { background: transparent !important; }

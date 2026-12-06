@@ -54,13 +54,16 @@
       <label for="klass"><span data-i18n="klass">반</span> <small data-i18n="optional">(안 써도 돼요)</small></label>
       <input id="klass" name="klass" maxlength="30" autocomplete="off">
 
+      <label for="replyTo"><span data-i18n="contact">답장을 받을 곳 (이메일, 메신저 ID)</span> <small data-i18n="optional">(안 써도 돼요)</small></label>
+      <input id="replyTo" name="contact" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false">
+
       <!-- Honeypot: people never see this field, form-filling bots do. -->
       <div class="trap" aria-hidden="true">
         <label for="website">Website</label>
         <input id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <p class="privacy" data-i18n="privacy">적은 내용은 이메일로 보내지고, 답을 하는 데에만 사용해요. 전화번호나 주소는 쓰지 마세요.</p>
+      <p class="privacy" data-i18n="privacy">적은 내용은 이메일로 보내지고, 답을 하는 데에만 사용해요. 집 주소는 쓰지 마세요.</p>
       <button type="submit" id="send" data-i18n="send">보내기</button>
       <p id="status" role="status" aria-live="polite"></p>
       <noscript><p>이 화면은 JavaScript가 필요해요.</p></noscript>

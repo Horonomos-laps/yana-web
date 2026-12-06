@@ -50,6 +50,22 @@ let last = 0;
 for (let i = 0; i < 61; i++) last = await call(good, { address: "9.9.9.9" });
 assert.equal(last, 429);
 
+// contact field: optional, bounded, and only a plain address becomes Reply-To
+assert.equal(parse({ message: "x", contact: "c".repeat(101) }), null);
+assert.equal(parse({ message: "x", contact: 5 }).contact, "");
+assert.equal(parse({ message: "x", contact: "a@b.kr\r\nBcc: z@z.zz" }).contact, "a@b.kr  Bcc: z@z.zz");
+sent = [];
+assert.equal(await call({ ...good, contact: "student@example.kr" }), 200);
+assert.equal(sent[0].body.reply_to, "student@example.kr");
+assert.match(sent[0].body.text, /답장 받을 곳: student@example\.kr/);
+sent = [];
+assert.equal(await call({ ...good, contact: "kakao: mytalk" }), 200);
+assert.equal("reply_to" in sent[0].body, false, "a messenger ID is not an email address");
+assert.match(sent[0].body.text, /kakao: mytalk/);
+sent = [];
+assert.equal(await call({ ...good, contact: "a@b.kr\r\nBcc: z@z.zz" }), 200);
+assert.equal("reply_to" in sent[0].body, false, "a header injection attempt is not an address");
+
 // every language has every text, and the page asks only for keys that exist
 const window = {};
 new Function("window", read("./docs/jnmt/i18n.js"))(window);

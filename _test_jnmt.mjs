@@ -76,8 +76,8 @@ assert.deepEqual(buttons.sort(), Object.keys(window.JNMT_TEXT).sort());
 for (const texts of Object.values(window.JNMT_TEXT)) assert.deepEqual(Object.keys(texts).sort(), keys);
 for (const [, key] of html.matchAll(/data-i18n="(\w+)"/g)) assert.ok(keys.includes(key), key);
 
-// the page offers Korean and Vietnamese only
-assert.deepEqual(Object.keys(window.JNMT_TEXT).sort(), ["ko", "vi"]);
+// the page offers Korean, Vietnamese and English only
+assert.deepEqual(Object.keys(window.JNMT_TEXT).sort(), ["en", "ko", "vi"]);
 assert.equal(parse({ message: "x", replyLang: "ru" }).replyLang, "ko", "a removed language falls back to Korean");
 assert.equal(parse({ message: "x", replyLang: "vi" }).replyLang, "vi");
 

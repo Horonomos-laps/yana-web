@@ -14,6 +14,20 @@ window.JNMT_TEXT = {
     sent: "보냈어요. 고마워요!", empty: "질문을 써 주세요.",
     failed: "보내지 못했어요. 잠시 후에 다시 눌러 주세요."
   },
+  en: {
+    navContact: "Contact",
+    aboutTitle: "About the book",
+    aboutHelp: "This book helps students of Jeonnam Mirae Tech understand lessons more easily.",
+    aboutTerms: "It has 1,552 common terms from 7 subjects: daily-life Korean, Korean, English, Mathematics, Machinery, PE and Health, in 8 languages.",
+    aboutMakers: "Older students translated it themselves.",
+    aboutIndex: "You can look up words in Korean (가나다) order in the index at the back of the book.",
+    intro: "Do you have a question about the word book or your studies? Write it here and send it.",
+    message: "Your question", replyLang: "Language for the answer", name: "Name or nickname", contact: "Where to send the answer (email, messenger ID)", klass: "Class",
+    optional: "(optional)", send: "Send", sending: "Sending...", school: "School website",
+    privacy: "What you write is sent by email and used only to answer you. Do not write your home address.",
+    sent: "Sent. Thank you!", empty: "Please write your question.",
+    failed: "Could not send. Please try again in a moment."
+  },
   vi: {
     navContact: "Liên hệ",
     aboutTitle: "Về cuốn sách",

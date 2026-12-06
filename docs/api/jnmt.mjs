@@ -4,7 +4,6 @@
 
 const LIMITS = { name: 60, klass: 30, contact: 100, message: 2000 };
 const EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
-const REPLY_LANGS = { ko: "한국어", en: "English", vi: "Tiếng Việt", ru: "Русский", mn: "Монгол", si: "සිංහල", km: "ខ្មែរ", uz: "Oʻzbek" };
 const MIN_FILL_MS = 3000; // a person cannot read and fill the form faster
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 60; // a whole class may share the school's one address
@@ -40,7 +39,6 @@ export function parse(body) {
     klass: clean(body.klass ?? "", LIMITS.klass, false),
     contact: clean(body.contact ?? "", LIMITS.contact, false),
     message: clean(body.message, LIMITS.message, true),
-    replyLang: Object.hasOwn(REPLY_LANGS, body.replyLang) ? body.replyLang : "ko",
   };
   if (fields.name === null || fields.klass === null || fields.contact === null || !fields.message) return null;
   return fields;
@@ -61,7 +59,6 @@ function mail(fields, env) {
       "이름: " + (fields.name || "(없음)"),
       "반: " + (fields.klass || "(없음)"),
       "답장 받을 곳: " + (fields.contact || "(없음)"),
-      "답장 언어: " + REPLY_LANGS[fields.replyLang],
       "",
       fields.message,
     ].join("\n"),

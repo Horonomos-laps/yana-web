@@ -15,46 +15,23 @@
 <body>
   <nav class="site-nav"></nav>
   <main>
-    <nav class="langs" aria-label="Language">
-      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-      <button type="button" data-lang="en" aria-pressed="false">English</button>
-      <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
-      <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
-      <button type="button" data-lang="mn" aria-pressed="false">Монгол</button>
-      <button type="button" data-lang="si" aria-pressed="false" lang="si">සිංහල</button>
-      <button type="button" data-lang="km" aria-pressed="false" lang="km">ខ្មែរ</button>
-      <button type="button" data-lang="uz" aria-pressed="false">Oʻzbek</button>
-    </nav>
-
     <header>
       <img src="/jnmt/assets/emblem.jpg" width="960" height="450" alt="">
       <h1 lang="ko">전남미래국제고 <span>학습용어집</span></h1>
-      <p data-i18n="intro">용어집이나 공부에 대해 궁금한 것이 있어요? 여기에 써서 보내세요.</p>
+      <p>용어집이나 공부에 대해 궁금한 것이 있어요? 여기에 써서 보내세요.</p>
     </header>
 
     <form id="ask" novalidate>
-      <label for="message" data-i18n="message">질문</label>
+      <label for="message">질문</label>
       <textarea id="message" name="message" rows="5" maxlength="2000" required></textarea>
 
-      <label for="replyLang" data-i18n="replyLang">답을 받고 싶은 언어</label>
-      <select id="replyLang" name="replyLang">
-        <option value="ko">한국어</option>
-        <option value="en">English</option>
-        <option value="vi">Tiếng Việt</option>
-        <option value="ru">Русский</option>
-        <option value="mn">Монгол</option>
-        <option value="si">සිංහල</option>
-        <option value="km">ខ្មែរ</option>
-        <option value="uz">Oʻzbek</option>
-      </select>
-
-      <label for="name"><span data-i18n="name">이름 또는 별명</span> <small data-i18n="optional">(안 써도 돼요)</small></label>
+      <label for="name"><span>이름 또는 별명</span> <small>(안 써도 돼요)</small></label>
       <input id="name" name="name" maxlength="60" autocomplete="off">
 
-      <label for="klass"><span data-i18n="klass">반</span> <small data-i18n="optional">(안 써도 돼요)</small></label>
+      <label for="klass"><span>반</span> <small>(안 써도 돼요)</small></label>
       <input id="klass" name="klass" maxlength="30" autocomplete="off">
 
-      <label for="replyTo"><span data-i18n="contact">답장을 받을 곳 (이메일, 메신저 ID)</span> <small data-i18n="optional">(안 써도 돼요)</small></label>
+      <label for="replyTo"><span>답장을 받을 곳 (이메일, 메신저 ID)</span> <small>(안 써도 돼요)</small></label>
       <input id="replyTo" name="contact" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false">
 
       <!-- Honeypot: people never see this field, form-filling bots do. -->
@@ -63,30 +40,29 @@
         <input id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <p class="privacy" data-i18n="privacy">적은 내용은 이메일로 보내지고, 답을 하는 데에만 사용해요. 집 주소는 쓰지 마세요.</p>
-      <button type="submit" id="send" data-i18n="send">보내기</button>
+      <p class="privacy">적은 내용은 이메일로 보내지고, 답을 하는 데에만 사용해요. 집 주소는 쓰지 마세요.</p>
+      <button type="submit" id="send">보내기</button>
       <p id="status" role="status" aria-live="polite"></p>
       <noscript><p>이 화면은 JavaScript가 필요해요.</p></noscript>
     </form>
 
     <section class="about" id="book">
-      <h2 data-i18n="aboutTitle">이 책은</h2>
-      <p data-i18n="aboutHelp">전남미래국제고 학생이 수업을 더 쉽게 이해하도록 돕는 책이에요.</p>
-      <p data-i18n="aboutTerms">생활한국어, 공통국어, 공통영어, 공통수학, 기계, 체육, 보건 — 7개 과목에서 자주 나오는 용어 1,552개가 8개 언어로 있어요.</p>
-      <p data-i18n="aboutMakers">선배들이 직접 번역했어요.</p>
-      <p data-i18n="aboutIndex">책 뒤의 ‘찾아보기’에서 가나다순으로 단어를 찾을 수 있어요.</p>
+      <h2>이 책은</h2>
+      <p>전남미래국제고 학생이 수업을 더 쉽게 이해하도록 돕는 책이에요.</p>
+      <p>생활한국어, 공통국어, 공통영어, 공통수학, 기계, 체육, 보건 — 7개 과목에서 자주 나오는 용어 1,552개가 8개 언어로 실려 있어요.</p>
+      <p>선배들이 직접 번역했어요.</p>
+      <p>책 뒤의 ‘찾아보기’에서 가나다순으로 단어를 찾을 수 있어요.</p>
     </section>
 
     <section class="contact" id="contact">
-      <h2 data-i18n="navContact">연락처</h2>
+      <h2>연락처</h2>
       <a href="mailto:phamlongh230@gmail.com">Email: phamlongh230@gmail.com</a>
       <a href="https://www.facebook.com/vutam1810" rel="noopener">Facebook</a>
       <a href="https://www.tiktok.com/@.yana018" rel="noopener">TikTok</a>
     </section>
 
-    <a class="school" href="https://jnmt.hs.jne.kr/" rel="noopener"><span data-i18n="school">학교 홈페이지</span> <small>jnmt.hs.jne.kr</small></a>
+    <a class="school" href="https://jnmt.hs.jne.kr/" rel="noopener"><span>학교 홈페이지</span> <small>jnmt.hs.jne.kr</small></a>
   </main>
-  <script src="/jnmt/i18n.js"></script>
   <script src="/jnmt/app.js"></script>
   <script src="assets/sakura-site.js?v=20261205jnmt"></script>
 </body>

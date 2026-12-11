@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Yana AI — quick installer, served at https://yanacuti1121.github.io/yana-ai/install.sh
-# Usage: curl -sSL https://yanacuti1121.github.io/yana-ai/install.sh | bash
+# Yana AI — quick installer, served at https://yana.horonomos.com/install.sh
+# Usage: curl -sSL https://yana.horonomos.com/install.sh | bash
 #
 # Installs the yana-ai Python CLI (pip) and wires hooks into the current
 # directory. Not distributed via npm — see VERSIONING.md's "Why product

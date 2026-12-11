@@ -703,7 +703,7 @@ async function handleApiModels(req, res) {
       path:     '/api/v1/models',
       headers:  k => ({
         'Authorization': `Bearer ${k}`,
-        'HTTP-Referer':  'https://github.com/yanacuti1121/yana-ai',
+        'HTTP-Referer':  'https://github.com/Horonomos-laps/Yana-AI',
         'X-Title':       'Yana AI',
       }),
       transform: data => (data.data || [])

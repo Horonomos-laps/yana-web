@@ -26,7 +26,8 @@ import { OutputScrubber } from './lib/output-scrubber.js';
 
 const ALLOWED_ORIGINS = [
   'https://yana-ai.pages.dev', // confirmed canonical origin (docs/index.html's <link rel="canonical">)
-  'https://yanacuti1121.github.io',
+  'https://yana.horonomos.com',
+  'https://yanacuti1121.github.io', // old GitHub Pages origin, kept until the move is confirmed everywhere
 ];
 
 const MAX_MESSAGES = 20;

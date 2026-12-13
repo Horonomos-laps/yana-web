@@ -17,7 +17,6 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", "__pycache__"}
 OLD_OWNER_URL = re.compile(rf"github\.com/{OLD_OWNER}/|repos/{OLD_OWNER}/")
 # Files that still hold the old owner on purpose. Remove an entry when its file is changed.
 KNOWN_PENDING = {
-    "server.js": "HTTP-Referer header; file is held by the code-quality gate until a decision",
     "docs/demo.cast": "recorded terminal session, not edited by hand",
 }
 UPDATES_SCRIPT = ROOT / "docs" / "assets" / "yana-updates.js"

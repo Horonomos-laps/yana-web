@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yana Studio · 統治されたマルチ agent IDE 2026</title>
+  <meta name="description" content="Yana Studio は Code-OSS（VS Code）をもとに、ひとつの明確な原則で作られています。AI は、透明な監督とあなたの承認のもとで働きます。">
+
+  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Caveat (Handwritten) -->
+  <!-- Core 2026 Design System (Site26 + Studio26) -->
+  <link rel="stylesheet" href="assets/ecosystem-pages.css?v=20260926a">
+  <link rel="stylesheet" href="assets/sakura-site.css?v=20260926a">
+  <link rel="stylesheet" href="assets/yana-white.css?v=20261003ko">
+  <link rel="stylesheet" href="assets/yana-home-upgrade.css?v=20260930c">
+  <link rel="stylesheet" href="assets/yana-nav.css">
+  <link rel="stylesheet" href="assets/site26.css">
+  <link rel="stylesheet" href="assets/studio26.css">
+<link rel="stylesheet" href="assets/yana-polish26.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap">
+<style>html:lang(ja) body, html:lang(ja) body :not(code, pre, kbd, samp, code *, pre *, .c-cmd, .c-arg, .c-comment) {font-family: "Patrick Hand", "Yomogi", cursive, system-ui, sans-serif !important}</style>
+<link rel="stylesheet" href="assets/yana-sketch-nav.css?v=4">
+<link rel="stylesheet" href="assets/yana-sketch-theme.css?v=4">
+<link rel="stylesheet" href="assets/yana-ending.css?v=18">
+</head>
+<body class="sakura-site home-page">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="sk-nav">
+  <a class="sk-brand" href="home-ja-v3.html"><img src="yana-mark.svg" alt="" width="26" height="26">Yana</a>
+  <nav class="sk-links" aria-label="Yana"><a href="home-ja-v3.html">ホーム</a><a href="whitepaper-ja-v3.html">ホワイトペーパー</a><a href="download-ja-v3.html">ダウンロード</a><a href="jnmt/index-v3.html">JNMT</a><a href="updates-ja-v3.html">アップデート</a><a href="legal-notices-ja-v3.html">法的事項</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <details class="sk-lang"><summary aria-label="言語">🌐 日本語</summary><div class="sk-lang-menu"><a href="studio-en-v3.html" hreflang="en" lang="en">English</a><a href="studio-v3.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="studio-ko-v3.html" hreflang="ko" lang="ko">한국어</a><a href="studio-ja-v3.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="studio-zh-v3.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></div></details>
+  <a class="sk-pill" href="download-ja-v3.html">macOS 版をダウンロード</a>
+</header>
+
+
+  <!-- Nền Canvas Chấm Bi Mờ Rìa (Cố định, GPU < 2%) -->
+  <div class="site26-bg-canvas" aria-hidden="true"></div>
+
+  <!-- Thanh Menu Nổi Bo Tròn 2026 với LOGO MỚI CHÍNH THỨC -->
+    
+
+  <main id="main">
+    <!-- 1. Hero Section Studio (Sống động, Nét vẽ tay & Badge lơ lửng) -->
+    <section class="studio-hero-2026">
+      <div class="floating-hero-pill">
+        <span>✨ 2026 ネイティブ Code-OSS IDE</span>
+        <span style="opacity: 0.4;">·</span>
+        <span style="color: #047857;">ローカル優先</span>
+      </div>
+      
+      <h1>
+        AI の作業台。<br>
+        <span class="text-rainbow-2026" style="position: relative;">
+          決めるのはあなた。
+          <svg class="hand-drawn-underline" viewBox="0 0 200 8" preserveAspectRatio="none">
+            <path d="M2,5 C50,2 150,7 198,4" />
+          </svg>
+        </span>
+        <span class="hand-note-tag">← あなたの代わりはいません！</span>
+      </h1>
+
+      <p class="lead-text">
+        次の力と拡張機能はそのまま： <strong>VS Code</strong>。ここでは <strong>常にあなたが主導します</strong>：AI は、あなたの同意なしに危険なコマンドを黙って実行したり、ファイルを上書きしたりできません。
+      </p>
+
+      <div style="display: flex; gap: 16px; justify-content: center; align-items: center; margin-bottom: 36px; flex-wrap: wrap;">
+        <a href="#horizontal-showcase" class="btn-spring-2026 btn-spring-primary">
+          作業環境を見る（横にスクロール）→
+        </a>
+        <a href="#comparison" class="btn-spring-2026 btn-spring-secondary">
+          Studio が AI を統治する仕組み
+        </a>
+      </div>
+
+      <!-- Tab Switcher tương tác chọn video demo -->
+      <div class="studio-tab-bar" id="explore">
+        <button class="studio-tab-btn active" data-studio-tab="tab-work">🎥 IDE と AI の全体</button>
+        <button class="studio-tab-btn" data-studio-tab="tab-terminal">💻 ターミナルとランタイム</button>
+        <button class="studio-tab-btn" data-studio-tab="tab-audit">🛡️ 制御と監査</button>
+      </div>
+
+      <!-- Khung Apple iMac M4 Chuẩn Tỷ Lệ 2000:1702 -->
+      <div class="imac-showcase-wrapper" id="imac-demo">
+        <div class="studio-imac-device">
+          
+          <!-- Màn hình bên trong: Nằm lọt khớp 100% trong bezel Apple -->
+          <div class="studio-imac-screen">
+            <div id="tab-work" class="studio-tab-panel active">
+              <video 
+                src="/videos/work-screen.mp4" 
+                poster="assets/work-screen-poster.webp" 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                preload="metadata"
+                aria-label="Yana Studio の画面録画：Yana が rm コマンドの実行を求め、承認を待ち、監査に記録する様子">
+              </video>
+            </div>
+
+            <div id="tab-terminal" class="studio-tab-panel">
+              <video 
+                src="/videos/screen-terminal.mp4" 
+                poster="assets/terminal-poster.webp" 
+                muted 
+                loop 
+                playsinline 
+                preload="none"
+                aria-label="ターミナルのセッション例：yana-rt chat で Yana がファイルを読み、rm コマンドの実行を求めて承認を待つ">
+              </video>
+            </div>
+
+            <div id="tab-audit" class="studio-tab-panel">
+              <video 
+                src="/videos/screen-capabilities-scrub.mp4" 
+                poster="assets/yana-studio-imac-screen.webp" 
+                muted 
+                loop 
+                playsinline 
+                preload="none"
+                aria-label="Yana Studio の権限制御と監査ログ">
+              </video>
+            </div>
+          </div>
+
+          <!-- Lớp Bezel Apple iMac M4 Blue: Đè lên trên để viền máy và camera hiển thị sắc nét -->
+          <img class="studio-imac-bezel" src="assets/apple-imac-m4-blue.webp" alt="Apple iMac M4 の画面フレーム" width="2000" height="1702" loading="eager">
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dải Marquee 2 hàng chuyển động ngược chiều sống động (OneNotch/Framer Ticker) -->
+    <div class="studio-dual-marquee" aria-hidden="true">
+      <div class="marquee-line marquee-line-forward">
+        <div class="marquee-chip">⚡ Code-OSS ネイティブフォーク</div>
+        <div class="marquee-chip">🍎 Apple Silicon M シリーズ</div>
+        <div class="marquee-chip">🛡️ 危険なコマンドは承認を待つ</div>
+        <div class="marquee-chip">🟢 read_file：許可</div>
+        <div class="marquee-chip">🟠 run_command：クリック待ち</div>
+        <div class="marquee-chip">🔴 write_file：クリック待ち</div>
+        <div class="marquee-chip">🔗 監査チェーンのハッシュログ</div>
+        <div class="marquee-chip">🦙 自分のマシンの Ollama ローカルモデル</div>
+        <div class="marquee-chip">⚡ Code-OSS ネイティブフォーク</div>
+        <div class="marquee-chip">🍎 Apple Silicon M シリーズ</div>
+        <div class="marquee-chip">🛡️ 危険なコマンドは承認を待つ</div>
+        <div class="marquee-chip">🟢 read_file：許可</div>
+        <div class="marquee-chip">🟠 run_command：クリック待ち</div>
+        <div class="marquee-chip">🔴 write_file：クリック待ち</div>
+      </div>
+
+      <div class="marquee-line marquee-line-reverse">
+        <div class="marquee-chip">✨ API キーで使う Claude</div>
+        <div class="marquee-chip">🧠 DeepSeek Reasoner</div>
+        <div class="marquee-chip">🌐 Tiếng Việt · English · 한국어</div>
+        <div class="marquee-chip">🔒 ローカル優先 · キーは keystore に保管</div>
+        <div class="marquee-chip">📋 対話式の diff レビュー</div>
+        <div class="marquee-chip">🎨 Visual Canvas 機能</div>
+        <div class="marquee-chip">✨ API キーで使う Claude</div>
+        <div class="marquee-chip">🧠 DeepSeek Reasoner</div>
+        <div class="marquee-chip">🌐 Tiếng Việt · English · 한국어</div>
+        <div class="marquee-chip">🔒 ローカル優先 · キーは keystore に保管</div>
+        <div class="marquee-chip">📋 対話式の diff レビュー</div>
+      </div>
+    </div>
+
+    <!-- 3. KHÚC CHUYỂN ĐỘNG TRƯỢT NGANG: ẢNH APP YANA STUDIO THẬT TRÊN MACBOOK PRO KHÔNG BỊ CẮT -->
+    <section class="studio-horizontal-section" id="horizontal-showcase">
+      <div class="studio-horizontal-sticky">
+        <div class="studio-horizontal-header">
+          <p class="studio26-eyebrow">スクロール連動の動き</p>
+          <h2 style="font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: var(--ink-primary); margin: 0;">
+            Apple Silicon MacBook Pro 上の実際の Yana Studio IDE
+          </h2>
+        </div>
+
+        <div class="studio-horizontal-track">
+          
+          <!-- Thẻ 1: Màn hình Welcome Yana Studio thật do chính anh chụp -->
+          <div class="glass-panel-2026 horiz-card has-glow-2026">
+            <div>
+              <span class="horiz-card-tag">✨ ホーム画面 · ローカル優先の AI AGENT OS</span>
+              <h3>Yana Studio へようこそ · ローカル優先</h3>
+              <p>実際のようこそ画面：Visual Canvas デザイン、Yana Capabilities パネル、タスクボード、内部 Runtime 接続、監督付き AI アシスタント。</p>
+            </div>
+            
+            <div class="studio-macbook-device">
+              <div class="studio-macbook-screen">
+                <img src="assets/yana-studio-app-tam-welcome.webp" alt="MacBook Pro 上の Welcome to Yana Studio の実際のスクリーンショット" loading="eager" width="1024" height="662">
+              </div>
+              <img class="studio-macbook-bezel" src="assets/apple-macbook-pro-14-silver.webp" alt="Apple MacBook Pro の縁" width="1930" height="1270" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Thẻ 2: Màn hình Cài đặt Models & Usage thật do chính anh chụp -->
+          <div class="glass-panel-2026 horiz-card has-glow-2026">
+            <div>
+              <span class="horiz-card-tag">🛡️ 設定と監督 · 19 プロバイダー</span>
+              <h3>モデルと使用量 · 実際のトークン計測</h3>
+              <p>実際の設定画面：利用中のプロバイダーの割り当てとトークン計測を管理し、Ollama（端末内）、LM Studio、次のバイナリに直接接続します： <code>yana-rt</code>.</p>
+            </div>
+            
+            <div class="studio-macbook-device">
+              <div class="studio-macbook-screen">
+                <img src="assets/yana-studio-app-tam-settings.webp" alt="MacBook Pro 上の Yana の Settings Models &amp; Usage の実際のスクリーンショット" loading="lazy" width="1024" height="662">
+              </div>
+              <img class="studio-macbook-bezel" src="assets/apple-macbook-pro-14-silver.webp" alt="Apple MacBook Pro の縁" width="1930" height="1270" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Thẻ 3: Tự do chọn Model không lo lộ dữ liệu -->
+          <div class="glass-panel-2026 horiz-card has-glow-2026" style="width: clamp(360px, 40vw, 500px);">
+            <div>
+              <span class="horiz-card-tag">🦙 さまざまな知能</span>
+              <h3>オフラインで動かすか、クラウドにつなぐか</h3>
+              <p>ローカルモデルでコードを手元に残すか、最先端の推論モデルを使うか、自由に選べます。</p>
+            </div>
+            <div class="horiz-preview-box">
+              <span style="color: #a78bfa;">• Ollama ローカル：</span> Llama 3.2、Qwen 2.5、DeepSeek R1<br>
+              <span style="color: #38bdf8;">• Anthropic：</span> Claude モデル<br>
+              <span style="color: #34d399;">• OpenAI：</span> GPT モデル<br>
+              <span style="color: #f59e0b;">• 境界のガバナンス：</span> <code>yana-rt <span data-ver-num="rt">1.5.6</span></code>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BẢNG SO SÁNH TRỰC TIẾP: Yana Studio vs Cursor / Copilot -->
+    <section class="studio26-section" id="comparison">
+      <div class="studio26-head">
+        <p class="studio26-eyebrow">制御の仕組み</p>
+        <h2>土台は同じ VS Code。<br><span class="text-rainbow-2026">AI の行動を制御する層がひとつ多い。</span></h2>
+        <p>Yana Studio は、AI が何かをする前に内容を確認し、後で調べられる記録を残したい人のためのものです。</p>
+      </div>
+
+      <div class="glass-panel-2026" style="padding: 36px 30px; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: var(--font-body); font-size: 15px;">
+          <thead>
+            <tr style="border-bottom: 2px solid #e2e8f0;">
+              <th style="padding: 16px 20px; font-family: var(--font-display); font-size: 16px; color: var(--ink-primary); width: 25%;">項目</th>
+              <th style="padding: 16px 20px; font-family: var(--font-display); font-size: 16px; color: #2563eb; width: 38%; background: rgba(37, 99, 235, 0.04); border-radius: 12px 12px 0 0;">✨ Yana Studio（Code-OSS + Runtime）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">基盤</td>
+              <td style="padding: 18px 20px; color: var(--ink-primary); background: rgba(37, 99, 235, 0.04); font-weight: 600;">Code-OSS（標準の VS Code）の直接フォーク</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">シェルコマンドの実行</td>
+              <td style="padding: 18px 20px; color: #047857; background: rgba(37, 99, 235, 0.04); font-weight: 600;">Yana のコマンドは制御層を通り、危険なコマンドは承認を待ちます。すべての破壊的コマンドを捕まえられるフィルターはありません。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">ファイル入出力の制御</td>
+              <td style="padding: 18px 20px; color: var(--ink-primary); background: rgba(37, 99, 235, 0.04); font-weight: 600;">読み取りと書き込みを明確に分けた、見やすい diff プレビュー</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">安全とプライバシー</td>
+              <td style="padding: 18px 20px; color: var(--ink-primary); background: rgba(37, 99, 235, 0.04); font-weight: 600;">ローカルモデル（Ollama、LM Studio、llama.cpp…）ならオフラインで動作</td>
+            </tr>
+            <tr>
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">監査の記録</td>
+              <td style="padding: 18px 20px; color: #2563eb; background: rgba(37, 99, 235, 0.04); border-radius: 0 0 12px 12px; font-weight: 600;">SHA-256 ハッシュ連鎖ログ：行の編集や削除を検知</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Lộ Trình 4 Bước Hành Trình (Journey Steps) -->
+    <section class="studio26-section">
+      <div class="studio26-head">
+        <p class="studio26-eyebrow">明快なワークフロー</p>
+        <h2>目標から結果まで。<br><span class="text-rainbow-2026">すべての段階が見える。</span></h2>
+        <p>Studio はプロジェクト、モデル、作業、判断をひとつの場所にまとめます。各段階に居場所があるので、主導権はあなたのままです。</p>
+      </div>
+
+      <div class="journey-steps-grid">
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">ステップ 01 / プロジェクト</span>
+          <h3>実際のフォルダを開く</h3>
+          <p>自分のコンピュータのプロジェクトを選びます。Studio はフォルダを直接参照し、リポジトリを別の場所にコピーしません。</p>
+        </div>
+
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">ステップ 02 / モデル</span>
+          <h3>知能を選ぶ</h3>
+          <p>ランタイムのカタログからクラウドやローカルのモデルを選びます。モデルを替えても、下にある実行権限が黙って変わることはありません。</p>
+        </div>
+
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">ステップ 03 / 作業</span>
+          <h3>コンテキストとともに作業</h3>
+          <p>同じ作業台で、Yana と話し、エディタでファイルを開き、Git の状態を追い、自分のターミナルを使います。</p>
+        </div>
+
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">ステップ 04 / レビュー</span>
+          <h3>判断は手元に</h3>
+          <p>AI がファイルに触れたりシステムコマンドを実行したりする必要があるとき、Studio は要求を表示し、あなたが確認して承認できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Ranh Giới Quyền Hạn (Two Separate Lanes) -->
+    <section class="studio26-section">
+      <div class="glass-panel-2026 boundary-box">
+        <div class="boundary-copy">
+          <p class="studio26-eyebrow">境界のある権限</p>
+          <h2>あなたのターミナル。<br>AI の操作。<br><span class="text-rainbow-2026">二つの別々の道。</span></h2>
+          <p>自分のシェル端末では直接作業できます。Yana はランタイムと能力の制御層を通ります。AI の出力が勝手にシェルコマンドになることはありません。</p>
+          <a href="governance-ja-v3.html" class="btn-spring-2026 btn-spring-secondary">
+            Truth Gate と Action Gate について知る ↗
+          </a>
+        </div>
+
+        <div class="boundary-lanes">
+          <div class="boundary-lane-item">
+            <small>あなたのレーン（操作者レーン）</small>
+            <strong>直接のターミナル</strong>
+            <span>あなたが打つコマンド → あなたのシェル（完全な制御）</span>
+          </div>
+
+          <div class="boundary-lane-item" style="border-left: 4px solid #3b82f6;">
+            <small>YANA のレーン（監督付き AGENT レーン）</small>
+            <strong>Yana Runtime とゲート</strong>
+            <span>提案 → 境界の確認 → 承認待ち → 監査記録</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Bảng Trạng Thái Minh Bạch (Đã có vs Đang xây) -->
+    <section class="studio26-section">
+      <div class="studio26-head">
+        <p class="studio26-eyebrow">現在の状況</p>
+        <h2>今動くものは？<br><span class="text-rainbow-2026">まだ作っているものは？</span></h2>
+        <p>引き継ぎ文書に沿った正直な報告です。製品の実際の進み具合を利用者に隠しません。</p>
+      </div>
+
+      <div class="status-grid">
+        <div class="glass-panel-2026 status-card">
+          <span class="status-tag ready">利用可能</span>
+          <h3>実際に使える作業環境</h3>
+          <ul>
+            <li>ローカルのプロジェクトとファイル、外部からの変更を防ぐエディタ。</li>
+            <li>タブ、画面分割、検索、スクロールバックを備えた本物のターミナル。</li>
+            <li>Yana ランタイム経由のチャット、会話履歴、即時停止ボタン。</li>
+            <li>安全な表示での Git 状態、worktree、diff。</li>
+            <li>Ollama のローカルモデルとクラウドモデル API に対応。</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel-2026 status-card">
+          <span class="status-tag building">進行中</span>
+          <h3>次の層</h3>
+          <ul>
+            <li>Visual Canvas デザインはまだ実験的です。</li>
+            <li>より詳しい権限と証拠の画面を開発中です。</li>
+            <li>Apple チップ向けの macOS ビルドは <a href="download-ja-v3.html">ダウンロードできます</a>。ad-hoc 署名で、Apple の公証は受けていません。Windows と Linux のインストーラーはまだありません。</li>
+            <li>クラウド同期はありません（ローカルのデータの安全を最優先）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7.5. ĐIỀU KHOẢN PHÁP LÝ & MINH BẠCH BẢN QUYỀN (Legal Terms & Transparency) -->
+    <section class="studio-legal-section" id="legal">
+      <div class="legal-section-header">
+        <span class="tag-badge">🛡️ 透明性と法的条件</span>
+        <h2>出自を明確に。<br><span class="text-rainbow-2026">あなたの権利を最大限に保護。</span></h2>
+        <p>Yana AI は、国際的な知的財産の基準を厳守し、利用者のソースコードを守り、オープンソースコミュニティの著作権を尊重します。</p>
+      </div>
+
+      <div class="legal-cards-grid">
+        <!-- Card 1: Bản quyền Code-OSS -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-visual-studio-code.png" alt="VS Code オープンソース" width="160" height="160">
+            </div>
+            <div>
+              <h3>Code-OSS オープンソースと MIT</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">Microsoft オープンソースの帰属表示</small>
+            </div>
+          </div>
+          <p>Yana Studio は次のオープンソースプロジェクトをもとに作られています： <strong>Code-OSS</strong> これは Microsoft が開始し、次のライセンスで公開されています： <strong>MIT License</strong>.</p>
+          <ul>
+            <li>Yana Studio は独立した製品で、Microsoft Corporation との提携、後援、公式な推奨はありません。</li>
+            <li>"Visual Studio Code" と関連ロゴは Microsoft Corporation の登録商標です。</li>
+            <li>上流の貢献者の著作権はすべて尊重します。</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Bảo mật & Không rò rỉ mã nguồn -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-system-settings.png" alt="プライバシーと安全" width="160" height="160">
+            </div>
+            <div>
+              <h3>データ保護</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">ローカル優先、限界も明確に</small>
+            </div>
+          </div>
+          <p>プロジェクトのソースコードと営業秘密は、最も大切な資産です。Yana Studio は次の設計に基づきます： <strong>ローカル優先</strong>.</p>
+          <ul>
+            <li>ローカルモデル（Ollama、LM Studio、llama.cpp…）なら、プロンプトとコードはマシンから出ません。クラウドプロバイダーを選ぶと、データはそのプロバイダーのポリシーのもとで送信されます。</li>
+            <li>Yana にはあなたのコードを受け取るサーバーはありません。Studio はモデルを直接呼び出します。経由するのは <code>yana-rt</code> あなたのマシン上の上記プログラムです。</li>
+            <li>API キーはプロジェクトのファイルではなく、OS の keystore に暗号化して保存します。</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Trách nhiệm AI & Giám sát con người -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-terminal.png" alt="人間参加型" width="160" height="160">
+            </div>
+            <div>
+              <h3>AI の責任とコードの著作権</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">人間参加型のガバナンス</small>
+            </div>
+          </div>
+          <p>Yana AI は技術的な補助にすぎません。 <strong>実行の決定権は常にあなたにあります</strong>.</p>
+          <ul>
+            <li>権限が必要なコマンドは承認を待ちます。ただし、事前に許可したもの（記憶した承認、権限レベル、Auto モード）は除きます。承認されたコマンドはあなたのアカウントの権限で実行され、隔離されません。</li>
+            
+            <li>Yana Studio は GPL-3.0 ライセンスで公開しています。モデルが生成した内容の権利は、使用するモデルプロバイダーの規約によります。</li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Nhãn hiệu Apple & macOS Ecosystem -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-finder.png" alt="macOS との互換性" width="160" height="160">
+            </div>
+            <div>
+              <h3>macOS との互換性と Apple の商標</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">Apple Inc. の商標に関する免責事項</small>
+            </div>
+          </div>
+          <p>Yana Studio は macOS と Apple Silicon プロセッサ向けに最適化されています。</p>
+          <ul>
+            <li>macOS、MacBook Pro、iMac、Apple Silicon（M1/M2/M3/M4）は、米国およびその他の国における Apple Inc. の登録商標です。</li>
+            <li>Yana AI は、macOS で最高の統治された IDE 体験を目指す独立系ソフトウェアプロジェクトです。</li>
+            <li>表示している macOS アプリのアイコンは、開発ツールの互換性を示すためのものです。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legal-cta-bar">
+        <span>保証、免責、配布ライセンスの詳細が必要ですか？</span>
+        <button type="button" class="btn-spring-2026 btn-spring-secondary" id="btn-open-legal-modal" style="padding: 10px 24px; font-size: 14px;">
+          📜 利用規約（EULA）の全文を読む ↗
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. ĐOẠN KẾT: HỆ THỐNG CÁC ỨNG DỤNG MACOS QUAY QUANH LÕI YANA AI -->
+    <section class="studio-closing-2026">
+      <!-- Cụm Lõi Trung Tâm & 3 Vòng Quỹ Đạo Đồng Tâm -->
+      <div class="orbital-center-anchor">
+        <!-- Logo Lõi Con Thỏ Cyberpunk Xanh Neon Phát Sáng Hào Quang -->
+        <div class="studio-closing-emblem">
+          <img src="yana-mark.svg" alt="Yana Studio の中心エンブレム" width="150" height="150">
+        </div>
+
+        <!-- 3 Vòng Quỹ Đạo Xoay Quanh Lõi -->
+        <div class="orbital-system" aria-hidden="true">
+          <!-- Vòng 1: Cốt lõi phát triển (Bán kính 150px) -->
+          <div class="orbit-ring orbit-ring--1">
+            <div class="orbit-ring-track">
+              <div class="orbit-node" style="--angle: 0deg; --radius: 150px; --node-size: 44px;" title="macOS Finder">
+                <span class="orbit-tooltip">Finder</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-finder.png" alt="Finder" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 90deg; --radius: 150px; --node-size: 44px;" title="Terminal (zsh)">
+                <span class="orbit-tooltip">Terminal</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-terminal.png" alt="Terminal" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 180deg; --radius: 150px; --node-size: 44px;" title="Visual Studio Code">
+                <span class="orbit-tooltip">VS Code</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-visual-studio-code.png" alt="VS Code" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 270deg; --radius: 150px; --node-size: 44px;" title="Xcode Beta">
+                <span class="orbit-tooltip">Xcode</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-xcode-beta.png" alt="Xcode" width="160" height="160">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vòng 2: AI Engines & DevOps (Bán kính 260px) -->
+          <div class="orbit-ring orbit-ring--2">
+            <div class="orbit-ring-track">
+              <div class="orbit-node" style="--angle: 30deg; --radius: 260px; --node-size: 40px;" title="Claude AI">
+                <span class="orbit-tooltip">Claude AI</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-claude.png" alt="Claude" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 90deg; --radius: 260px; --node-size: 40px;" title="Google Gemini">
+                <span class="orbit-tooltip">Gemini AI</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-gemini.png" alt="Gemini" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 150deg; --radius: 260px; --node-size: 40px;" title="ChatGPT">
+                <span class="orbit-tooltip">ChatGPT</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-chatgpt.png" alt="ChatGPT" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 210deg; --radius: 260px; --node-size: 40px;" title="Docker Desktop">
+                <span class="orbit-tooltip">Docker</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-docker.png" alt="Docker" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 270deg; --radius: 260px; --node-size: 40px;" title="Warp AI Terminal">
+                <span class="orbit-tooltip">Warp Terminal</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-warp.png" alt="Warp" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 330deg; --radius: 260px; --node-size: 40px;" title="Figma Design">
+                <span class="orbit-tooltip">Figma</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-figma.png" alt="Figma" width="160" height="160">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vòng 3: Trình duyệt & Năng suất (Bán kính 380px) -->
+          <div class="orbit-ring orbit-ring--3">
+            <div class="orbit-ring-track">
+              <div class="orbit-node" style="--angle: 0deg; --radius: 380px; --node-size: 34px;" title="Safari">
+                <span class="orbit-tooltip">Safari</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-safari.png" alt="Safari" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 45deg; --radius: 380px; --node-size: 34px;" title="Google Chrome">
+                <span class="orbit-tooltip">Chrome</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-google-chrome.png" alt="Chrome" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 90deg; --radius: 380px; --node-size: 34px;" title="Ghostty">
+                <span class="orbit-tooltip">Ghostty</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-ghostty.png" alt="Ghostty" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 135deg; --radius: 380px; --node-size: 34px;" title="Cursor AI">
+                <span class="orbit-tooltip">Cursor</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-cursor.png" alt="Cursor" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 180deg; --radius: 380px; --node-size: 34px;" title="Obsidian">
+                <span class="orbit-tooltip">Obsidian</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-obsidian.png" alt="Obsidian" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 225deg; --radius: 380px; --node-size: 34px;" title="Discord">
+                <span class="orbit-tooltip">Discord</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-discord.png" alt="Discord" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 270deg; --radius: 380px; --node-size: 34px;" title="Telegram">
+                <span class="orbit-tooltip">Telegram</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-telegram.png" alt="Telegram" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 315deg; --radius: 380px; --node-size: 34px;" title="Zalo">
+                <span class="orbit-tooltip">Zalo</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-zalo.png" alt="Zalo" width="160" height="160">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-closing-shell">
+        <h2>
+          試してみる準備は<br>
+          <span class="text-rainbow-2026">できましたか？ Mac で Yana Studio を。</span>
+        </h2>
+
+        <p>
+          安全で透明なローカル優先の IDE。すべての判断はあなたのものです。
+        </p>
+
+        <div class="studio-closing-actions">
+          <a href="download-ja-v3.html" class="btn-spring-2026 btn-spring-primary" style="padding: 16px 36px; font-size: 16px;">
+            macOS 版 Yana をダウンロード ↓
+          </a>
+          <a href="runtime-ja-v3.html" class="btn-spring-2026 btn-spring-secondary" style="padding: 16px 32px; font-size: 16px;">
+            ランタイムのアーキテクチャ ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<section class="sk-final" aria-labelledby="sk-final-title">
+  <div class="sk-field" aria-hidden="true"><span class="sk-tile sk-tile--l1" style="--x:22%;--y:26%;--rot:-8deg;--c2:#bbf7d0;--d:1.9s">✓</span><span class="sk-tile sk-tile--l0" style="--x:24%;--y:72%;--rot:6deg;--c2:#cbd5e1;--d:0.9s">&gt;_</span><span class="sk-tile sk-tile--l2" style="--x:12%;--y:48%;--rot:12deg;--c2:#ddd6fe;--d:3.9s">⛓</span><span class="sk-tile sk-tile--l1" style="--x:72%;--y:22%;--rot:10deg;--c2:#fde68a;--d:0.4s">🔒</span><span class="sk-tile sk-tile--l0" style="--x:74%;--y:70%;--rot:-6deg;--c2:#fecdd3;--d:3.2s">✋</span><span class="sk-tile sk-tile--l0" style="--x:85%;--y:36%;--rot:8deg;--c2:#a7f3d0;--d:2.2s"><b>ALLOW</b></span><span class="sk-tile sk-tile--l1" style="--x:33%;--y:90%;--rot:-10deg;--c2:#bfdbfe;--d:0.3s">🛡</span><span class="sk-tile sk-tile--l2" style="--x:58%;--y:82%;--rot:14deg;--c2:#fed7aa;--d:3.0s">⏸</span><span class="sk-tile sk-tile--l1" style="--x:8%;--y:74%;--rot:-12deg;--c2:#fecdd3;--d:0.2s"><b>DENY</b></span><span class="sk-tile sk-tile--l2" style="--x:90%;--y:66%;--rot:-4deg;--c2:#c7d2fe;--d:2.6s">🧠</span><span class="sk-tile sk-tile--l2" style="--x:36%;--y:14%;--rot:6deg;--c2:#bae6fd;--d:0.4s">📁</span><span class="sk-tile sk-tile--l1" style="--x:80%;--y:84%;--rot:10deg;--c2:#cbd5e1;--d:0.5s">⌘</span><span class="sk-tile sk-tile--l2" style="--x:18%;--y:86%;--rot:-14deg;--c2:#fef08a;--d:2.5s">🔑</span><span class="sk-tile sk-tile--l2" style="--x:94%;--y:14%;--rot:6deg;--c2:#fde68a;--d:5.0s"><b>ASK</b></span><span class="sk-tile sk-tile--l0" style="--x:4%;--y:28%;--rot:-10deg;--c2:#e9d5ff;--d:0.7s">📜</span><span class="sk-tile sk-tile--l2" style="--x:62%;--y:10%;--rot:-8deg;--c2:#99f6e4;--d:1.3s">🌐</span><span class="sk-tile sk-tile--l2" style="--x:50%;--y:92%;--rot:4deg;--c2:#cbd5e1;--d:3.8s">{ }</span><span class="sk-tile sk-tile--l2" style="--x:16%;--y:40%;--rot:10deg;--c2:#bfdbfe;--d:5.7s">🐇</span><span class="sk-tile sk-tile--l2" style="--x:86%;--y:50%;--rot:-6deg;--c2:#fde68a;--d:3.5s">⚠</span><span class="sk-tile sk-tile--l0" style="--x:96%;--y:90%;--rot:12deg;--c2:#fecdd3;--d:2.4s"><b>rm</b></span><span class="sk-tile sk-tile--l2" style="--x:2%;--y:92%;--rot:-8deg;--c2:#fecaca;--d:5.9s"><b>VI</b></span><span class="sk-tile sk-tile--l2" style="--x:48%;--y:4%;--rot:0deg;--c2:#ddd6fe;--d:0.3s">↺</span></div>
+  <div class="sk-final-inner">
+    <div class="sk-emblem" aria-hidden="true"><img src="yana-mark.svg" alt="" width="56" height="56"></div>
+    <h2 id="sk-final-title"><em>動く</em> Yana。</h2>
+    <div class="sk-final-actions"><a class="sk-dl" href="download-ja-v3.html">macOS 版 Yana をダウンロード ↓</a><a href="architecture-ja-v3.html">アーキテクチャを見る ↗</a></div>
+    <p class="sk-final-links"><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">ソースコードを見る ↗</a><a href="updates-ja-v3.html">開発の歩みを追う ↗</a></p>
+  </div>
+</section>
+<footer class="sk-site-footer">
+  <div class="sk-foot-inner">
+    <div class="sk-foot-brand"><a href="home-ja-v3.html"><img src="yana-mark.svg" alt="" width="28" height="28">Yana</a><p>AI が働き、あなたが権限を握る。知性は変わっても、権限は揺るがない。</p><div class="sk-social"><button type="button" data-sk-share aria-label="このページを共有" title="このページを共有"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><a href="https://www.facebook.com/profile.php?id=61597146279055" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.8l.5-3.4h-3.3V8.500c0-1 .5-1.8 2-1.800h1.500V3.800c-.3 0-1.300-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.800H7.700V14h2.800v8z"/></svg></a><a href="https://x.com/yanavty" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.800 3h6.4l4.4 5.9zM16.7 19.200h1.7L7.4 4.700H5.600z"/></svg></a><a href="https://www.linkedin.com/in/t%C3%A2m-v%C5%A9-b6aa07402" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7v8h2.600v-8zm1.300-4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.500 10v8h2.600v-4.200c0-2.300 2.400-2.300 2.400 0V18H18v-5.100c0-3.600-3.700-3.500-4.900-1.700V10z" fill-rule="evenodd"/></svg></a><a href="https://www.youtube.com/@yanacuti1121" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M22 8.200a3 3 0 0 0-2.700-2.7C17.500 5.200 12 5.200 12 5.200s-5.500 0-7.300.3A3 3 0 0 0 2 8.200C1.800 10 1.800 12 1.800 12s0 2 .2 3.800a3 3 0 0 0 2.700 2.7c1.800.3 7.3.3 7.3.3s5.500 0 7.3-.3a3 3 0 0 0 2.700-2.7c.2-1.800.2-3.800.2-3.800s0-2-.2-3.800zM10 15V9l5.200 3z"/></svg></a><a href="https://www.instagram.com/yana.11214/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.700h.01"/></svg></a><a href="https://www.tiktok.com/@.yana018" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 3h3c.2 2.300 1.700 3.900 4 4.100v3.100c-1.5 0-2.900-.5-4-1.300v6.300a5.800 5.800 0 1 1-5.800-5.800c.3 0 .6 0 .9.100v3.200a2.7 2.7 0 1 0 1.9 2.500z"/></svg></a><a href="https://discord.gg/3jP8YfnC" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8.500 5c-1.500.2-2.900.7-4 1.400C2.600 9.400 2 13 2.200 16.700c1.500 1.200 3.100 2 4.800 2.300l1.100-1.800c-.6-.2-1.200-.5-1.700-.9 3.500 1.600 7.700 1.600 11.200 0-.5.4-1.100.7-1.700.9L17 19c1.700-.3 3.300-1.100 4.8-2.300.2-3.700-.4-7.300-2.300-10.300-1.100-.7-2.500-1.200-4-1.400l-.5 1.100a14 14 0 0 0-6 0zM8.800 10.500c1 0 1.700.9 1.700 1.900s-.7 1.9-1.700 1.9-1.700-.9-1.7-1.9.7-1.900 1.700-1.900zm6.4 0c1 0 1.7.9 1.7 1.900s-.7 1.9-1.7 1.9-1.700-.9-1.700-1.9.7-1.900 1.7-1.900z"/></svg></a><a href="https://zalo.me/0374955390" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><span aria-hidden="true" class="sk-zalo">Zalo</span></a><a href="mailto:phamlongh230@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></div>
+    <nav class="sk-foot-col" aria-label="製品"><strong>製品</strong>
+      <a href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">Yana Studio</a><a href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">Yana Wheelbot</a><a href="download-ja-v3.html">Download &amp; CLI</a>
+      <a href="updates-ja-v3.html">アップデート</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CURRENT-MILESTONE.md" target="_blank" rel="noopener noreferrer">CURRENT-MILESTONE.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="ドキュメントと技術資料"><strong>ドキュメントと技術資料</strong>
+      <a href="whitepaper-ja-v3.html"><strong>技術ホワイトペーパー</strong></a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">PHILOSOPHY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="リソース"><strong>リソース</strong>
+      <a href="support-ja-v3.html">サポートとお問い合わせ</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md" target="_blank" rel="noopener noreferrer">Acknowledgements ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/docs/history/LINEAGE.md" target="_blank" rel="noopener noreferrer">Lineage ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="法的事項"><strong>法的事項</strong>
+      <a href="legal-notices-ja-v3.html">法的通知と著作権</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License ↗</a>
+      <a href="https://github.com/Horonomos-laps/yana-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://vutam.link/" target="_blank" rel="noopener noreferrer">vutam.link ↗</a></nav>
+  </div>
+  <div class="sk-foot-bottom">© 2026 Yana AI · Vũ Văn Tâm · オープンソースのコンポーネントはそれぞれのライセンスに従います。</div>
+</footer>
+<script src="assets/yana-share.js" defer></script>
+<script src="assets/yana-orbit.js?v=12" defer></script>
+<section class="sk-legal" aria-labelledby="sk-legal-title">
+  <h2 id="sk-legal-title">このサイトの利用条件</h2>
+  <ul><li><b>著作権とライセンス。</b> Yana AI（CLI とランタイム）は Apache 2.0 ライセンス、Yana Studio とこのウェブサイトは GPL-3.0 ライセンスで提供されます。本サイトのコンテンツとインターフェースは © 2026 Yana。オープンソースのコンポーネントはそれぞれのライセンスに従います。</li><li><b>商標。</b> Yana の名称、ロゴ、ブランド要素はソースコードのライセンスの対象外です（Apache 2.0 第 6 条を参照。GPL-3.0 は商標の使用権を与えません）。書面による許可なく、あなたの製品が Yana である、または Yana の支援を受けていると誤解させる形で使用しないでください。</li><li><b>説明用の例。</b> 本サイトの画面、コマンド、承認ボックスは説明のためにブラウザ内で動作するもので、あなたのコンピューター上でコマンドが実行されることはありません。</li><li><b>Apple の商標。</b> Apple、iMac、MacBook、macOS は、米国およびその他の国で登録された Apple Inc. の商標です。iMac と MacBook Pro のフレームは Apple Design Resources から引用しています。Yana は Apple と提携しておらず、Apple の支援も受けていません。</li><li><b>画像。</b> デバイス画面の壁紙は、Apple Inc. が著作権を持つ iMac の壁紙です。</li><li><b>フォント。</b> Google Fonts の Nunito、Plus Jakarta Sans、Patrick Hand、Caveat、JetBrains Mono を SIL Open Font License に基づいて使用しています。</li></ul>
+  <p class="sk-legal-links">全文を読む： <a href="legal-notices-ja-v3.html">法的通知</a><a href="privacy-ja-v3.html">プライバシー</a><a href="acknowledgements-ja-v3.html">謝辞</a></p>
+</section>
+
+
+  <!-- 9. Chân Trang Chuẩn Đầy Đủ (Footer) với LOGO MỚI CHÍNH THỨC -->
+  <p class="studio-ack" style="max-width:1100px;margin:0 auto;padding:0 24px 28px;color:#4b5563;font-size:.92rem;line-height:1.65">Yana Studio は Code-OSS（オープンソースの Visual Studio Code）をもとに、MIT ライセンスのもとで作られています。</p>
+  
+
+  <!-- Script tương tác 2026 -->
+  <script src="assets/site26.js?v=20261020k"></script>
+
+  <!-- MODAL ĐIỀU KHOẢN PHÁP LÝ & THỎA THUẬN NGƯỜI DÙNG TOÀN VĂN (EULA) -->
+  <div class="legal-modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="legal-modal-content">
+      <div class="legal-modal-header">
+        <h3 id="modal-title">利用規約、著作権、ユーザー合意</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-modal" aria-label="ダイアログを閉じる">✕</button>
+      </div>
+      <div class="legal-modal-body">
+        <p style="color: #64748b; font-size: 13px;">バージョン 1.6 · 2026年10月20日発効 · Yana Studio と Yana AI エコシステムに適用。</p>
+
+        <h4>1. 法的根拠と Code-OSS のオープンソース著作権</h4>
+        <p>Yana Studio は独立した統合開発環境（IDE）で、次のオープンソースから開発しています： <strong>Code-OSS</strong> これは Microsoft Corporation が開始したもので、ライセンスは <strong>MIT License</strong>です。Code-OSS のソースコードは、MIT License に完全に従って使用、変更、配布しています。Yana AI は Microsoft Corporation を代表せず、同社の後援、公式提携、推奨を受けていません。"Visual Studio Code" の商標と VS Code のロゴは Microsoft Corporation に帰属します。</p>
+
+        <h4>2. プライバシーの約束とソースコードのデータ保護</h4>
+        <p>Yana Studio はローカル優先の安全設計（Local-First Architecture）です：</p>
+        <p>• ローカル AI モデル（Ollama、Apple Silicon Metal のローカル LLM）に接続する場合、ファイル、プロンプト、git diff、コマンド履歴は端末の外に送信しません。</p>
+        <p>• 自分で用意した API キーでクラウドモデルを使う場合（Bring Your Own Key、BYOK）、データは選んだプロバイダーの API エンドポイントにだけ送られます。</p>
+        <p>• Yana はあなたのソースコードを受け取るサーバーを運用していません。</p>
+
+        <h4>3. 人による監督の原則と実行の免責（Human-in-the-Loop）</h4>
+        <p>Yana Studio は 6 段階のリスクレベル（L0〜L5）を持つ Action Gate を備えます。権限が必要な操作はあなたの確認を待ちます。ただし、記憶した承認、権限レベル、Auto モードで事前に許可したものは除きます。すべての破壊的操作を検知できるフィルターはなく、承認されたコマンドは隔離されずにあなたのアカウントの権限で実行されます。</p>
+        <p>システムが警告した後に、利用者自身が破壊的コマンドを承認して生じた損害について、Yana AI は責任を負いません。</p>
+
+        <h4>4. 生成されたコードの知的財産</h4>
+        <p>Yana AI は、Yana Studio で作ったものについて、ライセンス権や料金を主張しません。AI モデルが生成した内容の権利は、モデルプロバイダーの規約と適用法によります。このページはそれらを代わって法的に約束するものではありません。</p>
+
+        <h4>5. macOS の商標表示と Apple のハードウェア</h4>
+        <p>Apple、macOS、MacBook Pro、iMac、Apple Silicon（M1、M2、M3、M4）は、米国およびその他の国における Apple Inc. の登録商標です。Yana Studio は Apple Silicon の性能を活かすよう技術的に最適化していますが、Apple Inc. と商業的な関係のない独立したソフトウェアです。</p>
+
+        <h4>6. ハッシュ連鎖の監査ログ（Audit Chain Hash Log）</h4>
+        <p>Yana Studio は、コマンド承認セッションの履歴を、あなたのマシン上にローカルの SHA-256 ハッシュ連鎖として保存します。行の編集や削除は検知されます。これは検知の仕組みであり、改ざんを絶対に防ぐものではありません。この記録は、組織の情報セキュリティ準拠監査（Compliance Audit）のための透明な技術的証拠です。</p>
+
+        <h4>7. 保証の制限とソフトウェア利用条件</h4>
+        <p>本ソフトウェアは「現状のまま（AS IS）」で提供され、明示か黙示かを問わず、いかなる保証もありません。Yana AI チームは、公式のオープンソースリポジトリを通じて、安全パッチと品質改善を継続して公開します。</p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-spring-2026 btn-spring-primary" id="btn-modal-agree" style="padding: 10px 24px; font-size: 14px;">
+          理解して同意します
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Xử lý mở/đóng Modal Điều khoản Pháp lý
+    const legalModal = document.getElementById("legal-modal");
+    const btnOpenModal = document.getElementById("btn-open-legal-modal");
+    const btnCloseModal = document.getElementById("btn-close-modal");
+    const btnModalAgree = document.getElementById("btn-modal-agree");
+
+    function openLegalModal() {
+      if (legalModal) {
+        legalModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function closeLegalModal() {
+      if (legalModal) {
+        legalModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    }
+
+    if (btnOpenModal) btnOpenModal.addEventListener("click", openLegalModal);
+    if (btnCloseModal) btnCloseModal.addEventListener("click", closeLegalModal);
+    if (btnModalAgree) btnModalAgree.addEventListener("click", closeLegalModal);
+
+    // Đóng khi click ngoài hộp thoại
+    if (legalModal) {
+      legalModal.addEventListener("click", (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+    }
+
+    // Đóng khi nhấn phím Escape
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && legalModal && legalModal.classList.contains("open")) {
+        closeLegalModal();
+      }
+    });
+  </script>
+
+  <script src="assets/sakura-site.js"></script>
+  <script src="assets/release-facts.js" defer></script>
+<script src="assets/yana-cursors.js?v=6" defer></script>
+</body>
+</html>

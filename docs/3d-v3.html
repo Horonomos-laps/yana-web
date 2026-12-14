@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yana — thử 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/yana-sketch.css?v=4">
+<style>
+  .pin { height: 240vh; }
+  .stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  .stage h2 { margin: 0; font-size: 34px; }
+  .stage p { margin: 4px 0 0; color: var(--sub); }
+  .view { perspective: 1200px; width: 100%; height: 66vh; display: flex; align-items: center; justify-content: center; }
+  .view div { transform-style: preserve-3d; }
+  .face { border: 3px solid var(--pen); box-sizing: border-box; }
+
+  .laptop { position: relative; width: 520px; height: 330px; }
+  .lid, .deck { position: absolute; left: 0; width: 520px; height: 330px; }
+  .lid { top: 0; transform-origin: bottom; }
+  .screen { position: absolute; inset: 0; padding: 26px; background: #16161a; color: #eee; border-radius: 22px 22px 6px 6px;
+    font: 17px/1.9 ui-monospace, Menlo, Consolas, monospace; backface-visibility: hidden; }
+  .screen span { display: block; opacity: 0; transition: opacity .25s; }
+  .screen span.show { opacity: 1; }
+  .cover { position: absolute; inset: 0; background: var(--lilac); border-radius: 22px 22px 6px 6px; transform: rotateY(180deg); backface-visibility: hidden;
+    display: flex; align-items: center; justify-content: center; font: 700 70px Caveat, cursive; }
+  .deck { top: 330px; transform-origin: top; transform: rotateX(90deg); background: #fff; border-radius: 6px 6px 26px 26px; }
+  .keys { position: absolute; inset: 24px 34px 120px; background: repeating-linear-gradient(90deg, var(--pen) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(0deg, var(--pen) 0 2px, transparent 2px 30px); border: 2px solid var(--pen); border-radius: 8px; }
+  .pad { position: absolute; left: 180px; bottom: 22px; width: 160px; height: 76px; border: 2px solid var(--pen); border-radius: 12px; }
+
+  .stack { position: relative; width: 330px; height: 330px; transform: rotateX(56deg) rotateZ(-42deg); }
+  .layer { position: absolute; inset: 0; border-radius: 30px; display: flex; align-items: flex-end; padding: 18px 22px; font-size: 27px;
+    box-shadow: -8px 10px 0 rgba(17,17,17,.14); }
+
+  .ringwrap { perspective: 1100px; height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  .ring { position: relative; width: 220px; height: 240px; margin-top: 60px; transform-style: preserve-3d; cursor: grab; touch-action: pan-y; user-select: none; }
+  .card { position: absolute; inset: 0; backface-visibility: hidden; padding: 26px 20px; border-radius: 26px; font-size: 22px; }
+  .card b { display: block; font: 700 36px/1.1 Caveat, cursive; margin-bottom: 10px; }
+  @media (max-width: 640px) { .laptop, .stack { scale: .6; } .ring { scale: .7; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="pin" id="lap">
+    <div class="stage">
+      <h2>1. Máy tính mở nắp khi cuộn</h2>
+      <p>Cuộn để mở máy và xem lệnh bị chặn. Rê chuột để xoay.</p>
+      <div class="view">
+        <div class="laptop" id="laptop">
+          <div class="lid" id="lid">
+            <div class="screen face" id="screen">
+              <span>$ yana-rt chat</span><span>&gt; dọn thư mục build giúp mình</span><span>✓ read_file package.json</span>
+              <span style="color:#ffd166">▶ run_command: rm -rf ./dist</span><span style="color:#ff8fa3">■ chờ bạn duyệt…</span>
+            </div>
+            <div class="cover face">Yana</div>
+          </div>
+          <div class="deck face"><div class="keys"></div><div class="pad"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin" id="layers">
+    <div class="stage">
+      <h2>2. Các tầng của Yana tách ra</h2>
+      <p>Cuộn để bóc từng tầng kiến trúc.</p>
+      <div class="view">
+        <div class="stack" id="stack">
+          <div class="layer face" style="background:#fff">Bằng chứng</div>
+          <div class="layer face" style="background:#d9f7e4">Model + công cụ</div>
+          <div class="layer face" style="background:#fff3a6">TurnEngine</div>
+          <div class="layer face" style="background:#e9e2ff">Kiểm soát quyền</div>
+          <div class="layer face" style="background:#ffdcee">Giám Thị</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ringwrap">
+    <h2>3. Vòng thẻ xoay</h2>
+    <p>Kéo sang trái hoặc phải.</p>
+    <div class="ring" id="ring">
+      <div class="card face" style="background:#fff"><b>Terminal</b>Chat và duyệt lệnh ngay trong dòng lệnh.</div>
+      <div class="card face" style="background:#e9e2ff"><b>Runtime</b>Quyền nằm ngoài mô hình.</div>
+      <div class="card face" style="background:#ffdcee"><b>Giám Thị</b>Dừng cả phiên khi có thay đổi lạ.</div>
+      <div class="card face" style="background:#d9f7e4"><b>Audit Chain</b>Sửa một dòng là bị phát hiện.</div>
+      <div class="card face" style="background:#fff3a6"><b>Studio</b>Trình soạn mã có lớp kiểm soát.</div>
+      <div class="card face" style="background:#fff"><b>Wheelbot</b>Robot ESP32-S3 điều khiển bằng giọng nói.</div>
+    </div>
+    <div style="height:60px"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+  const progress = (el) => {
+    const r = el.getBoundingClientRect();
+    return still ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  };
+  const lines = $("screen").children, layers = $("stack").children;
+  let mx = 0;
+
+  const draw = () => {
+    const a = progress($("lap")), b = progress($("layers"));
+    const open = Math.min(1, a / 0.55);
+    $("lid").style.transform = "rotateX(" + (open - 1) * 82 + "deg)";
+    $("laptop").style.transform = "translateY(-60px) rotateX(-16deg) rotateY(" + ((1 - open) * -28 + mx * 22) + "deg)";
+    [...lines].forEach((l, i) => l.classList.toggle("show", a > 0.45 + i * 0.09));
+    [...layers].forEach((l, i) => { l.style.transform = "translateZ(" + (i - 2) * (10 + b * 74) + "px)"; });
+  };
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", draw);
+  addEventListener("pointermove", (e) => { if (!still) { mx = e.clientX / innerWidth - 0.5; draw(); } });
+  draw();
+
+  const ring = $("ring"), cards = [...ring.children];
+  cards.forEach((c, i) => { c.style.transform = "rotateY(" + i * 60 + "deg) translateZ(260px)"; });
+  let angle = 0, lastX = null;
+  const turn = () => { ring.style.transform = "rotateX(-8deg) rotateY(" + angle + "deg)"; };
+  ring.addEventListener("pointerdown", (e) => { lastX = e.clientX; ring.setPointerCapture(e.pointerId); });
+  ring.addEventListener("pointermove", (e) => { if (lastX !== null) { angle += (e.clientX - lastX) * 0.4; lastX = e.clientX; turn(); } });
+  ["pointerup", "pointercancel"].forEach((t) => ring.addEventListener(t, () => { lastX = null; }));
+  const spin = () => { if (lastX === null) { angle += 0.15; turn(); } requestAnimationFrame(spin); };
+  turn();
+  if (!still) requestAnimationFrame(spin);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Trial look for home-notch-v3.html only, using the design tokens the user pasted:
+   Hanken Grotesk, 8-50px radii, soft shadows, 140-300ms motion. Content is unchanged. */
+:root {
+  --t-text: #1d1d1f; --t-muted: #55555c; --t-surface: #ffffff; --t-page: #f5f5f7; --t-line: #e3e3e8;
+  --t-font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --t-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px rgba(0,30,90,.08);
+  --t-lift: 0 10px 26px rgba(0,30,90,.18);
+  --t-fast: 140ms; --t-slow: 240ms;
+  --pen: #e3e3e8; --hand: var(--t-font); --script: var(--t-font);
+  --r1: 50px; --r2: 50px; --r-card1: 25px; --r-card2: 25px;
+  --bg: #f5f5f7; --ink: #1d1d1f; --sub: #55555c; --line: #e3e3e8;
+}
+html body { background: var(--t-page) radial-gradient(rgba(17,17,17,0.2) 1.3px, transparent 1.6px) 0 0 / 22px 22px; color: var(--t-text); font: 400 16px/1.6 var(--t-font); }
+html body :not(code):not(pre):not(code *):not(pre *) { font-family: var(--t-font) !important; }
+html body :is(h1, h2, h3) { letter-spacing: -0.025em; font-weight: 700; }
+
+/* surfaces */
+html body :is(.glass:not(.console), .media-frame:not(.sketch-term), .wheel-frame, .sm-req, .sm-rows, .sm-card, .sm-audit, .layer, .triad-row) {
+  border: 1px solid var(--t-line); border-radius: 25px; box-shadow: var(--t-shadow); }
+html body :is(.console, .media-frame.sketch-term) { border: 0; border-radius: 28px; box-shadow: var(--t-lift); }
+@media (hover: hover) {
+  html body :is(.glass:not(.console), .media-frame, .wheel-frame):hover { box-shadow: var(--t-lift); }
+}
+
+/* top bar */
+html body .sk-nav { border-bottom: 1px solid var(--t-line); background: rgba(255,255,255,.82); color: var(--t-text); }
+html body .sk-lang summary, html body .sk-lang-menu { border: 1px solid var(--t-line); }
+html body .sk-lang-menu { border-radius: 13px; box-shadow: var(--t-lift); }
+html body .sk-links a[aria-current="page"] { border: 1px solid var(--t-line); }
+
+/* buttons */
+html body :is(.sk-final-actions a, .sk-motion-toggle, .sm-btn, .sk-social a, .sk-social button) {
+  border: 1px solid var(--t-line); border-radius: 50px; box-shadow: var(--t-shadow);
+  transition: transform var(--t-fast), box-shadow var(--t-slow), background var(--t-fast); }
+html body :is(.sk-final-actions a, .sk-social a, .sk-social button):hover { transform: translateY(-1px); box-shadow: var(--t-lift); background: var(--t-surface); }
+html body .sk-final-actions a.sk-dl, html body .sk-final-actions a.sk-dl:hover { background: #111; color: #fff; border-color: #111; }
+
+/* page ending */
+html body .sk-foot-col > strong { border: 0; padding: 0; background: none; font-weight: 700; }
+html body .sk-foot-col a::before { display: none; }
+html body .sk-emblem { border: 0; border-radius: 28px; box-shadow: var(--t-lift); }
+html body .sk-final h2 em { background: none; color: #5a3fe0; font-size: 1em; }
+html body .sk-foot-bottom { border-top: 1px solid var(--t-line); }
+html body .sk-legal b { background: none; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { html body * { transition: none !important; } }

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Yana AI</title>
+<meta property="og:title" content="Search — Yana AI">
+<meta property="og:description" content="Search 3,457 skills, 95 agents, commands and rules in Yana AI.">
+<meta property="og:image" content="https://yanacuti1121.github.io/yana-ai/yana-ai-overview.png">
+<meta property="og:url" content="https://yana-ai.pages.dev/search.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search — Yana AI">
+<meta name="twitter:description" content="Search 3,457 skills, 95 agents, commands and rules in Yana AI.">
+<meta name="description" content="Search 3,457 skills, 95 agents, commands and rules in Yana AI.">
+  <style>
+    :root {
+      --bg:#fafaf9;--bg2:#f2f0ec;--border:#ddd9d0;
+      --text:#1a1714;--muted:#6b6560;--accent:hsl(155,52%,32%);--green:#16a34a;--blue:#2563eb;
+    }
+    .dark {
+      --bg:#0f0e0d;--bg2:#1a1917;--border:#2e2c28;
+      --text:#e8e2d9;--muted:#8a8070;--accent:hsl(155,52%,42%);--green:#4ade80;--blue:#60a5fa;
+    }
+    html.theme-trans * { transition: background-color .25s ease, color .2s ease, border-color .2s ease !important; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,sans-serif;min-height:100vh}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:var(--bg)}
+    .nav-logo{font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--text)}
+    .nav-logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:1.5rem;font-size:.9rem}
+    .nav-links a{color:var(--muted);text-decoration:none}.nav-links a:hover{color:var(--text)}
+    main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+    h1{font-size:2rem;font-weight:700;margin-bottom:.5rem}
+    .subtitle{color:var(--muted);margin-bottom:2rem;font-size:.95rem}
+    .search-wrap{position:relative;margin-bottom:1.5rem}
+    #q{width:100%;padding:.875rem 1.25rem .875rem 3rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:1rem;outline:none;transition:border-color .15s}
+    #q:focus{border-color:var(--accent)}
+    .search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.1rem}
+    .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .filter-btn{padding:.35rem .85rem;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.8rem;cursor:pointer;transition:all .15s}
+    .filter-btn.active,.filter-btn:hover{background:var(--accent);border-color:var(--accent);color:#000}
+    .stats{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+    .results{display:grid;gap:.5rem}
+    .item{padding:.875rem 1.25rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color .15s;text-decoration:none;display:block}
+    .item:hover{border-color:var(--accent)}
+    .item-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.3rem}
+    .item-name{font-weight:600;font-size:.95rem;color:var(--text)}
+    .badge{padding:.15rem .5rem;border-radius:4px;font-size:.7rem;font-weight:600}
+    .badge-skill{background:#1a3a2a;color:var(--green)}
+    .badge-agent{background:#1a2a3a;color:var(--blue)}
+    .badge-command{background:#2a2a1a;color:#fbbf24}
+    .badge-rule{background:#2a1a1a;color:#f87171}
+    .item-desc{color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .empty{text-align:center;color:var(--muted);padding:4rem 0}
+    .empty span{font-size:3rem;display:block;margin-bottom:1rem}
+    .empty p{font-size:.9rem;margin-top:.5rem;opacity:.6}
+    .highlight{background:hsla(155,52%,42%,.22);color:hsl(155,52%,62%);border-radius:2px;padding:0 1px}
+    .skeleton{background:linear-gradient(90deg,var(--bg2) 25%,#252320 50%,var(--bg2) 75%);background-size:200% 100%;animation:sk-shimmer 1.4s infinite;border-radius:10px;height:64px;border:1px solid var(--border)}
+    @keyframes sk-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .more-btn{display:block;width:100%;padding:.75rem;margin-top:.75rem;background:transparent;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:.85rem;cursor:pointer;transition:all .15s}
+    .more-btn:hover{border-color:var(--accent);color:var(--accent)}
+    footer{text-align:center;color:var(--muted);font-size:.85rem;padding:3rem 0 2rem}
+  @media(max-width:768px){.nav-links{display:none}.hbg{display:flex!important}}
+  .hbg{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;border:none;background:transparent;padding:4px;border-radius:6px;flex-shrink:0}
+  .hbg span{display:block;height:2px;width:22px;background:var(--text);border-radius:2px;transition:.25s}
+  .hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hbg.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+  .hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mob-drawer{display:none;position:fixed;inset:0;top:72px;background:rgba(250,248,245,.97);backdrop-filter:blur(20px);z-index:99;padding:1.5rem 2rem;flex-direction:column;gap:.75rem;border-top:1px solid var(--border)}
+  .dark .mob-drawer{background:rgba(18,16,13,.97)}
+  .mob-drawer.open{display:flex}
+  .mob-drawer a{color:var(--text);text-decoration:none;font-size:1rem;font-weight:500;padding:.5rem .75rem;border-radius:8px}
+  .mob-drawer a:hover{background:var(--bg2)}
+  @keyframes _pg{from{opacity:0}to{opacity:1}}body{animation:_pg .32s ease-out both}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<link rel="stylesheet" href="assets/yana-sketch-nav.css?v=4">
+<link rel="stylesheet" href="assets/yana-sketch-theme.css?v=4">
+<link rel="stylesheet" href="assets/yana-ending.css?v=18">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sk-nav">
+  <a class="sk-brand" href="home-en-v3.html"><img src="yana-mark.svg" alt="" width="26" height="26">Yana</a>
+  <nav class="sk-links" aria-label="Yana"><a href="home-en-v3.html">Home</a><a href="whitepaper-en-v3.html">Whitepaper</a><a href="download-en-v3.html">Download</a><a href="jnmt/index-v3.html">JNMT</a><a href="updates-en-v3.html">Updates</a><a href="legal-notices-en-v3.html">Legal</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <details class="sk-lang"><summary aria-label="Language">🌐 English</summary><div class="sk-lang-menu"><a href="home-en-v3.html" hreflang="en" lang="en" aria-current="true">English</a><a href="home-v3.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="home-ko-v3.html" hreflang="ko" lang="ko">한국어</a><a href="home-ja-v3.html" hreflang="ja" lang="ja">日本語</a><a href="home-zh-v3.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></div></details>
+  <a class="sk-pill" href="download-en-v3.html">Download for macOS</a>
+</header>
+
+<nav class="nav">
+  <a class="nav-logo" href="./"><span>⚡</span> Yana AI</a>
+  <div class="nav-links">
+    <a href="./">Home</a>
+    <a href="https://github.com/Horonomos-laps/yana-ai" target="_blank">GitHub</a>
+    <button id="theme-toggle" onclick="toggleTheme()" style="border:none;background:transparent;cursor:pointer;font-size:1rem;padding:.25rem .4rem;border-radius:6px;line-height:1">🌙</button>
+  </div>
+  <button class="hbg" id="hbg" onclick="toggleHbg()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-drawer" id="mob-drawer">
+  <a href="./" onclick="toggleHbg()">Home</a>
+  <a href="https://github.com/Horonomos-laps/yana-ai" target="_blank" onclick="toggleHbg()">GitHub</a>
+</div>
+
+<main id="main">
+  <h1 data-i18n="page.h1">Search</h1>
+  <p class="subtitle" id="subtitle">Loading index…</p>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input id="q" type="search" placeholder="Search skills, agents, commands, rules…" data-i18n-placeholder="search.ph" autofocus autocomplete="off">
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-type="all" data-i18n="filter.all">All</button>
+    <button class="filter-btn" data-type="skill" data-i18n="filter.skill">Skills</button>
+    <button class="filter-btn" data-type="agent" data-i18n="filter.agent">Agents</button>
+    <button class="filter-btn" data-type="command" data-i18n="filter.command">Commands</button>
+    <button class="filter-btn" data-type="rule" data-i18n="filter.rule">Rules</button>
+  </div>
+
+  <p class="stats" id="stats"></p>
+  <div class="results" id="results"></div>
+</main>
+
+<section class="sk-final" aria-labelledby="sk-final-title">
+  <div class="sk-field" aria-hidden="true"><span class="sk-tile sk-tile--l1" style="--x:22%;--y:26%;--rot:-8deg;--c2:#bbf7d0;--d:1.9s">✓</span><span class="sk-tile sk-tile--l0" style="--x:24%;--y:72%;--rot:6deg;--c2:#cbd5e1;--d:0.9s">&gt;_</span><span class="sk-tile sk-tile--l2" style="--x:12%;--y:48%;--rot:12deg;--c2:#ddd6fe;--d:3.9s">⛓</span><span class="sk-tile sk-tile--l1" style="--x:72%;--y:22%;--rot:10deg;--c2:#fde68a;--d:0.4s">🔒</span><span class="sk-tile sk-tile--l0" style="--x:74%;--y:70%;--rot:-6deg;--c2:#fecdd3;--d:3.2s">✋</span><span class="sk-tile sk-tile--l0" style="--x:85%;--y:36%;--rot:8deg;--c2:#a7f3d0;--d:2.2s"><b>ALLOW</b></span><span class="sk-tile sk-tile--l1" style="--x:33%;--y:90%;--rot:-10deg;--c2:#bfdbfe;--d:0.3s">🛡</span><span class="sk-tile sk-tile--l2" style="--x:58%;--y:82%;--rot:14deg;--c2:#fed7aa;--d:3.0s">⏸</span><span class="sk-tile sk-tile--l1" style="--x:8%;--y:74%;--rot:-12deg;--c2:#fecdd3;--d:0.2s"><b>DENY</b></span><span class="sk-tile sk-tile--l2" style="--x:90%;--y:66%;--rot:-4deg;--c2:#c7d2fe;--d:2.6s">🧠</span><span class="sk-tile sk-tile--l2" style="--x:36%;--y:14%;--rot:6deg;--c2:#bae6fd;--d:0.4s">📁</span><span class="sk-tile sk-tile--l1" style="--x:80%;--y:84%;--rot:10deg;--c2:#cbd5e1;--d:0.5s">⌘</span><span class="sk-tile sk-tile--l2" style="--x:18%;--y:86%;--rot:-14deg;--c2:#fef08a;--d:2.5s">🔑</span><span class="sk-tile sk-tile--l2" style="--x:94%;--y:14%;--rot:6deg;--c2:#fde68a;--d:5.0s"><b>ASK</b></span><span class="sk-tile sk-tile--l0" style="--x:4%;--y:28%;--rot:-10deg;--c2:#e9d5ff;--d:0.7s">📜</span><span class="sk-tile sk-tile--l2" style="--x:62%;--y:10%;--rot:-8deg;--c2:#99f6e4;--d:1.3s">🌐</span><span class="sk-tile sk-tile--l2" style="--x:50%;--y:92%;--rot:4deg;--c2:#cbd5e1;--d:3.8s">{ }</span><span class="sk-tile sk-tile--l2" style="--x:16%;--y:40%;--rot:10deg;--c2:#bfdbfe;--d:5.7s">🐇</span><span class="sk-tile sk-tile--l2" style="--x:86%;--y:50%;--rot:-6deg;--c2:#fde68a;--d:3.5s">⚠</span><span class="sk-tile sk-tile--l0" style="--x:96%;--y:90%;--rot:12deg;--c2:#fecdd3;--d:2.4s"><b>rm</b></span><span class="sk-tile sk-tile--l2" style="--x:2%;--y:92%;--rot:-8deg;--c2:#fecaca;--d:5.9s"><b>VI</b></span><span class="sk-tile sk-tile--l2" style="--x:48%;--y:4%;--rot:0deg;--c2:#ddd6fe;--d:0.3s">↺</span></div>
+  <div class="sk-final-inner">
+    <div class="sk-emblem" aria-hidden="true"><img src="yana-mark.svg" alt="" width="56" height="56"></div>
+    <h2 id="sk-final-title">Yana <em>in action</em>.</h2>
+    <div class="sk-final-actions"><a class="sk-dl" href="download-en-v3.html">Download Yana for macOS ↓</a><a href="architecture-en-v3.html">Explore the architecture ↗</a></div>
+    <p class="sk-final-links"><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">View the source ↗</a><a href="updates-en-v3.html">Follow the development journey ↗</a></p>
+  </div>
+</section>
+<footer class="sk-site-footer">
+  <div class="sk-foot-inner">
+    <div class="sk-foot-brand"><a href="home-en-v3.html"><img src="yana-mark.svg" alt="" width="28" height="28">Yana</a><p>AI works. You hold authority. Intelligence may change, authority endures.</p><div class="sk-social"><button type="button" data-sk-share aria-label="Chia sẻ trang này" title="Chia sẻ trang này"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><a href="https://www.facebook.com/profile.php?id=61597146279055" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.8l.5-3.4h-3.3V8.500c0-1 .5-1.8 2-1.800h1.500V3.800c-.3 0-1.300-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.800H7.700V14h2.800v8z"/></svg></a><a href="https://x.com/yanavty" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.800 3h6.4l4.4 5.9zM16.7 19.200h1.7L7.4 4.700H5.600z"/></svg></a><a href="https://www.linkedin.com/in/t%C3%A2m-v%C5%A9-b6aa07402" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7v8h2.600v-8zm1.300-4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.500 10v8h2.600v-4.200c0-2.300 2.400-2.300 2.400 0V18H18v-5.100c0-3.600-3.700-3.500-4.900-1.700V10z" fill-rule="evenodd"/></svg></a><a href="https://www.youtube.com/@yanacuti1121" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M22 8.200a3 3 0 0 0-2.700-2.7C17.500 5.200 12 5.200 12 5.200s-5.500 0-7.300.3A3 3 0 0 0 2 8.200C1.800 10 1.800 12 1.800 12s0 2 .2 3.800a3 3 0 0 0 2.700 2.7c1.800.3 7.3.3 7.3.3s5.500 0 7.3-.3a3 3 0 0 0 2.700-2.7c.2-1.800.2-3.800.2-3.800s0-2-.2-3.800zM10 15V9l5.200 3z"/></svg></a><a href="https://www.instagram.com/yana.11214/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.700h.01"/></svg></a><a href="https://www.tiktok.com/@.yana018" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 3h3c.2 2.300 1.700 3.900 4 4.100v3.100c-1.5 0-2.900-.5-4-1.300v6.300a5.800 5.800 0 1 1-5.800-5.800c.3 0 .6 0 .9.100v3.200a2.7 2.7 0 1 0 1.9 2.500z"/></svg></a><a href="https://discord.gg/3jP8YfnC" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8.500 5c-1.500.2-2.900.7-4 1.400C2.600 9.400 2 13 2.200 16.700c1.500 1.200 3.100 2 4.800 2.300l1.100-1.800c-.6-.2-1.200-.5-1.700-.9 3.500 1.600 7.700 1.600 11.200 0-.5.4-1.100.7-1.700.9L17 19c1.700-.3 3.300-1.100 4.8-2.300.2-3.700-.4-7.300-2.300-10.300-1.100-.7-2.500-1.200-4-1.400l-.5 1.100a14 14 0 0 0-6 0zM8.800 10.500c1 0 1.700.9 1.700 1.900s-.7 1.9-1.700 1.9-1.700-.9-1.7-1.9.7-1.900 1.700-1.900zm6.4 0c1 0 1.7.9 1.7 1.900s-.7 1.9-1.7 1.9-1.700-.9-1.700-1.9.7-1.900 1.7-1.900z"/></svg></a><a href="https://zalo.me/0374955390" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><span aria-hidden="true" class="sk-zalo">Zalo</span></a><a href="mailto:phamlongh230@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></div>
+    <nav class="sk-foot-col" aria-label="Products"><strong>Products</strong>
+      <a href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">Yana Studio</a><a href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">Yana Wheelbot</a><a href="download-en-v3.html">Download &amp; CLI</a>
+      <a href="updates-en-v3.html">Updates</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CURRENT-MILESTONE.md" target="_blank" rel="noopener noreferrer">CURRENT-MILESTONE.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="Docs &amp; Technical"><strong>Docs &amp; Technical</strong>
+      <a href="whitepaper-en-v3.html"><strong>Technical Whitepaper</strong></a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">PHILOSOPHY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="Resources"><strong>Resources</strong>
+      <a href="support-en-v3.html">Support &amp; Contact</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md" target="_blank" rel="noopener noreferrer">Acknowledgements ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/docs/history/LINEAGE.md" target="_blank" rel="noopener noreferrer">Lineage ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="Legal"><strong>Legal</strong>
+      <a href="legal-notices-en-v3.html">Legal Notices &amp; Copyright</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License ↗</a>
+      <a href="https://github.com/Horonomos-laps/yana-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://vutam.link/" target="_blank" rel="noopener noreferrer">vutam.link ↗</a></nav>
+  </div>
+  <div class="sk-foot-bottom">© 2026 Yana AI · Vũ Văn Tâm · Open-source components remain under their respective licenses.</div>
+</footer>
+<script src="assets/yana-share.js" defer></script>
+<script src="assets/yana-orbit.js?v=12" defer></script>
+<section class="sk-legal" aria-labelledby="sk-legal-title">
+  <h2 id="sk-legal-title">Terms of use for this site</h2>
+  <ul><li><b>Copyright and license.</b> Yana AI (CLI and runtime) is under the Apache 2.0 license; Yana Studio and this website are under the GPL-3.0 license. The content and interface of this site are © 2026 Yana. Open-source components keep their respective licenses.</li><li><b>Trademarks.</b> The Yana name, logo and identity are not covered by the source-code license (see Apache 2.0, section 6; the GPL-3.0 grants no trademark rights). Do not use them in a way that suggests your product is Yana, or is endorsed by Yana, without written permission.</li><li><b>Illustrative examples.</b> The screens, commands and approval boxes on this site run in the browser for illustration; no command runs on your machine.</li><li><b>Apple trademarks.</b> Apple, iMac, MacBook and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. The iMac and MacBook Pro frames come from Apple Design Resources. Yana is not affiliated with or endorsed by Apple.</li><li><b>Images.</b> The wallpaper on the device screens is an iMac wallpaper copyrighted by Apple Inc.</li><li><b>Fonts.</b> Nunito, Plus Jakarta Sans, Patrick Hand, Caveat and JetBrains Mono from Google Fonts, under the SIL Open Font License.</li></ul>
+  <p class="sk-legal-links">Read in full: <a href="legal-notices-en-v3.html">Legal notices</a><a href="privacy-en-v3.html">Privacy</a><a href="acknowledgements-en-v3.html">Acknowledgements</a></p>
+</section>
+
+
+<footer>Yana AI · <a href="https://github.com/Horonomos-laps/yana-ai" style="color:var(--muted)">GitHub</a></footer>
+
+<script>
+let INDEX = [];
+let activeType = 'all';
+let _shown = 60;
+let _debounce;
+
+function esc(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function hi(text, q) {
+  if (!q) return esc(text);
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if (idx < 0) return esc(text);
+  return esc(text.slice(0, idx)) + `<mark class="highlight">${esc(text.slice(idx, idx+q.length))}</mark>` + esc(text.slice(idx+q.length));
+}
+
+function showSkeleton() {
+  document.getElementById('results').innerHTML = Array(6).fill('<div class="skeleton"></div>').join('');
+}
+
+async function loadData() {
+  showSkeleton();
+  const [skills, agents, commands, rules] = await Promise.all([
+    fetch('skills-data.json').then(r=>r.json()).catch(()=>[]),
+    fetch('agents-data.json').then(r=>r.json()).catch(()=>[]),
+    fetch('commands-data.json').then(r=>r.json()).catch(()=>[]),
+    fetch('rules-data.json').then(r=>r.json()).catch(()=>[]),
+  ]);
+  INDEX = [
+    ...skills.map(s=>({type:'skill',   id:s.id||s.name, name:s.name||s.id, desc:s.desc||''})),
+    ...agents.map(a=>({type:'agent',   id:a.id||a.name, name:a.name||a.id, desc:a.desc||a.description||''})),
+    ...commands.map(c=>({type:'command',id:c.name||c.id, name:c.name||c.id, desc:c.description||c.desc||''})),
+    ...rules.map(r=>({type:'rule',     id:r.name||r.id, name:r.name||r.id, desc:r.description||r.desc||''})),
+  ];
+  document.getElementById('subtitle').textContent =
+    `${skills.length.toLocaleString()} skills · ${agents.length} agents · ${commands.length} commands · ${rules.length} rules`;
+  render('');
+}
+
+function search(q, type) {
+  const ql = q.toLowerCase().trim();
+  return INDEX.filter(item => {
+    if (type !== 'all' && item.type !== type) return false;
+    if (!ql) return true;
+    return item.name.toLowerCase().includes(ql) || item.desc.toLowerCase().includes(ql);
+  });
+}
+
+function badgeClass(type) {
+  return {skill:'badge-skill', agent:'badge-agent', command:'badge-command', rule:'badge-rule'}[type] || '';
+}
+
+function render(q, reset=true) {
+  if (reset) _shown = 60;
+  const results = search(q, activeType);
+  const shown = results.slice(0, _shown);
+  const stats = document.getElementById('stats');
+  const container = document.getElementById('results');
+
+  stats.textContent = (q || activeType !== 'all') ? `${results.length.toLocaleString()} kết quả` : '';
+
+  if (!shown.length) {
+    container.innerHTML = `<div class="empty"><span>🔍</span><p>Không tìm thấy kết quả cho "<strong>${esc(q)}</strong>"</p></div>`;
+    return;
+  }
+
+  container.innerHTML = shown.map(item => `
+    <div class="item">
+      <div class="item-top">
+        <span class="item-name">${hi(item.name, q)}</span>
+        <span class="badge ${badgeClass(item.type)}">${item.type}</span>
+      </div>
+      <div class="item-desc">${hi(item.desc||'—', q)}</div>
+    </div>
+  `).join('');
+
+  if (results.length > _shown) {
+    container.innerHTML += `<button class="more-btn" onclick="loadMore()">Xem thêm ${Math.min(60, results.length-_shown)} kết quả…</button>`;
+  }
+}
+
+function loadMore() {
+  _shown += 60;
+  render(document.getElementById('q').value, false);
+}
+
+document.getElementById('q').addEventListener('input', e => {
+  clearTimeout(_debounce);
+  _debounce = setTimeout(() => render(e.target.value), 150);
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeType = btn.dataset.type;
+    render(document.getElementById('q').value);
+  });
+});
+
+loadData();
+</script>
+  <script src="water-bg.js" defer></script>
+  <script src="water-droplet.js" defer></script>
+  <script src="lotus-petals.js" defer></script>
+  <!-- Music player -->
+  <div id="yt-player" style="position:fixed;width:0;height:0;opacity:0;pointer-events:none"></div>
+  <button id="mute-btn" onclick="toggleMute()" title="Phát nhạc" style="
+    position:fixed;bottom:1.2rem;right:1.2rem;z-index:9999;
+    background:rgba(255,255,255,.12);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.2);border-radius:50%;
+    width:2.4rem;height:2.4rem;font-size:1rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:all .2s;
+  ">▶</button>
+  <a href="music.html" title="Chọn nhạc" style="
+    position:fixed;bottom:1.2rem;right:4.2rem;z-index:9999;
+    background:rgba(255,255,255,.10);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.18);border-radius:50%;
+    width:2.4rem;height:2.4rem;font-size:.9rem;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;transition:all .2s;
+  ">🎵</a>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="music-player.js"></script>
+  <script src="shared-theme.js"></script>
+  <script src="i18n.js"></script>
+  <script>function toggleHbg(){var h=document.getElementById('hbg'),d=document.getElementById('mob-drawer');h.classList.toggle('open');d.classList.toggle('open');document.body.style.overflow=d.classList.contains('open')?'hidden':'';}
+</script>
+<script src="assets/yana-cursors.js?v=6" defer></script>
+</body>
+</html>

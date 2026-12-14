@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yana — AI 负责工作，权限由你掌握。</title>
+<meta name="description" content="模型提出建议，Yana 检查权限。需要审批的命令会等你点击确认。">
+<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" href="yana-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg: #f7f7f5; --ink: #111111; --mute: #9a9a9a; --sub: #7b7b7b; --line: #e4e4e0; --card: #ffffff;
+  --ok: #7ee2a8; --wait: #f5c46b; --deny: #ff8a80;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); --section-y: 140px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  background-image: radial-gradient(rgba(17,17,17,0.2) 1.3px, transparent 1.6px); background-size: 22px 22px;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+img, video { display: block; max-width: 100%; height: auto; }
+code { font-family: var(--mono); font-size: 0.92em; }
+a:focus-visible, button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+/* =========================================================
+   HERO — dot-matrix hands
+   ========================================================= */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 660px; overflow: hidden; }
+#dots { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero > :not(canvas) { z-index: 3; }
+
+.nav {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: clamp(18px, 2.6vw, 40px); padding-top: 36px; font-size: 13.5px;
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.brand img { width: 20px; height: 20px; }
+.nav-link { color: #3a3a3a; transition: color 0.2s; }
+.nav-link:hover { color: #000; }
+.pill {
+  display: inline-flex; align-items: center; background: #111; color: #fff;
+  padding: 10px 21px; border-radius: 999px; font-weight: 500; margin-left: 10px;
+  transition: transform 0.25s;
+}
+.pill:hover { transform: translateY(-1px); }
+
+.copy {
+  position: absolute; left: 50%; top: 24.5%; transform: translateX(-50%);
+  width: min(92vw, 720px); text-align: center;
+}
+.copy h1 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; font-size: clamp(38px, 3.75vw, 68px); }
+.copy h1 span { display: block; }
+.copy h1 .l1 { color: var(--mute); }
+.copy p { margin: 20px auto 0; max-width: 360px; color: var(--sub); font-size: clamp(13px, 1.02vw, 15.5px); line-height: 1.4; }
+
+.cta { position: relative; display: inline-block; margin-top: clamp(34px, 3.6vw, 52px); }
+.cta::before {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: -6px; height: 16px; border-radius: 50%;
+  background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+  filter: blur(9px); opacity: 0.85; transition: opacity 0.3s, filter 0.3s, bottom 0.3s;
+}
+.cta a {
+  position: relative; display: inline-block; background: #111; color: #fff;
+  font-size: 13.5px; font-weight: 500; padding: 11px 20px; border-radius: 999px;
+  transition: transform 0.3s;
+}
+.cta:hover::before { opacity: 1; filter: blur(12px); bottom: -9px; }
+.cta:hover a { transform: translateY(-1px); }
+
+.logos {
+  position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 64px);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: clamp(26px, 4.6vw, 66px); padding: 0 16px;
+  color: #8d8d8d; font-size: clamp(14px, 1.18vw, 17px); font-weight: 500; letter-spacing: -0.01em;
+}
+.logos span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.logos svg { width: 17px; height: 17px; fill: currentColor; }
+
+/* =========================================================
+   SECTIONS — light editorial
+   ========================================================= */
+.section { padding: var(--section-y) 0; }
+.shell { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.section-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 760px; }
+.section-head.center { align-items: center; text-align: center; margin-inline: auto; }
+.section h2, .final h2 { font-size: clamp(32px, 3.4vw, 56px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.06; text-wrap: balance; }
+h2 em, h3 em, .flow-note em, .marquee em { font-style: normal; color: var(--mute); }
+.section-lede { color: var(--sub); font-size: 17px; line-height: 1.55; max-width: 58ch; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: #3a3a3a; font-size: 13px; font-weight: 500;
+}
+.text-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--ink); border-bottom: 1px solid #cfcfca; padding-bottom: 2px; transition: border-color 0.25s; }
+.text-link:hover { border-color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  border: 1px solid transparent; transition: transform 0.25s, background 0.25s, border-color 0.25s, color 0.25s, opacity 0.25s;
+}
+.btn-solid { background: #111; color: #fff; }
+.btn-ghost { background: var(--card); color: var(--ink); border-color: #dcdcd8; }
+.btn:hover { transform: translateY(-1px); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-lg { height: 48px; padding: 0 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.glass { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.hairline { height: 1px; border: 0; background: var(--line); }
+
+/* Scroll reveal: visible by default; hidden only once JS is confirmed running. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--rd, 0s); }
+.js .reveal.in-view { opacity: 1; transform: none; }
+.js .reveal-mask { display: block; overflow: hidden; padding: 0.12em 0 0.06em; }
+.js .reveal-mask > span { display: block; transform: translateY(105%); transition: transform 1s var(--ease); transition-delay: var(--rd, 0s); }
+.js .reveal-mask.in-view > span { transform: none; }
+
+/* Marquee */
+.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 42s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: #3a3a3a; white-space: nowrap; }
+.marquee-track span::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #bdbdb8; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Flow */
+.flow { margin-top: 72px; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; position: relative; }
+.flow::before { content: ""; position: absolute; top: 23px; left: 12.5%; right: 12.5%; height: 1px; background: #d6d6d2; }
+.flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 0 18px; position: relative; }
+.flow-dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 13px;
+  background: var(--card); border: 1px solid #d0d0cb; box-shadow: 0 0 0 6px var(--bg); }
+.flow-step strong { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.flow-step p { color: var(--sub); font-size: 15px; line-height: 1.55; max-width: 24ch; }
+.flow-step--human .flow-dot { background: #111; color: #fff; border-color: #111; }
+.flow-note { margin: 56px auto 0; text-align: center; font-size: 19px; letter-spacing: -0.01em; max-width: 46ch; }
+
+/* Demo */
+.demo { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; margin-top: 64px; }
+.demo-steps { list-style: none; display: grid; gap: 4px; }
+.demo-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); color: #a5a5a0; transition: color 0.4s; }
+.demo-steps li b { font-family: var(--mono); font-weight: 400; font-size: 12px; }
+.demo-steps li strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.015em; }
+.demo-steps li span { display: block; font-size: 14.5px; line-height: 1.5; margin-top: 4px; }
+.demo-steps li.is-on { color: var(--ink); }
+.demo-steps li.is-done { color: #6a6a66; }
+
+.console { padding: 22px; font-size: 14px; background: #0f0f0f; color: #f2f2f2; border-color: #0f0f0f; box-shadow: 0 40px 80px -30px rgba(17,17,17,0.35); }
+.console-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.console-id { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; }
+.console-id img { width: 26px; height: 26px; }
+.mode { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #333; color: #cfcfcf; }
+.console-block { border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px 16px; margin-top: 10px; background: rgba(255,255,255,0.03); }
+.console-label { font-size: 12px; color: #8a8a8a; margin-bottom: 6px; }
+.console-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 13px; padding: 6px 0; color: #dcdcdc; }
+.tag { font-family: var(--mono); font-size: 10.5px; padding: 3px 7px; border-radius: 4px; font-weight: 500; white-space: nowrap; }
+.tag.ok { background: var(--ok); color: #0b2a17; } .tag.wait { background: var(--wait); color: #2a1d05; } .tag.deny { background: var(--deny); color: #2b0b08; }
+.cmd { font-family: var(--mono); font-size: 13.5px; background: #050505; border: 1px solid #222; border-radius: 8px; padding: 12px 14px; margin: 10px 0 14px; overflow-x: auto; }
+.console-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.console-actions .btn { width: 100%; }
+.console .btn-solid { background: #fff; color: #111; }
+.console .btn-ghost { background: transparent; color: #fff; border-color: #3a3a3a; }
+.console .btn-ghost:hover { border-color: #fff; }
+.console-result { margin-top: 14px; min-height: 22px; color: #cfcfcf; }
+.receipt { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
+.receipt dt { color: #8a8a8a; } .receipt dd { font-family: var(--mono); color: #e6e6e6; word-break: break-word; }
+.demo-note { margin-top: 14px; font-size: 13px; color: #8a8a8a; line-height: 1.5; }
+
+/* Split / media */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.media-frame { overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 40px 80px -40px rgba(17,17,17,0.25); }
+.media-frame video, .media-frame img { width: 100%; }
+.window-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #e2e2de; }
+.window-bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
+
+/* Products */
+.products { display: grid; gap: 150px; margin-top: 96px; }
+.product { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; }
+.product:nth-child(even) .product-copy { order: 2; }
+.product-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.product-copy h3 { font-size: 38px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+.product-copy p { color: var(--sub); font-size: 16.5px; line-height: 1.6; max-width: 46ch; }
+.product-name { font-size: 14px; color: #3a3a3a; display: inline-flex; align-items: center; gap: 10px; }
+.product-name::before { content: ""; width: 22px; height: 1px; background: #9a9a9a; }
+.triad { display: grid; gap: 10px; padding: 18px; }
+.triad-row { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px; border-radius: 12px; border: 1px solid var(--line); background: #fafaf8; }
+.triad-row b { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--mute); }
+.triad-row strong { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.triad-row span { font-family: var(--mono); font-size: 11px; color: #555; border: 1px solid #dcdcd8; border-radius: 4px; padding: 3px 7px; }
+.triad-arrow { justify-self: center; width: 1px; height: 18px; background: #cfcfca; }
+.triad-row--human { background: #111; border-color: #111; color: #fff; }
+.triad-row--human span { color: #ddd; border-color: #444; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; list-style: none; }
+.chip-row li { font-size: 12.5px; color: #3a3a3a; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+.wheel-frame { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.wheel-frame img { width: 100%; aspect-ratio: 1312 / 1200; object-fit: cover; }
+.wheel-frame figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 999px; font-size: 13px; text-align: center;
+  background: rgba(255,255,255,0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); color: #3a3a3a; }
+.honest { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #9a6a0a; }
+.honest::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--wait); }
+
+/* Capabilities */
+.caps { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.cap { padding: 40px 40px 44px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.cap:nth-child(odd) { border-right: 1px solid var(--line); }
+.cap:nth-child(even) { padding-left: 40px; padding-right: 0; }
+.cap small { font-size: 13px; color: var(--mute); }
+.cap h3 { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; }
+.cap p { color: var(--sub); font-size: 16px; line-height: 1.6; max-width: 46ch; }
+.cap .text-link { align-self: flex-start; margin-top: 6px; }
+
+/* Architecture */
+.arch { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.layer { padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; justify-content: flex-end; }
+.layer b { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--mute); margin-bottom: auto; }
+.layer strong { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
+.layer small { font-family: var(--mono); font-size: 12.5px; color: #555; }
+.layer--gate { background: #111; border-color: #111; color: #fff; }
+.layer--gate small { color: #cfcfcf; }
+.arch-foot { margin-top: 28px; color: var(--sub); font-size: 15px; line-height: 1.6; max-width: 70ch; }
+
+/* Evidence + lists */
+.evidence { margin-top: 56px; display: grid; border-top: 1px solid var(--line); }
+.evidence a { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 24px; align-items: center; padding: 28px 4px; border-bottom: 1px solid var(--line); transition: background 0.3s, padding 0.3s var(--ease); }
+.evidence a strong { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
+.evidence a span { color: var(--sub); font-size: 15.5px; line-height: 1.5; }
+.evidence a b { font-weight: 400; font-size: 20px; color: var(--mute); transition: transform 0.3s var(--ease), color 0.3s; }
+@media (hover: hover) { .evidence a:hover { background: var(--card); padding-left: 16px; } .evidence a:hover b { transform: translate(3px, -3px); color: var(--ink); } }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 64px; }
+.list-block h3 { font-size: 15px; font-weight: 500; color: var(--sub); margin-bottom: 8px; }
+.list-block ul { list-style: none; }
+.list-block li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.list-block li strong { display: block; font-size: 19px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 6px; }
+.list-block li p { color: var(--sub); font-size: 15.5px; line-height: 1.55; }
+
+/* Final + footer */
+.final { text-align: center; padding: 170px 0 150px; border-top: 1px solid var(--line); }
+.final h2 { font-size: clamp(40px, 4.6vw, 76px); }
+.final .hero-actions { margin-top: 38px; align-items: center; }
+.final .cta { margin-top: 0; }
+.final-links { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.site-footer { border-top: 1px solid var(--line); padding: 48px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--sub); font-size: 14px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start; }
+.foot-links { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 40px; }
+.foot-links a { color: #3a3a3a; transition: color 0.2s; } .foot-links a:hover { color: #000; }
+.foot-brand { display: flex; flex-direction: column; gap: 10px; max-width: 34ch; line-height: 1.5; }
+.logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; color: var(--ink); }
+.logo img { width: 22px; height: 22px; }
+.logo-suffix { font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal, .js .reveal-mask > span { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  :root { --section-y: 96px; }
+  .flow { grid-template-columns: 1fr; gap: 34px; }
+  .flow::before { top: 23px; bottom: 23px; left: 23px; right: auto; width: 1px; height: auto; }
+  .flow-step { flex-direction: row; align-items: flex-start; text-align: left; padding: 0; gap: 18px; }
+  .flow-step > div { display: flex; flex-direction: column; gap: 6px; }
+  .flow-dot { flex: none; }
+  .flow-step p { max-width: none; }
+  .demo, .split, .product, .two-col { grid-template-columns: 1fr; gap: 40px; }
+  .product:nth-child(even) .product-copy { order: 0; }
+  .products { gap: 100px; }
+  .product-copy h3 { font-size: 30px; }
+  .caps { grid-template-columns: 1fr; }
+  .cap, .cap:nth-child(even), .cap:nth-child(odd) { padding: 32px 0; border-right: 0; }
+  .arch { grid-template-columns: 1fr 1fr; }
+  .evidence a { grid-template-columns: 1fr auto; }
+  .evidence a span { grid-column: 1 / -1; grid-row: 2; }
+  .final { padding: 120px 0 100px; }
+  .foot-links { grid-template-columns: repeat(2, auto); }
+}
+@media (max-width: 760px) {
+  .nav { justify-content: space-between; padding: 22px 18px 0; }
+  .nav { flex-wrap: wrap; row-gap: 10px; }
+  .nav-tabs { order: 3; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-bottom: 4px; }
+  .copy { top: 20%; }
+  .logos { gap: 14px 24px; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .console-actions { grid-template-columns: 1fr; }
+  .arch { grid-template-columns: 1fr; }
+  .layer { min-height: 0; }
+  .hero-actions { flex-direction: column; }
+}
+
+/* =========================================================
+   HANDWRITTEN + SKETCHED EDGES
+   ========================================================= */
+:root {
+  --hand: "Patrick Hand", "Gaegu", "Caveat", "Comic Sans MS", cursive, system-ui, sans-serif;
+  --script: "Caveat", "Gaegu", "Patrick Hand", cursive, system-ui, sans-serif;
+  /* Hand-drawn corners: uneven radii read as a pen-drawn outline. */
+  --r1: 999px;  /* fully rounded pill */
+  --r2: 999px;
+  --r-card1: 22px 8px 26px 10px / 10px 24px 8px 22px;
+  --r-card2: 8px 24px 10px 26px / 24px 10px 22px 8px;
+  --r-dot: 52% 48% 55% 45% / 47% 55% 45% 53%;
+  --pen: #1d1d1d;
+}
+body, .btn, .badge, .pill, .cta a, .nav, .logos, .copy p { font-family: var(--hand); }
+h1, h2, h3, strong, .brand, .logo, .btn, .pill, .cta a, .badge, .logos { font-weight: 400; }
+.copy h1, .section h2, .final h2, .product-copy h3, .cap h3, .layer strong, .evidence a strong,
+.flow-step strong, .triad-row strong, .list-block li strong, .demo-steps li strong, .brand { letter-spacing: 0; }
+
+/* Script accent for the grey emphasis words */
+.copy h1 .l1, h2 em, h3 em, .flow-note em, .marquee em { font-family: var(--script); font-weight: 700; font-size: 1.12em; }
+.copy h1 { line-height: 1.08; font-size: clamp(44px, 4.3vw, 78px); }
+.copy p { font-size: clamp(16px, 1.25vw, 19px); max-width: 400px; }
+.section h2, .final h2 { line-height: 1.1; }
+.section-lede, .product-copy p, .cap p, .list-block li p, .flow-step p, .evidence a span { font-size: 18.5px; line-height: 1.5; }
+.nav { font-size: 17px; }
+.logos { font-size: clamp(17px, 1.4vw, 20px); }
+.btn, .pill, .cta a { font-size: 17px; }
+.badge { font-size: 16px; }
+.marquee-track span { font-size: 19px; }
+
+/* Sketched outlines */
+.btn, .pill, .cta a, .badge, .chip-row li, .tag, .mode, .cmd,
+.wheel-frame figcaption { border-radius: var(--r1); }
+.glass, .media-frame, .wheel-frame, .console-block, .triad-row { border-radius: var(--r-card1); }
+.flow-dot { border-radius: var(--r-dot); }
+.cta::before { border-radius: var(--r1); }
+
+.btn-ghost, .badge, .chip-row li, .glass:not(.console), .media-frame, .wheel-frame, .triad-row:not(.triad-row--human) { border: 2px solid var(--pen); }
+.flow-dot { border: 2px solid var(--pen); }
+.window-bar { border-bottom: 2px solid var(--pen); }
+.window-bar i { border: 1.5px solid var(--pen); background: transparent; }
+.pill, .btn-solid, .cta a { border: 2px solid #111; }
+
+/* Wobble: corners redraw on hover */
+.btn, .pill, .cta a, .badge, .chip-row li, .glass, .media-frame, .wheel-frame, .triad-row, .flow-dot {
+  transition: border-radius 0.45s var(--ease), transform 0.35s var(--ease), background 0.25s, border-color 0.25s, color 0.25s, opacity 0.25s, box-shadow 0.35s;
+}
+@media (hover: hover) {
+  .btn:hover, .pill:hover, .cta:hover a, .chip-row li:hover { border-radius: var(--r2); transform: translateY(-1px) rotate(-1deg); }
+  .glass:hover, .media-frame:hover, .wheel-frame:hover, .triad-row:hover { border-radius: var(--r-card2); transform: rotate(-0.4deg); }
+  .flow-step:hover .flow-dot { border-radius: 45% 55% 48% 52% / 55% 45% 53% 47%; transform: rotate(8deg); }
+  .glass:not(.console):hover, .media-frame:hover, .wheel-frame:hover { box-shadow: 5px 6px 0 var(--pen); }
+}
+.btn[disabled]:hover { transform: none; border-radius: var(--r1); }
+
+/* Offset "ink" shadow on cards, like a sketch drawn twice */
+.glass:not(.console), .media-frame, .wheel-frame { box-shadow: 3px 4px 0 var(--pen); }
+.console { border-radius: var(--r-card1); box-shadow: 5px 6px 0 #c9c9c4; }
+.console .btn-ghost { border: 2px solid #4a4a4a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .pill:hover, .cta:hover a, .glass:hover, .media-frame:hover, .wheel-frame:hover { transform: none; }
+}
+
+/* =========================================================
+   COLOUR — notebook highlighters
+   One accent (Studio violet) + pastels taken from the CTA glow.
+   ========================================================= */
+:root {
+  --violet: #6440f0; --violet-ink: #5a3fe0; --lilac: #e9e2ff;
+  --yellow: #ffe27a; --mint: #bdf5d3; --sky: #c4e9ff; --pink: #ffd0ee; --peach: #ffd9b8;
+}
+::selection { background: var(--yellow); color: #111; }
+
+/* Hero */
+.copy h1 .l1 { color: var(--violet); }
+.logos span:nth-child(1) svg { color: #2fbf71; }
+.logos span:nth-child(2) svg { color: var(--violet); }
+.logos span:nth-child(3) svg { color: #2aa8e0; }
+.logos span:nth-child(4) svg { color: #f0a500; }
+.logos span:nth-child(5) svg { color: #ff5fb8; }
+.logos span:nth-child(6) svg { color: #ff8a3d; }
+.logos svg { fill: currentColor; }
+.logos span { color: #6f6f6a; }
+/* Component + provider strip: continuous scroll */
+.logos { display: block; overflow: hidden; padding: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.logos-track { display: flex; gap: clamp(34px, 4.6vw, 66px); width: max-content; padding-right: clamp(34px, 4.6vw, 66px);
+  animation: logos-run 84s linear infinite; }
+.logos:hover .logos-track { animation-play-state: paused; }
+@keyframes logos-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .logos { -webkit-mask-image: none; mask-image: none; }
+  .logos-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding: 0 16px; }
+  .logos-track span[aria-hidden] { display: none; }
+}
+
+
+/* Highlighter stroke under emphasised words (ink stays dark for contrast) */
+h2 em, h3 em, .flow-note em, .marquee em {
+  color: var(--ink);
+  background: linear-gradient(100deg, transparent 2%, var(--hl, var(--yellow)) 4%, var(--hl, var(--yellow)) 96%, transparent 98%) 0 78% / 100% 42% no-repeat;
+  padding: 0 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+#live-demo     { --hl: var(--mint); }
+#terminal-origin { --hl: var(--sky); }
+#products      { --hl: var(--pink); }
+#capabilities  { --hl: var(--lilac); }
+#architecture  { --hl: var(--peach); }
+#evidence      { --hl: var(--mint); }
+.final         { --hl: var(--yellow); }
+
+/* Section badges: each section its own highlighter */
+.section .badge { background: var(--hl, var(--yellow)); }
+
+/* Marquee strip: no fill, dot-grid paper shows through */
+.marquee { background: transparent; border-color: var(--pen); border-width: 2px; }
+.marquee-track span { color: #1d1d1d; }
+.marquee-track span::after { background: #1d1d1d; }
+.marquee em { background: none; padding: 0; color: var(--violet-ink); }
+
+/* Flow */
+.flow-step:nth-child(1) .flow-dot { background: var(--sky); }
+.flow-step:nth-child(2) .flow-dot { background: var(--mint); }
+.flow-step:nth-child(3) .flow-dot { background: var(--violet); border-color: var(--pen); color: #fff; }
+.flow-step:nth-child(4) .flow-dot { background: var(--yellow); }
+
+/* Buttons */
+.btn-solid, .pill, .cta a { background: #111; }
+@media (hover: hover) {
+  .btn-ghost:hover { background: var(--yellow); }
+  .section .btn-solid:hover, .pill:hover { background: var(--violet); border-color: var(--pen); }
+}
+
+/* Products */
+.triad { background: var(--lilac); }
+.triad-row:not(.triad-row--human) { background: #fff; }
+.triad-row--human { background: var(--violet); border: 2px solid var(--pen); }
+.triad-row--human span { color: #fff; border-color: rgba(255,255,255,0.6); }
+.triad-row--human b { color: #e9e2ff; }
+#product-2 .media-frame .window-bar { background: var(--sky); }
+#product-1 .product-name::before { background: var(--violet); height: 3px; }
+#product-2 .product-name::before { background: #2aa8e0; height: 3px; }
+#product-3 .product-name::before { background: #f0a500; height: 3px; }
+.chip-row li:nth-child(5n+1) { background: var(--sky); }
+.chip-row li:nth-child(5n+2) { background: var(--mint); }
+.chip-row li:nth-child(5n+3) { background: var(--yellow); }
+.chip-row li:nth-child(5n+4) { background: var(--pink); }
+.chip-row li:nth-child(5n)   { background: var(--lilac); }
+.honest { color: #8a5a00; }
+
+/* Origin terminal frame */
+#terminal-origin .window-bar { background: var(--mint); }
+
+/* Capabilities: coloured index chip */
+.cap small { align-self: flex-start; padding: 3px 12px; border: 2px solid var(--pen); border-radius: var(--r1); color: #1d1d1d; font-size: 15px; }
+.cap:nth-child(1) small { background: var(--sky); }
+.cap:nth-child(2) small { background: var(--pink); }
+.cap:nth-child(3) small { background: var(--mint); }
+.cap:nth-child(4) small { background: var(--yellow); }
+
+/* Architecture: pastel layers, the gate in violet */
+.arch .layer:nth-child(1) { background: var(--sky); }
+.arch .layer:nth-child(2) { background: var(--mint); }
+.arch .layer:nth-child(3) { background: var(--violet); color: #fff; border-color: var(--pen); }
+.arch .layer:nth-child(3) small, .arch .layer:nth-child(3) b { color: #efeaff; }
+.arch .layer:nth-child(4) { background: var(--peach); }
+.layer small { color: #2a2a2a; }
+
+/* Evidence rows: hover fills with highlighter */
+@media (hover: hover) { .evidence a:hover { background: var(--mint); } }
+
+/* Lists */
+.list-block li strong { display: inline; background: linear-gradient(transparent 60%, var(--hl2, var(--lilac)) 60%); }
+.list-block:nth-child(2) { --hl2: var(--peach); }
+.list-block li p { margin-top: 6px; }
+
+/* Final: soft colour wash */
+.final { background:
+  radial-gradient(40% 60% at 18% 30%, rgba(255,226,122,0.55), transparent 70%),
+  radial-gradient(38% 55% at 82% 35%, rgba(196,233,255,0.7), transparent 70%),
+  radial-gradient(40% 60% at 50% 95%, rgba(233,226,255,0.8), transparent 70%), var(--bg); }
+
+/* Demo console accents */
+.console { box-shadow: 6px 7px 0 var(--violet); }
+.demo-steps li.is-on b { background: var(--yellow); color: #111; padding: 1px 6px; border-radius: var(--r1); }
+
+/* Coloured ink shadow on hover */
+@media (hover: hover) {
+  .glass:not(.console):hover, .media-frame:hover, .wheel-frame:hover { box-shadow: 5px 6px 0 var(--violet); }
+}
+
+/* =========================================================
+   LIVE SKETCHES (replace videos)
+   ========================================================= */
+/* Terminal */
+.sketch-term .window-bar { background: var(--mint); }
+.term-body { background: #fffdf6; min-height: 360px; padding: 22px 24px; position: relative;
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(100,64,240,0.08) 33px 34px); }
+.term-lines { display: grid; gap: 8px; }
+.tl { font-size: 18px; line-height: 1.35; opacity: 0; transform: translateY(6px); transition: opacity 0.35s, transform 0.35s var(--ease); }
+.tl.on { opacity: 1; transform: none; }
+.tl code { font-family: var(--mono); font-size: 14.5px; }
+.tl-user code::before { content: "› "; color: var(--violet); font-weight: 600; }
+.tl-yana::before { content: "🐇 "; }
+.tl-wait { display: inline-block; justify-self: start; padding: 2px 12px; background: var(--yellow); border: 2px solid var(--pen); border-radius: var(--r1); }
+.tl-ok { color: #1f8a4c; }
+.caret { display: inline-block; width: 9px; height: 1.05em; vertical-align: -0.15em; background: var(--violet); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Studio mock */
+.studio-mock .window-bar { background: var(--sky); }
+.sm-body { position: relative; padding: 20px; background: linear-gradient(160deg, #f4f1ff, #eef8ff); min-height: 400px; display: grid; gap: 12px; align-content: start; }
+.sm-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sm-id { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; }
+.sm-id img { width: 24px; height: 24px; }
+.sm-mode { font-size: 14px; padding: 1px 10px; border: 2px solid var(--pen); border-radius: var(--r1); background: var(--lilac); }
+.sm-ready { margin-left: auto; font-size: 15px; color: #1f8a4c; }
+.sm-ready::before { content: "● "; }
+.sm-req, .sm-rows, .sm-card, .sm-audit { background: #fff; border: 2px solid var(--pen); border-radius: var(--r-card1); padding: 12px 14px; }
+.sm-req { font-size: 18px; } .sm-req small { display: block; font-size: 13px; color: var(--sub); }
+.sm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.sm-row code { font-family: var(--mono); font-size: 13px; }
+.sm-card { background: #fff7e0; }
+.sm-card strong { color: #9a5a00; font-size: 17px; }
+.sm-card .cmd { display: block; margin: 8px 0 10px; background: #15152a; color: #f2f2f2; }
+.sm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sm-btn { text-align: center; padding: 8px; border: 2px solid var(--pen); border-radius: var(--r1); font-size: 16px; background: #fff; transition: transform 0.15s, background 0.2s; }
+.sm-ok { background: #2fbf71; color: #fff; }
+.sm-ok.pressed { transform: scale(0.94); background: #1f8a4c; }
+.sm-audit { background: var(--mint); font-size: 16px; }
+.sm-cursor { position: absolute; width: 26px; height: 26px; left: 88%; top: 92%; transition: left 0.9s var(--ease), top 0.9s var(--ease), opacity 0.3s; pointer-events: none; }
+/* staged reveal */
+.studio-mock .sm-s1, .studio-mock .sm-s2, .studio-mock .sm-s3, .studio-mock .sm-s5 { opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s var(--ease); }
+.studio-mock[data-stage="1"] .sm-s1,
+.studio-mock[data-stage="2"] .sm-s1, .studio-mock[data-stage="2"] .sm-s2,
+.studio-mock[data-stage="3"] :is(.sm-s1, .sm-s2, .sm-s3),
+.studio-mock[data-stage="4"] :is(.sm-s1, .sm-s2, .sm-s3),
+.studio-mock[data-stage="5"] :is(.sm-s1, .sm-s2, .sm-s3, .sm-s5) { opacity: 1; transform: none; }
+.studio-mock[data-stage="5"] .sm-s3 { opacity: 0.45; }
+.studio-mock .sm-rows { min-height: 70px; }
+
+/* Wheelbot doodles */
+.doodle { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.doodle .ink { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1.4s var(--ease); }
+.doodle .loop { stroke-dasharray: 1100; stroke-dashoffset: 1100; stroke-width: 5; stroke: #ff5fb8; }
+.doodle text { font-family: var(--script); font-weight: 700; font-size: 54px; fill: var(--violet-ink); opacity: 0; transition: opacity 0.6s 0.6s; paint-order: stroke; stroke: #fff; stroke-width: 10px; }
+.wheel-frame.in-view .doodle .ink, html:not(.js) .doodle .ink { stroke-dashoffset: 0; }
+.wheel-frame.in-view .doodle text, html:not(.js) .doodle text { opacity: 1; }
+.wheel-frame.in-view .doodle .ink:nth-of-type(2) { transition-delay: 0.3s; }
+.wheel-frame.in-view .doodle .ink:nth-of-type(3) { transition-delay: 0.6s; }
+.wheel-frame.in-view .doodle .ink:nth-of-type(4) { transition-delay: 0.9s; }
+.wheel-frame.in-view .doodle .ink:nth-of-type(5) { transition-delay: 1.1s; }
+
+/* Highlighter sweeps in as each heading arrives */
+.js .reveal-mask em { background-size: 0% 42%; transition: background-size 0.9s var(--ease) 0.5s; }
+.js .reveal-mask.in-view em { background-size: 100% 42%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl { opacity: 1; transform: none; }
+  .studio-mock .sm-s1, .studio-mock .sm-s2, .studio-mock .sm-s3, .studio-mock .sm-s5 { opacity: 1; transform: none; }
+  .doodle .ink { stroke-dashoffset: 0; } .doodle text { opacity: 1; }
+  .js .reveal-mask em { background-size: 100% 42%; }
+  .caret { animation: none; }
+}
+@media (max-width: 560px) { .doodle text { font-size: 64px; } .term-body { min-height: 400px; } }
+
+/* Page tabs (shared with the v3 sub-pages) */
+.nav-tabs { display: inline-flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); }
+.nav-tabs .nav-link { padding: 2px 6px; border-radius: var(--r1); transition: background 0.2s, color 0.2s; }
+.nav-tabs .nav-link:hover { background: var(--yellow); color: #000; }
+.nav-tabs .nav-link[aria-current="page"] { background: var(--lilac); color: #111; border: 2px solid var(--pen); padding: 0 10px; }
+
+/* Dark boxes: soft, clearly rounded corners */
+.console, .media-frame.sketch-term { border-radius: 26px 18px 28px 20px / 20px 28px 18px 26px; overflow: hidden; }
+.cmd, .sm-card .cmd { border-radius: 14px; }
+.triad-row--human, .layer--gate { border-radius: 20px 14px 22px 16px / 16px 22px 14px 20px; }
+</style>
+<link rel="stylesheet" href="assets/yana-ending.css?v=18">
+<link rel="stylesheet" href="assets/yana-sketch-nav.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>html:lang(zh-Hans) body, html:lang(zh-Hans) body :not(code, pre, kbd, samp, code *, pre *, .c-cmd, .c-arg, .c-comment) {font-family: "Patrick Hand", "ZCOOL KuaiLe", cursive, system-ui, sans-serif !important}</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas id="dots" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top"><img src="yana-mark.svg" alt="" width="20" height="20">Yana</a>
+    <span class="nav-tabs">
+      <a class="nav-link" href="home-zh-v3.html" aria-current="page">首页</a>
+      <a class="nav-link" href="whitepaper-zh-v3.html">白皮书</a>
+      <a class="nav-link" href="download-zh-v3.html">下载</a>
+      <a class="nav-link" href="jnmt/index-v3.html">JNMT</a>
+      <a class="nav-link" href="updates-zh-v3.html">更新</a>
+      <a class="nav-link" href="legal-notices-zh-v3.html">法律</a>
+      <a class="nav-link" href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+    <details class="sk-lang"><summary aria-label="语言">🌐 简体中文</summary><div class="sk-lang-menu"><a href="home-en-v3.html" hreflang="en" lang="en">English</a><a href="home-v3.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="home-ko-v3.html" hreflang="ko" lang="ko">한국어</a><a href="home-ja-v3.html" hreflang="ja" lang="ja">日本語</a><a href="home-zh-v3.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></div></details>
+    <a class="pill" href="download-zh-v3.html">下载 macOS 版</a>
+  </nav>
+
+  <div class="copy">
+    <h1 id="hero-title"><span class="l1">AI 负责工作。</span><span>权限由你掌握。</span></h1>
+    <p>模型提出建议，Yana 检查权限。需要审批的命令会等你点击确认。</p>
+    <div class="cta"><a href="#live-demo">60 秒体验</a></div>
+  </div>
+
+  <div class="logos" aria-label="Yana 的组成部分">
+   <div class="logos-track">
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2fbf71"><path d="M3 15c0-7 5-12 14-12-1 9-6 14-13 13l-1 2-2-1z"/></svg>Terminal</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--violet)"><path d="M10 1l8 4.5v9L10 19l-8-4.5v-9zM10 6l-4 2.3v4.4L10 15l4-2.3V8.3z"/></svg>Yana Runtime</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2aa8e0"><path d="M1 5q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0zm0 7q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0z"/></svg>Giám Thị</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#f0a500"><path d="M10 1a9 9 0 110 18 9 9 0 010-18zm0 3a6 6 0 100 12 6 6 0 000-12zm0 3a3 3 0 110 6 3 3 0 010-6z"/></svg>Audit Chain</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#ff5fb8"><path d="M1 17L7 6l3 5 3-7 6 13z"/></svg>Yana Studio</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#ff8a3d"><path d="M10 1l9 4-9 4-9-4zm-9 8l9 4 9-4v3l-9 4-9-4zm0 5l9 4 9-4v2l-9 4-9-4z"/></svg>Wheelbot</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#10a37f"><path d="M10 2a8 8 0 110 16 8 8 0 010-16zm0 4a4 4 0 100 8 4 4 0 000-8z"/></svg>ChatGPT</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#d97757"><path d="M9 1h2l.6 6.2L16 3l1.4 1.4-4.2 4.4L19 9v2l-5.8.2 4.2 4.4L16 17l-4.4-4.2L11 19H9l-.6-6.2L4 17l-1.4-1.4 4.2-4.4L1 11V9l5.8-.2L2.6 4.4 4 3l4.4 4.2z"/></svg>Claude</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#4a7cf7"><path d="M10 1l2.2 6.8L19 10l-6.8 2.2L10 19l-2.2-6.8L1 10l6.8-2.2z"/></svg>Gemini</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#7b5cff"><path d="M10 2c4 0 8 3 8 8s-3 8-8 8-8-3-8-8 4-8 8-8zm-2 5v6h2v-6z"/></svg>Qwen</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#1d1d1d"><path d="M12 1a9 9 0 100 18A7 7 0 0112 1z"/></svg>Kimi</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#4d6bfe"><path d="M10 1c3 4 7 8 7 11a7 7 0 01-14 0c0-3 4-7 7-11z"/></svg>DeepSeek</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#fa520f"><path d="M3 3h6v6H3zm8 0h6v6h-6zM3 11h6v6H3zm8 0h6v6h-6z"/></svg>Mistral</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#0866ff"><path d="M1 12q2.2-6 4.5 0t4.5 0 4.5 0 4.5 0v3q-2.2 4-4.5 0t-4.5 0-4.5 0-4.5 0z"/></svg>Llama</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#1d1d1d"><path d="M3 2l15 15-1.5 1.5L1.5 3.5zm12.5 0L17 3.5 3.5 17 2 15.5z"/></svg>Grok</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#3a6df0"><path d="M10 1l9 9-9 9-9-9z"/></svg>GLM</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#e0457b"><path d="M10 2l8.5 15h-17z"/></svg>MiniMax</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#1d1d1d"><path d="M10 1l8 4.5v9L10 19l-8-4.5v-9z"/></svg>Ollama</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M10 1.5a8.5 8.5 0 00-2.7 16.6c.4 0 .6-.2.6-.4v-1.5c-2.4.5-2.9-1-2.9-1-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-1.9-.2-3.9-1-3.9-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.3.9a8 8 0 014.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.2.2 2.1.1 2.3.5.6.9 1.4.9 2.3 0 3.3-2 4-3.9 4.2.3.3.6.8.6 1.6v2.4c0 .2.2.5.6.4A8.5 8.5 0 0010 1.5z"/></svg>GitHub</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M10 18.5L1.6 11.8a.8.8 0 01-.3-.9l1-3.2L4.4 1.6c.1-.3.6-.3.7 0L7.2 7.7h5.6l2.1-6.1c.1-.3.6-.3.7 0l2.1 6.1 1 3.2a.8.8 0 01-.3.9z"/></svg>GitLab</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M1.7 2.3a.6.6 0 00-.6.7l2.5 15.2c.1.4.4.7.8.7h11.4c.3 0 .5-.2.6-.5L18.9 3a.6.6 0 00-.6-.7zm10 11H8.3l-.9-4.9h5.2z"/></svg>Bitbucket</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M10.5 4a5.5 5.5 0 015.2 3.7A4.2 4.2 0 0115 16H5.5a4 4 0 01-.8-7.9A5.5 5.5 0 0110.5 4zm0 3a3 3 0 00-2.9 2.3l-.2.7-.7.1a1.6 1.6 0 00.3 3.2H15a1.6 1.6 0 00.3-3.2l-.9-.1-.2-.8A3 3 0 0010.5 7z"/></svg>Google Cloud</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M2 14.5q8 4.5 16 0l.9 1.2q-8.9 5-17.8 0zm14.6-1.4l2.6-.5-.7 2.6-.6-.9z"/><text x="10" y="11" text-anchor="middle" font-size="8.5" font-family="Arial, sans-serif" font-weight="700" fill="currentColor">aws</text></svg>AWS</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M8.2 2h4.4L6.3 18H1.5zm5.1 3.3L18.5 18H6.8l6.4-2-3-3.6z"/></svg>Azure</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2fbf71"><path d="M3 15c0-7 5-12 14-12-1 9-6 14-13 13l-1 2-2-1z"/></svg>Terminal</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--violet)"><path d="M10 1l8 4.5v9L10 19l-8-4.5v-9zM10 6l-4 2.3v4.4L10 15l4-2.3V8.3z"/></svg>Yana Runtime</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2aa8e0"><path d="M1 5q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0zm0 7q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0z"/></svg>Giám Thị</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#f0a500"><path d="M10 1a9 9 0 110 18 9 9 0 010-18zm0 3a6 6 0 100 12 6 6 0 000-12zm0 3a3 3 0 110 6 3 3 0 010-6z"/></svg>Audit Chain</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#ff5fb8"><path d="M1 17L7 6l3 5 3-7 6 13z"/></svg>Yana Studio</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#ff8a3d"><path d="M10 1l9 4-9 4-9-4zm-9 8l9 4 9-4v3l-9 4-9-4zm0 5l9 4 9-4v2l-9 4-9-4z"/></svg>Wheelbot</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#10a37f"><path d="M10 2a8 8 0 110 16 8 8 0 010-16zm0 4a4 4 0 100 8 4 4 0 000-8z"/></svg>ChatGPT</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#d97757"><path d="M9 1h2l.6 6.2L16 3l1.4 1.4-4.2 4.4L19 9v2l-5.8.2 4.2 4.4L16 17l-4.4-4.2L11 19H9l-.6-6.2L4 17l-1.4-1.4 4.2-4.4L1 11V9l5.8-.2L2.6 4.4 4 3l4.4 4.2z"/></svg>Claude</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#4a7cf7"><path d="M10 1l2.2 6.8L19 10l-6.8 2.2L10 19l-2.2-6.8L1 10l6.8-2.2z"/></svg>Gemini</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#7b5cff"><path d="M10 2c4 0 8 3 8 8s-3 8-8 8-8-3-8-8 4-8 8-8zm-2 5v6h2v-6z"/></svg>Qwen</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#1d1d1d"><path d="M12 1a9 9 0 100 18A7 7 0 0112 1z"/></svg>Kimi</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#4d6bfe"><path d="M10 1c3 4 7 8 7 11a7 7 0 01-14 0c0-3 4-7 7-11z"/></svg>DeepSeek</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#fa520f"><path d="M3 3h6v6H3zm8 0h6v6h-6zM3 11h6v6H3zm8 0h6v6h-6z"/></svg>Mistral</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#0866ff"><path d="M1 12q2.2-6 4.5 0t4.5 0 4.5 0 4.5 0v3q-2.2 4-4.5 0t-4.5 0-4.5 0-4.5 0z"/></svg>Llama</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#1d1d1d"><path d="M3 2l15 15-1.5 1.5L1.5 3.5zm12.5 0L17 3.5 3.5 17 2 15.5z"/></svg>Grok</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#3a6df0"><path d="M10 1l9 9-9 9-9-9z"/></svg>GLM</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#e0457b"><path d="M10 2l8.5 15h-17z"/></svg>MiniMax</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#1d1d1d"><path d="M10 1l8 4.5v9L10 19l-8-4.5v-9z"/></svg>Ollama</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M10 1.5a8.5 8.5 0 00-2.7 16.6c.4 0 .6-.2.6-.4v-1.5c-2.4.5-2.9-1-2.9-1-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-1.9-.2-3.9-1-3.9-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.3.9a8 8 0 014.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.2.2 2.1.1 2.3.5.6.9 1.4.9 2.3 0 3.3-2 4-3.9 4.2.3.3.6.8.6 1.6v2.4c0 .2.2.5.6.4A8.5 8.5 0 0010 1.5z"/></svg>GitHub</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M10 18.5L1.6 11.8a.8.8 0 01-.3-.9l1-3.2L4.4 1.6c.1-.3.6-.3.7 0L7.2 7.7h5.6l2.1-6.1c.1-.3.6-.3.7 0l2.1 6.1 1 3.2a.8.8 0 01-.3.9z"/></svg>GitLab</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M1.7 2.3a.6.6 0 00-.6.7l2.5 15.2c.1.4.4.7.8.7h11.4c.3 0 .5-.2.6-.5L18.9 3a.6.6 0 00-.6-.7zm10 11H8.3l-.9-4.9h5.2z"/></svg>Bitbucket</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M10.5 4a5.5 5.5 0 015.2 3.7A4.2 4.2 0 0115 16H5.5a4 4 0 01-.8-7.9A5.5 5.5 0 0110.5 4zm0 3a3 3 0 00-2.9 2.3l-.2.7-.7.1a1.6 1.6 0 00.3 3.2H15a1.6 1.6 0 00.3-3.2l-.9-.1-.2-.8A3 3 0 0010.5 7z"/></svg>Google Cloud</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M2 14.5q8 4.5 16 0l.9 1.2q-8.9 5-17.8 0zm14.6-1.4l2.6-.5-.7 2.6-.6-.9z"/><text x="10" y="11" text-anchor="middle" font-size="8.5" font-family="Arial, sans-serif" font-weight="700" fill="currentColor">aws</text></svg>AWS</span>
+    <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="color:#2b2b2b"><path d="M8.2 2h4.4L6.3 18H1.5zm5.1 3.3L18.5 18H6.8l6.4-2-3-3.6z"/></svg>Azure</span>
+   </div>
+  </div>
+</section>
+
+<main>
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-label="Yana 如何运作">
+  <div class="marquee-track">
+    <span>AI <em>提出建议</em></span><span>Yana 检查权限</span><span>你 <em>审批</em></span><span>在范围内执行</span><span>写入审计记录</span>
+    <span>云端模型</span><span>本地模型</span><span>限定范围的工具</span><span>Evidence receipt</span>
+    <span aria-hidden="true">AI <em>提出建议</em></span><span aria-hidden="true">Yana 检查权限</span><span aria-hidden="true">你 <em>审批</em></span><span aria-hidden="true">在范围内执行</span><span aria-hidden="true">写入审计记录</span>
+    <span aria-hidden="true">云端模型</span><span aria-hidden="true">本地模型</span><span aria-hidden="true">限定范围的工具</span><span aria-hidden="true">Evidence receipt</span>
+  </div>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section" id="how-it-works" aria-labelledby="flow-title">
+  <div class="shell">
+    <div class="section-head center">
+      <span class="badge reveal">20 秒了解 Yana</span>
+      <h2 id="flow-title">
+        <span class="reveal-mask"><span>在 AI 的 <em>意图</em> 与</span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span>设备上的行动之间。</span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">模型的请求不会自动变成命令。Yana 把权限、已授予的能力和证据放进同一个流程。</p>
+    </div>
+
+    <ol class="flow" role="list">
+      <li class="flow-step reveal" style="--rd:0.05s"><span class="flow-dot">01</span><div><strong>AI 智能体</strong><p>提出行动及所需的能力。</p></div></li>
+      <li class="flow-step reveal" style="--rd:0.15s"><span class="flow-dot">02</span><div><strong>Yana Runtime</strong><p>检查权限、范围和策略。</p></div></li>
+      <li class="flow-step flow-step--human reveal" style="--rd:0.25s"><span class="flow-dot">03</span><div><strong>人</strong><p>在行动需要决定时进行审批。</p></div></li>
+      <li class="flow-step reveal" style="--rd:0.35s"><span class="flow-dot">04</span><div><strong>执行 + 记录</strong><p>在允许的范围内运行，并保存结果以便回看。</p></div></li>
+    </ol>
+    <p class="flow-note reveal">模型可以更换。 <em>执行权限</em> 依然在模型之外定义。</p>
+    <p style="text-align:center;margin-top:24px" class="reveal"><a class="text-link" href="architecture-zh-v3.html">查看完整架构 ↗</a></p>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ================= LIVE DEMO ================= -->
+<section class="section" id="live-demo" aria-labelledby="demo-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="badge reveal">试用 Yana · 无需安装</span>
+      <h2 id="demo-title">
+        <span class="reveal-mask"><span>一条命令。 <em>一个决定。</em></span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span>一条记录。</span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">你让 Yana 清理旧的构建文件夹。删除命令需要你来决定。选一种处理方式，看看结果。</p>
+    </div>
+
+    <div class="demo">
+      <ol class="demo-steps reveal" data-steps>
+        <li class="is-done"><b>01</b><div><strong>布置任务</strong><span>“清理项目里旧的构建文件夹。”</span></div></li>
+        <li class="is-done"><b>02</b><div><strong>提议</strong><span>模型想先读取 <code>package.json</code> 然后运行一条删除命令。</span></div></li>
+        <li class="is-on"><b>03</b><div><strong>权限</strong><span>读取文件默认允许。运行命令需要等你决定。</span></div></li>
+        <li><b>04</b><div><strong>结果</strong><span>只有你允许的事才会发生。</span></div></li>
+        <li><b>05</b><div><strong>证据</strong><span>请求、范围、决定和结果都会被记录。</span></div></li>
+      </ol>
+
+      <div class="glass console reveal" style="--rd:0.15s" data-demo>
+        <div class="console-top">
+          <span class="console-id"><img src="yana-mark.svg" alt="" width="26" height="26">Yana</span>
+          <span class="mode">SUPERVISED</span>
+        </div>
+        <div class="console-block">
+          <div class="console-label">你的请求</div>
+          <div>清理项目中旧的构建文件夹</div>
+        </div>
+        <div class="console-block">
+          <div class="console-row"><span>✓ read_file package.json</span><span class="tag ok">已允许</span></div>
+          <div class="console-row"><span>▶ run_command</span><span class="tag wait" data-status>需要审批</span></div>
+          <div class="cmd">rm -rf ./dist ./.cache</div>
+          <div class="console-actions" role="group" aria-label="run_command 的决定">
+            <button class="btn btn-solid" type="button" data-choice="allow">允许一次</button>
+            <button class="btn btn-ghost" type="button" data-choice="ask">稍后再问</button>
+            <button class="btn btn-ghost" type="button" data-choice="deny">拦截</button>
+          </div>
+          <p class="console-result" data-result aria-live="polite">尚未决定。文件夹还没有被删除。</p>
+        </div>
+        <div class="console-block">
+          <div class="console-label">Evidence receipt · 示例记录 DEMO-001</div>
+          <dl class="receipt">
+            <dt>请求</dt><dd>清理旧的构建文件夹</dd>
+            <dt>范围</dt><dd>run_command · ./dist ./.cache</dd>
+            <dt>决定</dt><dd data-r-decision>—</dd>
+            <dt>结果</dt><dd data-r-result>0 个文件夹有变动</dd>
+          </dl>
+        </div>
+        <p class="demo-note">这是为演示 Yana 流程而准备的示例。不调用 AI，也不会在你的电脑上运行命令或修改文件。 <button type="button" class="text-link" data-reset style="background:none;border:0;border-bottom:1px solid rgba(255,255,255,.22);cursor:pointer;font-size:13px;color:#cfcfcf">再试一次</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ================= ORIGIN ================= -->
+<section class="section" id="terminal-origin" aria-labelledby="origin-title">
+  <div class="shell split">
+    <div class="section-head">
+      <span class="badge reveal">从终端到运行时</span>
+      <h2 id="origin-title">
+        <span class="reveal-mask"><span>Yana 起步于终端里的</span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span><em>对话</em> 。</span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">这是最初的交互方式：在工作发生的地方直接和 AI 对话。当 AI 需要接触文件和工具时，Yana 发展出控制行动的运行时层。Studio 随后出现，把同样的工作流程带到可视化界面上。</p>
+      <a class="text-link reveal" href="runtime-zh-v3.html">了解 Yana Runtime ↗</a>
+    </div>
+    <div class="media-frame sketch-term reveal" style="--rd:0.15s" data-term>
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>yana — terminal</span></div>
+      <div class="term-body" role="img" aria-label="示例：你在终端里让 Yana 清理构建文件夹，Yana 请求审批删除命令，你输入 y，命令执行并写入审计记录。">
+        <div class="term-lines" data-lines aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="shell">
+    <div class="section-head center">
+      <span class="badge reveal">一个生态系统</span>
+      <h2 id="products-title">
+        <span class="reveal-mask"><span>多种形态。</span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span><em>一层权限。</em></span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">AI、软件工具和实体设备遵循同一个原则一起工作：智能可以改变，决定权始终属于人。</p>
+    </div>
+
+    <div class="products">
+      <!-- Yana AI -->
+      <article class="product" id="product-1">
+        <div class="product-copy">
+          <span class="product-name reveal">Yana AI · 协调层</span>
+          <h3 class="reveal">有清晰 <em>边界</em> 的智能。</h3>
+          <p class="reveal">通过一层权限连接模型、工具和文件。只有能力被允许时，提议才会变成行动。</p>
+          <a class="btn btn-ghost reveal" href="yana-ai-zh-v3.html">了解 Yana AI ↗</a>
+        </div>
+        <div class="glass triad reveal" style="--rd:0.15s">
+          <div class="triad-row"><b>01</b><strong>Proposal</strong><span>MODEL</span></div>
+          <div class="triad-arrow" aria-hidden="true"></div>
+          <div class="triad-row triad-row--human"><b>02</b><strong>Authority</strong><span>HUMAN-GOVERNED</span></div>
+          <div class="triad-arrow" aria-hidden="true"></div>
+          <div class="triad-row"><b>03</b><strong>Evidence</strong><span>INSPECTABLE</span></div>
+        </div>
+      </article>
+
+      <!-- Yana Studio -->
+      <article class="product" id="product-2">
+        <div class="product-copy">
+          <span class="product-name reveal">Yana Studio · 工作空间</span>
+          <h3 class="reveal">看得见的 <em>工作空间。</em></h3>
+          <p class="reveal">编辑器、项目和 Yana AI 都在 Mac 上的同一个 IDE 里。Yana 和你一起读代码；shell 命令和每一次写文件都会暂停等你审批，然后写入审计记录。</p>
+          <ul class="chip-row reveal" aria-label="Yana Studio 要点">
+            <li>基于 Code-OSS 的分支</li><li>macOS · Apple Silicon</li><li>read_file · 已允许</li><li>run_command · 等待审批</li><li>write_file · 等待审批</li><li>Audit Chain Log</li>
+            <li>本机运行 Ollama</li><li>Claude Sonnet · Opus</li><li>GPT-6 Astra</li><li>Gemini 4 Argon</li><li>DeepSeek Reasoner</li><li>Qwen 3.6</li><li>Tiếng Việt · English · 한국어</li>
+          </ul>
+          <a class="btn btn-ghost reveal" href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">了解 Studio ↗</a>
+        </div>
+        <figure class="media-frame studio-mock reveal" style="--rd:0.15s" data-studio data-stage="0">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Yana Studio</span></div>
+          <div class="sm-body" role="img" aria-label="Yana Studio 读取 package.json，暂停 rm -rf ./dist ./.cache 直到你点击“批准”，然后写入 Audit Chain Log。">
+            <div class="sm-head" aria-hidden="true">
+              <span class="sm-id"><img src="yana-mark.svg" alt="" width="24" height="24">Yana</span>
+              <span class="sm-mode">受监督</span>
+              <span class="sm-ready">就绪</span>
+            </div>
+            <div class="sm-req" aria-hidden="true"><small>你的请求</small>清理项目中旧的构建文件夹</div>
+            <div class="sm-rows" aria-hidden="true">
+              <div class="sm-row sm-s1"><code>✓ read_file package.json</code><i class="tag ok">已允许</i></div>
+              <div class="sm-row sm-s2"><code>▶ run_command</code><i class="tag wait" data-sm-tag>需要审批</i></div>
+            </div>
+            <div class="sm-card sm-s3" aria-hidden="true">
+              <strong>⚠ 需要你的审批</strong>
+              <code class="cmd">rm -rf ./dist ./.cache</code>
+              <div class="sm-btns"><span class="sm-btn sm-ok" data-sm-ok>批准</span><span class="sm-btn">拒绝</span></div>
+            </div>
+            <div class="sm-audit sm-s5" aria-hidden="true">⛓ 已运行 · 写入 Audit Chain Log</div>
+            <svg class="sm-cursor" data-sm-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-7 1.6L9.2 20z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+        </figure>
+      </article>
+
+      <!-- Wheelbot -->
+      <article class="product" id="product-3">
+        <div class="product-copy">
+          <span class="product-name reveal">Yana Wheelbot · 实体 AI</span>
+          <h3 class="reveal">从软件走向 <em>真实世界。</em></h3>
+          <p class="reveal">Wheelbot 是 ESP32-S3 机器人分支。公开的源代码明确了技术边界和当前的开发状态。</p>
+          <span class="honest reveal">尚未在实体机器人上测试</span>
+          <a class="btn btn-ghost reveal" href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">了解 Wheelbot ↗</a>
+        </div>
+        <figure class="wheel-frame reveal" style="--rd:0.15s">
+          <img src="assets/yana-wheelbot-concept-v2.webp" alt="Yana Wheelbot 概念图：黄色机身、黑色履带、显示 YANA 的屏幕" width="1312" height="1200" loading="lazy" decoding="async">
+          <svg class="doodle" viewBox="0 0 1312 1200" aria-hidden="true">
+            <path class="ink" d="M1010 120 C 930 90, 860 110, 800 150 M800 150 l 32 -6 M800 150 l 10 30"/>
+            <text x="1290" y="132" text-anchor="end">传感器组</text>
+            <path class="ink" d="M150 470 C 260 470, 360 520, 420 570 M420 570 l -12 -30 M420 570 l -32 -4"/>
+            <text x="40" y="450">ST7735 屏幕</text>
+            <path class="ink" d="M1110 1010 C 1150 980, 1165 945, 1165 900 M1165 900 l -22 22 M1165 900 l 18 26"/>
+            <text x="800" y="1050">2 个差速轮</text>
+            <path class="ink loop" d="M840 450 C 880 380, 1040 400, 1060 480 C 1080 560, 980 640, 900 620 C 830 600, 810 510, 840 450"/>
+            <text x="1290" y="760" text-anchor="end">内置 ESP32-S3</text>
+            <path class="ink" d="M950 705 C 955 680, 945 655, 935 632"/>
+          </svg>
+          <figcaption>根据 3D 打印文件和 BOM 制作的概念 · <a class="text-link" href="assets/yana-wheelbot-print-plates.webp" target="_blank" rel="noopener">查看 3D 打印文件 ↗</a></figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="section" id="capabilities" aria-labelledby="cap-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="badge reveal">核心能力</span>
+      <h2 id="cap-title">
+        <span class="reveal-mask"><span>权限伴随</span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span><em>每一个行动。</em></span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">Yana 把运行边界变成你能看见、能检查的步骤。</p>
+    </div>
+    <div class="caps">
+      <div class="cap reveal"><small>范围</small><h3>只授予 <em>恰好的</em> 能力。</h3><p>智能体只能调用已声明范围内的工具和路径。权限不会因为模型的回答而自行扩大。</p><a class="text-link" href="governance-zh-v3.html">了解 Governance ↗</a></div>
+      <div class="cap reveal" style="--rd:0.1s"><small>决定</small><h3>拦截、允许 <em>或询问。</em></h3><p>请求会经过权限层。需要用户决定时，执行会暂停等待审批。</p><a class="text-link" href="safety-zh-v3.html">查看 Safety ↗</a></div>
+      <div class="cap reveal"><small>审计</small><h3>留下 <em>痕迹。</em></h3><p>提议、决定和结果都可以在记录和 evidence receipt 中追溯。</p><a class="text-link" href="evidence-zh-v3.html">查看 Evidence ↗</a></div>
+      <div class="cap reveal" style="--rd:0.1s"><small>模型</small><h3>多种来源的 <em>智能。</em></h3><p>云端和本地模型通过同一个协调层连接；执行权限仍由 Yana 和用户掌握。</p><a class="text-link" href="models-zh-v3.html">查看 Models ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="section" id="architecture" aria-labelledby="arch-title" style="padding-top:0">
+  <div class="shell">
+    <div class="section-head">
+      <span class="badge reveal">架构 · 从提议到执行</span>
+      <h2 id="arch-title">
+        <span class="reveal-mask"><span>每个请求都有一条 <em>清晰的</em></span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span>路径。</span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">Studio 和其他界面把工作送进同一个系统。TurnEngine、权限层和执行工具各司其职。</p>
+    </div>
+    <div class="arch">
+      <div class="glass layer reveal"><b>01</b><strong>界面</strong><small>Studio / CLI</small></div>
+      <div class="glass layer reveal" style="--rd:0.1s"><b>02</b><strong>协调</strong><small>TurnEngine</small></div>
+      <div class="glass layer layer--gate reveal" style="--rd:0.2s"><b>03</b><strong>权限</strong><small>Giám Thị + policy</small></div>
+      <div class="glass layer reveal" style="--rd:0.3s"><b>04</b><strong>能力</strong><small>工具 / API / 设备</small></div>
+    </div>
+    <p class="arch-foot reveal">审计链和 evidence receipt 记录发生过的事。Wheelbot 是独立分支，它的页面写明了哪些已验证、哪些尚未验证。 <a class="text-link" href="architecture-zh-v3.html">阅读技术架构 ↗</a></p>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ================= EVIDENCE ================= -->
+<section class="section" id="evidence" aria-labelledby="ev-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="badge reveal">证据 · 可核查</span>
+      <h2 id="ev-title">
+        <span class="reveal-mask"><span>阅读源代码，</span></span>
+        <span class="reveal-mask" style="--rd:0.12s"><span><em>看清边界。</em></span></span>
+      </h2>
+      <p class="section-lede reveal" style="--rd:0.2s">我们只介绍在项目中有迹可循的机制，不使用未经验证的数字。</p>
+    </div>
+    <div class="evidence">
+      <a class="reveal" href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener"><strong>Rust TurnEngine</strong><span>协调工作回合与执行路径的核心。</span><b aria-hidden="true">↗</b></a>
+      <a class="reveal" href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener"><strong>Capability manifest</strong><span>明确声明工具范围和权限。</span><b aria-hidden="true">↗</b></a>
+      <a class="reveal" href="evidence-zh-v3.html"><strong>Audit + evidence</strong><span>可核查的决定与结果记录。</span><b aria-hidden="true">↗</b></a>
+    </div>
+
+    <div class="two-col">
+      <div class="list-block reveal">
+        <h3>使用场景</h3>
+        <ul>
+          <li><strong>软件开发</strong><p>智能体在项目中读取、修改并运行工具；敏感操作需要经过审批。</p></li>
+          <li><strong>在个人电脑上工作</strong><p>工作空间、本地模型和终端都在用户的视野之内。</p></li>
+          <li><strong>工具集成</strong><p>通过各有范围的能力连接模型、文件和服务。</p></li>
+        </ul>
+      </div>
+      <div class="list-block reveal" style="--rd:0.12s">
+        <h3>为什么选择 Yana</h3>
+        <ul>
+          <li><strong>清晰的规则</strong><p>用已定义的机制检查权限。</p></li>
+          <li><strong>可回看</strong><p>把决定与记录和结果关联起来。</p></li>
+          <li><strong>优先在本机掌控</strong><p>在合适的场景下支持本地工作流程。</p></li>
+          <li><strong>不依赖单一模型</strong><p>更换智能来源，同时保留权限边界。</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sk-final" aria-labelledby="sk-final-title">
+  <div class="sk-field" aria-hidden="true"><span class="sk-tile sk-tile--l1" style="--x:22%;--y:26%;--rot:-8deg;--c2:#bbf7d0;--d:1.9s">✓</span><span class="sk-tile sk-tile--l0" style="--x:24%;--y:72%;--rot:6deg;--c2:#cbd5e1;--d:0.9s">&gt;_</span><span class="sk-tile sk-tile--l2" style="--x:12%;--y:48%;--rot:12deg;--c2:#ddd6fe;--d:3.9s">⛓</span><span class="sk-tile sk-tile--l1" style="--x:72%;--y:22%;--rot:10deg;--c2:#fde68a;--d:0.4s">🔒</span><span class="sk-tile sk-tile--l0" style="--x:74%;--y:70%;--rot:-6deg;--c2:#fecdd3;--d:3.2s">✋</span><span class="sk-tile sk-tile--l0" style="--x:85%;--y:36%;--rot:8deg;--c2:#a7f3d0;--d:2.2s"><b>ALLOW</b></span><span class="sk-tile sk-tile--l1" style="--x:33%;--y:90%;--rot:-10deg;--c2:#bfdbfe;--d:0.3s">🛡</span><span class="sk-tile sk-tile--l2" style="--x:58%;--y:82%;--rot:14deg;--c2:#fed7aa;--d:3.0s">⏸</span><span class="sk-tile sk-tile--l1" style="--x:8%;--y:74%;--rot:-12deg;--c2:#fecdd3;--d:0.2s"><b>DENY</b></span><span class="sk-tile sk-tile--l2" style="--x:90%;--y:66%;--rot:-4deg;--c2:#c7d2fe;--d:2.6s">🧠</span><span class="sk-tile sk-tile--l2" style="--x:36%;--y:14%;--rot:6deg;--c2:#bae6fd;--d:0.4s">📁</span><span class="sk-tile sk-tile--l1" style="--x:80%;--y:84%;--rot:10deg;--c2:#cbd5e1;--d:0.5s">⌘</span><span class="sk-tile sk-tile--l2" style="--x:18%;--y:86%;--rot:-14deg;--c2:#fef08a;--d:2.5s">🔑</span><span class="sk-tile sk-tile--l2" style="--x:94%;--y:14%;--rot:6deg;--c2:#fde68a;--d:5.0s"><b>ASK</b></span><span class="sk-tile sk-tile--l0" style="--x:4%;--y:28%;--rot:-10deg;--c2:#e9d5ff;--d:0.7s">📜</span><span class="sk-tile sk-tile--l2" style="--x:62%;--y:10%;--rot:-8deg;--c2:#99f6e4;--d:1.3s">🌐</span><span class="sk-tile sk-tile--l2" style="--x:50%;--y:92%;--rot:4deg;--c2:#cbd5e1;--d:3.8s">{ }</span><span class="sk-tile sk-tile--l2" style="--x:16%;--y:40%;--rot:10deg;--c2:#bfdbfe;--d:5.7s">🐇</span><span class="sk-tile sk-tile--l2" style="--x:86%;--y:50%;--rot:-6deg;--c2:#fde68a;--d:3.5s">⚠</span><span class="sk-tile sk-tile--l0" style="--x:96%;--y:90%;--rot:12deg;--c2:#fecdd3;--d:2.4s"><b>rm</b></span><span class="sk-tile sk-tile--l2" style="--x:2%;--y:92%;--rot:-8deg;--c2:#fecaca;--d:5.9s"><b>VI</b></span><span class="sk-tile sk-tile--l2" style="--x:48%;--y:4%;--rot:0deg;--c2:#ddd6fe;--d:0.3s">↺</span></div>
+  <div class="sk-final-inner">
+    <div class="sk-emblem" aria-hidden="true"><img src="yana-mark.svg" alt="" width="56" height="56"></div>
+    <h2 id="sk-final-title">看 Yana <em>运作</em>。</h2>
+    <div class="sk-final-actions"><a class="sk-dl" href="download-zh-v3.html">下载 macOS 版 Yana ↓</a><a href="architecture-zh-v3.html">了解架构 ↗</a></div>
+    <p class="sk-final-links"><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a><a href="updates-zh-v3.html">关注开发历程 ↗</a></p>
+  </div>
+</section>
+<footer class="sk-site-footer">
+  <div class="sk-foot-inner">
+    <div class="sk-foot-brand"><a href="home-zh-v3.html"><img src="yana-mark.svg" alt="" width="28" height="28">Yana</a><p>AI 负责工作，权限由你掌握。智能可以更换，权限始终稳固。</p><div class="sk-social"><button type="button" data-sk-share aria-label="分享此页面" title="分享此页面"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><a href="https://www.facebook.com/profile.php?id=61597146279055" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.8l.5-3.4h-3.3V8.500c0-1 .5-1.8 2-1.800h1.500V3.800c-.3 0-1.300-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.800H7.700V14h2.800v8z"/></svg></a><a href="https://x.com/yanavty" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.800 3h6.4l4.4 5.9zM16.7 19.200h1.7L7.4 4.700H5.600z"/></svg></a><a href="https://www.linkedin.com/in/t%C3%A2m-v%C5%A9-b6aa07402" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7v8h2.600v-8zm1.300-4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.500 10v8h2.600v-4.200c0-2.300 2.400-2.300 2.400 0V18H18v-5.100c0-3.600-3.700-3.500-4.900-1.700V10z" fill-rule="evenodd"/></svg></a><a href="https://www.youtube.com/@yanacuti1121" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M22 8.200a3 3 0 0 0-2.700-2.7C17.500 5.200 12 5.200 12 5.200s-5.500 0-7.300.3A3 3 0 0 0 2 8.200C1.800 10 1.800 12 1.800 12s0 2 .2 3.800a3 3 0 0 0 2.700 2.7c1.800.3 7.3.3 7.3.3s5.500 0 7.3-.3a3 3 0 0 0 2.700-2.7c.2-1.800.2-3.800.2-3.800s0-2-.2-3.800zM10 15V9l5.200 3z"/></svg></a><a href="https://www.instagram.com/yana.11214/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.700h.01"/></svg></a><a href="https://www.tiktok.com/@.yana018" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 3h3c.2 2.300 1.700 3.900 4 4.100v3.100c-1.5 0-2.900-.5-4-1.300v6.300a5.800 5.800 0 1 1-5.800-5.800c.3 0 .6 0 .9.100v3.200a2.7 2.7 0 1 0 1.9 2.500z"/></svg></a><a href="https://discord.gg/3jP8YfnC" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8.500 5c-1.500.2-2.900.7-4 1.400C2.600 9.400 2 13 2.200 16.700c1.500 1.200 3.100 2 4.800 2.300l1.100-1.800c-.6-.2-1.200-.5-1.700-.9 3.500 1.600 7.700 1.600 11.200 0-.5.4-1.100.7-1.700.9L17 19c1.700-.3 3.300-1.100 4.8-2.300.2-3.700-.4-7.300-2.300-10.300-1.100-.7-2.500-1.200-4-1.400l-.5 1.100a14 14 0 0 0-6 0zM8.800 10.500c1 0 1.700.9 1.700 1.900s-.7 1.9-1.700 1.9-1.700-.9-1.7-1.9.7-1.900 1.700-1.900zm6.4 0c1 0 1.7.9 1.7 1.900s-.7 1.9-1.7 1.9-1.700-.9-1.700-1.9.7-1.900 1.7-1.900z"/></svg></a><a href="https://zalo.me/0374955390" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><span aria-hidden="true" class="sk-zalo">Zalo</span></a><a href="mailto:phamlongh230@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></div>
+    <nav class="sk-foot-col" aria-label="产品"><strong>产品</strong>
+      <a href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">Yana Studio</a><a href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">Yana Wheelbot</a><a href="download-zh-v3.html">Download &amp; CLI</a>
+      <a href="updates-zh-v3.html">更新</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CURRENT-MILESTONE.md" target="_blank" rel="noopener noreferrer">CURRENT-MILESTONE.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="文档与技术"><strong>文档与技术</strong>
+      <a href="whitepaper-zh-v3.html"><strong>技术白皮书</strong></a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">PHILOSOPHY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="资源"><strong>资源</strong>
+      <a href="support-zh-v3.html">支持与联系</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md" target="_blank" rel="noopener noreferrer">Acknowledgements ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/docs/history/LINEAGE.md" target="_blank" rel="noopener noreferrer">Lineage ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="法律"><strong>法律</strong>
+      <a href="legal-notices-zh-v3.html">法律声明与版权</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License ↗</a>
+      <a href="https://github.com/Horonomos-laps/yana-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://vutam.link/" target="_blank" rel="noopener noreferrer">vutam.link ↗</a></nav>
+  </div>
+  <div class="sk-foot-bottom">© 2026 Yana AI · Vũ Văn Tâm · 开源组件仍遵循其各自的许可证。</div>
+</footer>
+<script src="assets/yana-share.js" defer></script>
+<script src="assets/yana-orbit.js?v=12" defer></script>
+<section class="sk-legal" aria-labelledby="sk-legal-title">
+  <h2 id="sk-legal-title">本网站使用条款</h2>
+  <ul><li><b>版权与许可证。</b> Yana AI（CLI 与运行时）采用 Apache 2.0 许可证；Yana Studio 与本网站采用 GPL-3.0 许可证。本网站的内容与界面 © 2026 Yana。开源组件仍遵循其各自的许可证。</li><li><b>商标。</b> Yana 名称、标志与品牌识别不在源代码许可证范围内（参见 Apache 2.0 第 6 条；GPL-3.0 不授予商标使用权）。未经书面许可，不得以使人误认为你的产品就是 Yana 或获得 Yana 认可的方式使用它们。</li><li><b>示例说明。</b> 本网站上的界面、命令与审批框仅在浏览器中运行以作演示，不会在你的电脑上执行任何命令。</li><li><b>Apple 商标。</b> Apple、iMac、MacBook 与 macOS 是 Apple Inc. 在美国及其他国家注册的商标。iMac 与 MacBook Pro 机身框架取自 Apple Design Resources。Yana 与 Apple 无关联，也未获得 Apple 认可。</li><li><b>图片。</b> 设备屏幕上的壁纸是版权归 Apple Inc. 所有的 iMac 壁纸。</li><li><b>字体。</b> Nunito、Plus Jakarta Sans、Patrick Hand、Caveat 与 JetBrains Mono 来自 Google Fonts，遵循 SIL Open Font License。</li></ul>
+  <p class="sk-legal-links">阅读全文： <a href="legal-notices-zh-v3.html">法律声明</a><a href="privacy-zh-v3.html">隐私</a><a href="acknowledgements-zh-v3.html">致谢</a></p>
+</section>
+
+<script>
+/* ===== Dot-matrix hands ===== */
+(function () {
+  var hero = document.querySelector('.hero');
+  var cv = document.getElementById('dots');
+  var ctx = cv.getContext('2d');
+  var LOOP = 20, LEVELS = [0, 0.26, 0.52, 0.78, 1];
+  var SRC = { LA: [0, .06, .47, .40], RA: [.53, .06, .47, .40], LB: [0, .55, .47, .40], RB: [.53, .55, .47, .40] };
+  var ASPECT = (.40 * 1520) / (.47 * 2688);
+  var tiles = {}, ready = false;
+  var W, H, DPR, step, rowStep, cols, rows, R, seeds, fA, fB, cA, cB, portrait;
+
+  function fract(x) { return x - Math.floor(x); }
+  function hash(a, b) { return fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453); }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function mixAt(t, on, off, dur) { return smooth(on, on + dur, t) * (1 - smooth(off, off + dur, t)); }
+
+  var img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function () {
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    Object.keys(SRC).forEach(function (k) {
+      var r = SRC[k], sw = r[2] * iw, sh = r[3] * ih;
+      var c = document.createElement('canvas');
+      c.width = 420; c.height = Math.round(420 * sh / sw);
+      var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+      x.drawImage(img, r[0] * iw, r[1] * ih, sw, sh, 0, 0, c.width, c.height);
+      tiles[k] = c;
+    });
+    ready = true;
+  };
+  img.src = 'assets/hands/hands-sheet.webp';
+
+  function resize() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    portrait = H > W;
+    step = Math.max(5, W / 205); rowStep = step * 2.05;
+    cols = Math.ceil(W / step); rows = Math.ceil(H / rowStep);
+    R = step * 0.46;
+    seeds = new Float32Array(cols * rows);
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++)
+      seeds[j * cols + i] = 0.55 * hash(i, j) + 0.45 * hash(j * 3.1, 7.7);
+    fA = document.createElement('canvas'); fB = document.createElement('canvas');
+    fA.width = fB.width = cols; fA.height = fB.height = rows;
+    cA = fA.getContext('2d', { willReadFrequently: true });
+    cB = fB.getContext('2d', { willReadFrequently: true });
+  }
+
+  function drawHand(c, tile, left, t) {
+    var a = 2 * Math.PI * t / LOOP, ph = left ? 0 : Math.PI;
+    var hw = W * (portrait ? 0.66 : 0.53), hh = hw * ASPECT;
+    var cy = H * (portrait ? 0.66 : 0.54);
+    var reach = (0.035 * Math.sin(a + ph) + 0.012 * Math.sin(2 * a + 1.3 + ph)) * W;
+    var sc = 1 + 0.07 * Math.sin(a + 0.9 + ph);
+    var rot = (left ? 1 : -1) * 0.045 * Math.sin(a + 2.1 + ph);
+    var x = left ? reach - W * 0.045 : W - hw + W * 0.045 - reach;
+    var px = left ? 0 : W;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.scale(cols / W, rows / H);
+    c.translate(px, cy); c.rotate(rot); c.scale(sc, sc); c.translate(-px, -cy);
+    c.drawImage(tile, x, cy - hh / 2, hw, hh);
+  }
+
+  function render(t) {
+    if (!ready || !cols) return;
+    t = ((t % LOOP) + LOOP) % LOOP;
+    [cA, cB].forEach(function (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, cols, rows); });
+    drawHand(cA, tiles.LA, true, t); drawHand(cA, tiles.RA, false, t);
+    drawHand(cB, tiles.LB, true, t); drawHand(cB, tiles.RB, false, t);
+    var dA = cA.getImageData(0, 0, cols, rows).data;
+    var dB = cB.getImageData(0, 0, cols, rows).data;
+
+    var tick = Math.floor(t * 7);
+    var mL = mixAt(t, 6.2, 14.6, 1.6), mR = mixAt(t, 2.4, 10.4, 1.6);
+    var qw = portrait ? 0.44 : 0.2, qcy = portrait ? 0.33 : 0.385;
+    var half = cols / 2;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.beginPath();
+    for (var j = 0; j < rows; j++) {
+      var shift = hash(j, tick) > 0.965 ? Math.round((hash(tick, j) - 0.5) * 8) : 0;
+      var y = (j + 0.5) * rowStep;
+      var ey = (y / H - qcy) / 0.085;
+      for (var i = 0; i < cols; i++) {
+        var si = clamp(i - shift, 0, cols - 1);
+        var m = i < half ? mL : mR;
+        var seed = seeds[j * cols + i];
+        var d = seed < m ? dB : dA;
+        var lum = d[(j * cols + si) * 4] / 255;
+        var v = clamp((1 - lum - 0.16) / 0.42, 0, 1);
+        if (v <= 0) continue;
+        if (m > 0.001 && m < 0.999) {
+          var df = Math.abs(seed - m);
+          if (df < 0.12) { v *= df / 0.12; if (hash(i + tick, j) <= 0.4) v *= 0.3; }
+        }
+        v *= 0.86 + 0.14 * Math.sin(t * 3.2 + seed * 40);
+        var cx = Math.abs((i + 0.5) / cols - 0.5);
+        v *= smooth(0.035, 0.11, cx);
+        v *= smooth(0.85, 1.25, Math.hypot(cx / qw, ey));
+        var k = 4;
+        while (k > 0 && v < LEVELS[k] - 0.13) k--;
+        if (k === 0) continue;
+        var r = k === 1 ? R * 0.38 : R * LEVELS[k];
+        var x = (i + 0.5) * step;
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, 6.283185307179586);
+      }
+    }
+    ctx.fillStyle = '#0d0d0d';
+    ctx.fill();
+  }
+  window.__render = render;
+
+  resize();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); render(last); }, 120); });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t0 = performance.now(), last = 0, visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+  }
+  function frame(now) {
+    if (visible && !document.hidden) { last = (now - t0) / 1000; render(reduce ? 0 : last); }
+    if (!reduce || !ready) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ===== Page behaviour ===== */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal, .reveal-mask');
+  if (!('IntersectionObserver' in window) || reduce) {
+    reveals.forEach(function (el) { el.classList.add('in-view'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+  var vids = document.querySelectorAll('video[data-autoplay]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { var v = en.target; if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+  var demo = document.querySelector('[data-demo]');
+  if (!demo) return;
+  var status = demo.querySelector('[data-status]'), result = demo.querySelector('[data-result]');
+  var rDec = demo.querySelector('[data-r-decision]'), rRes = demo.querySelector('[data-r-result]');
+  var steps = document.querySelectorAll('[data-steps] li'), buttons = demo.querySelectorAll('[data-choice]');
+  var outcomes = {
+    allow: { tag: 'ok',   label: '已批准', text: '已允许一次：./dist 和 ./.cache 已删除。其他内容均未改动。', dec: 'allow_once · 由你决定', res: '已删除 2 个文件夹' },
+    ask:   { tag: 'wait', label: '等待中', text: 'Yana 会暂缓这条命令，运行前再问你一次。目前什么都没有改变。', dec: 'ask · 推迟决定', res: '0 个文件夹有变动' },
+    deny:  { tag: 'deny', label: '已拦截',  text: '已拦截：命令没有运行，文件夹保持不变。', dec: 'deny · 由你决定', res: '0 个文件夹有变动' }
+  };
+  function setSteps(n) { steps.forEach(function (li, i) { li.classList.toggle('is-done', i < n); li.classList.toggle('is-on', i === n); }); }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = outcomes[b.getAttribute('data-choice')];
+      status.className = 'tag ' + o.tag; status.textContent = o.label;
+      result.textContent = o.text; rDec.textContent = o.dec; rRes.textContent = o.res;
+      buttons.forEach(function (x) { x.disabled = true; }); setSteps(4);
+    });
+  });
+  demo.querySelector('[data-reset]').addEventListener('click', function () {
+    status.className = 'tag wait'; status.textContent = '需要审批';
+    result.textContent = '尚未决定。文件夹还没有被删除。';
+    rDec.textContent = '—'; rRes.textContent = '0 个文件夹有变动';
+    buttons.forEach(function (x) { x.disabled = false; }); setSteps(2);
+  });
+})();
+</script>
+<script>
+/* ===== Live sketches: terminal + Studio mock (loop while visible) ===== */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function whenVisible(el, start, stop) {
+    if (!('IntersectionObserver' in window)) { start(); return; }
+    new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(el);
+  }
+
+  /* Terminal */
+  var term = document.querySelector('[data-term]');
+  if (term) {
+    var box = term.querySelector('[data-lines]');
+    var script = [
+      { cls: 'tl-user', type: 'yana' },
+      { cls: 'tl-yana', text: '你好。今天要做什么？' },
+      { cls: 'tl-user', type: '帮我清理旧的构建文件夹' },
+      { cls: 'tl-yana', html: '读取 <code>package.json</code> — 默认允许 ✓' },
+      { cls: 'tl-yana', html: '我想运行 <code>rm -rf ./dist ./.cache</code>' },
+      { cls: 'tl-wait', text: '⏸ 这条命令需要你审批 [y/N]' },
+      { cls: 'tl-user', type: 'y' },
+      { cls: 'tl-ok', text: '✓ 已在范围内运行 · ⛓ 已写入审计' }
+    ];
+    var timers = [], running = false;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function line(item) {
+      var el = document.createElement('div'); el.className = 'tl ' + item.cls;
+      box.appendChild(el); requestAnimationFrame(function () { el.classList.add('on'); });
+      return el;
+    }
+    function play() {
+      box.innerHTML = ''; var t = 300;
+      script.forEach(function (item) {
+        if (item.type) {
+          later(function () {
+            var el = line(item), code = document.createElement('code'), caret = document.createElement('span');
+            caret.className = 'caret'; el.appendChild(code); el.appendChild(caret);
+            var i = 0; (function tick() { code.textContent = item.type.slice(0, ++i); if (i < item.type.length) later(tick, reduce ? 0 : 55); else later(function () { caret.remove(); }, 300); })();
+          }, t);
+          t += item.type.length * 55 + 700;
+        } else {
+          later(function () { var el = line(item); if (item.html) el.innerHTML = item.html; else el.textContent = item.text; }, t);
+          t += item.cls === 'tl-wait' ? 1500 : 900;
+        }
+      });
+      later(play, t + 3500);
+    }
+    if (reduce) { script.forEach(function (it) { var el = line(it); el.classList.add('on'); if (it.html) el.innerHTML = it.html; else el.textContent = it.text || it.type; }); }
+    else whenVisible(term, function () { if (!running) { running = true; play(); } }, function () { running = false; clear(); });
+  }
+
+  /* Studio mock */
+  var sm = document.querySelector('[data-studio]');
+  if (sm) {
+    var cursor = sm.querySelector('[data-sm-cursor]'), ok = sm.querySelector('[data-sm-ok]'), tag = sm.querySelector('[data-sm-tag]');
+    var body = sm.querySelector('.sm-body'), st = [], on = false;
+    function at(fn, ms) { st.push(setTimeout(fn, ms)); }
+    function stage(n) { sm.setAttribute('data-stage', n); }
+    function reset() { cursor.style.left = '88%'; cursor.style.top = '92%'; ok.classList.remove('pressed'); tag.className = 'tag wait'; tag.textContent = '需要审批'; }
+    function cycle() {
+      reset(); stage(0);
+      at(function () { stage(1); }, 500);
+      at(function () { stage(2); }, 1300);
+      at(function () { stage(3); }, 2200);
+      at(function () {
+        stage(4);
+        var b = body.getBoundingClientRect(), r = ok.getBoundingClientRect();
+        cursor.style.left = (r.left - b.left + r.width * 0.55) + 'px';
+        cursor.style.top = (r.top - b.top + r.height * 0.45) + 'px';
+      }, 3300);
+      at(function () { ok.classList.add('pressed'); }, 4400);
+      at(function () { ok.classList.remove('pressed'); tag.className = 'tag ok'; tag.textContent = '已批准'; stage(5); }, 4650);
+      at(cycle, 8500);
+    }
+    if (reduce) { stage(5); tag.className = 'tag ok'; tag.textContent = '已批准'; cursor.style.opacity = 0; }
+    else whenVisible(sm, function () { if (!on) { on = true; cycle(); } }, function () { on = false; st.forEach(clearTimeout); st = []; });
+  }
+})();
+</script>
+<script src="assets/yana-cursors.js?v=6" defer></script>
+</body>
+</html>

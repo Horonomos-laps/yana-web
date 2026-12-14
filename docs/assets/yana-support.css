@@ -1,0 +1,29 @@
+/* Support page: bright contact cards. */
+.yc-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 24px 26px; }
+.yc-filter button, .yc-copy { font: inherit; cursor: pointer; border: 2px solid #111; border-radius: 999px; background: #fff; color: #111; }
+.yc-filter button { padding: 9px 20px; }
+.yc-filter button[aria-pressed="true"] { background: #111; color: #fff; }
+body .contact-bento { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 22px !important; width: min(1140px, 100% - 48px); margin: 0 auto 72px !important; padding: 0 !important; perspective: none; }
+.yc-item { --tint: #dff1ff; position: relative; display: flex; min-width: 0; }
+.yc-item[hidden] { display: none; }
+.yc-item:nth-child(6n+2) { --tint: #dcf7e8; }
+.yc-item:nth-child(6n+3) { --tint: #f0eaff; }
+.yc-item:nth-child(6n+4) { --tint: #fff3c4; }
+.yc-item:nth-child(6n+5) { --tint: #ffdcec; }
+.yc-item:nth-child(6n) { --tint: #ffe4d1; }
+body .contact-bento a.contact-card { flex: 1; display: flex; gap: 14px; align-items: flex-start; grid-column: auto !important; min-width: 0; padding: 22px 20px 52px; background: var(--tint) !important; border: 2px solid #111 !important; border-radius: 20px 14px 22px 16px / 16px 22px 14px 20px; box-shadow: 5px 6px 0 #111 !important; transform: none; transition: transform .2s, box-shadow .2s; text-decoration: none; color: #111; }
+body .contact-bento a.contact-card:hover { transform: translateY(-4px) rotate(-.6deg) !important; box-shadow: 8px 10px 0 #111 !important; }
+body .contact-bento a.contact-card:focus-visible { outline: 3px solid #6f4ef2; outline-offset: 4px; }
+body .contact-bento .contact-icon { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: #fff !important; color: #111 !important; border: 2px solid #111; border-radius: 14px; font-size: 21px; font-weight: 700; }
+body .contact-bento .contact-meta { min-width: 0; }
+body .contact-bento .contact-meta strong { display: block; margin: 4px 0 6px; overflow-wrap: anywhere; color: #111; }
+body .contact-bento .contact-meta small, body .contact-bento .contact-meta p { color: #3d3d3a; }
+.yc-copy { position: absolute; right: 14px; bottom: 14px; padding: 4px 14px; font-size: 14px; }
+.yc-copy:hover { background: #ffe27a; }
+@media (max-width: 900px) { body .contact-bento { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { body .contact-bento { grid-template-columns: 1fr !important; } }
+@media (prefers-reduced-motion: reduce) { body .contact-bento a.contact-card:hover { transform: none !important; } }
+
+/* short, small, handwritten page title */
+html body .support-hero h1.yc-title { font-family: "Patrick Hand", "Gaegu", "Caveat", cursive, system-ui, sans-serif !important; font-weight: 400; font-size: clamp(30px, 3vw, 44px); line-height: 1.2; letter-spacing: 0; margin: 14px 0 16px; padding: 0; color: #111; }
+html body .support-hero h1.yc-title em { font: inherit; font-style: normal; background: linear-gradient(transparent 58%, #ffe27a 58%); -webkit-text-fill-color: currentColor; color: inherit; }

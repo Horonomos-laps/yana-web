@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yana — thử hiệu ứng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="assets/yana-sketch.css?v=4">
+<style>
+  .fx { max-width: 880px; margin: 0 auto; padding: 56px 20px; min-height: 62vh; }
+  .fx h2 { margin: 0 0 6px; font-size: 34px; }
+  .fx p.why { margin: 0 0 34px; color: var(--sub); }
+  .big { font-size: 40px; line-height: 1.8; }
+  .mark { position: relative; white-space: nowrap; }
+  .mark svg { position: absolute; left: -8%; top: -14%; width: 116%; height: 128%; overflow: visible; pointer-events: none; }
+  .mark path { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease .2s; }
+  .on .mark path { stroke-dashoffset: 0; }
+  #boil svg { width: 260px; height: auto; display: block; margin: 0 auto; }
+  .steps { position: relative; height: 560px; }
+  .steps svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .steps path { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .step { position: absolute; padding: 10px 22px; background: #fff; border: 2px solid var(--pen); border-radius: 999px;
+    box-shadow: 3px 4px 0 var(--pen); transform: scale(.9); opacity: .35; transition: .3s; }
+  .step.lit { transform: none; opacity: 1; background: var(--lilac); }
+  .req { display: inline-block; position: relative; padding: 24px 28px; background: #fff; border: 2px solid var(--pen); border-radius: 22px; box-shadow: 4px 5px 0 var(--pen); }
+  .req code { display: block; margin-bottom: 16px; }
+  .btn { font: inherit; padding: 6px 22px; margin-right: 10px; border: 2px solid var(--pen); border-radius: 999px; background: #fff; cursor: pointer; }
+  .stamp { position: absolute; right: -30px; top: -26px; padding: 4px 18px; border: 4px double currentColor; border-radius: 12px;
+    font-family: Caveat, cursive; font-size: 40px; transform: rotate(-12deg); pointer-events: none; }
+  .stamp.hit { animation: hit .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes hit { from { opacity: 0; transform: rotate(-30deg) scale(2.4); } }
+  .desk { position: relative; height: 360px; }
+  .note { position: absolute; width: 190px; min-height: 140px; padding: 18px; border: 2px solid var(--pen); border-radius: 6px 18px 8px 22px;
+    box-shadow: 4px 6px 0 rgba(17,17,17,.85); cursor: grab; touch-action: none; user-select: none; }
+  .note:active { cursor: grabbing; }
+  @media (prefers-reduced-motion: reduce) { .stamp.hit { animation: none; } .mark path { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="fx">
+    <h2>1. Bút khoanh chữ</h2>
+    <p class="why">Nét bút tự khoanh và gạch chân ý chính khi cuộn tới. Hợp cho tiêu đề.</p>
+    <p class="big">AI làm việc. Bạn
+      <span class="mark">giữ quyền<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 3C20 1 2 9 3 21s24 17 52 16 43-8 42-19S72 2 38 6"/></svg></span>.
+      Mọi thao tác đều có
+      <span class="mark">bằng chứng<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M7 34C30 31 62 32 94 30M14 38c24-2 46-2 70-3"/></svg></span>.</p>
+  </section>
+
+  <section class="fx" id="boil">
+    <h2>2. Nét vẽ rung nhẹ</h2>
+    <p class="why">Hình vẽ "sôi" như hoạt hình vẽ tay. Hợp cho logo, hình minh hoạ.</p>
+    <svg viewBox="0 0 200 200" role="img" aria-label="Hình con thỏ vẽ tay">
+      <filter id="wob"><feTurbulence id="noise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+      <g filter="url(#wob)" fill="#fff" stroke="#1d1d1d" stroke-width="3.5" stroke-linecap="round">
+        <ellipse cx="78" cy="52" rx="15" ry="42" transform="rotate(-10 78 52)"/><ellipse cx="124" cy="52" rx="15" ry="42" transform="rotate(12 124 52)"/>
+        <circle cx="100" cy="128" r="56"/><circle cx="82" cy="118" r="4" fill="#1d1d1d"/><circle cx="120" cy="118" r="4" fill="#1d1d1d"/>
+        <path d="M90 142q11 12 22 0" fill="none"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="fx">
+    <h2>3. Đường nối vẽ theo cuộn</h2>
+    <p class="why">Cuộn đến đâu, đường vẽ đến đó. Hợp để giải thích 4 bước của Yana.</p>
+    <div class="steps" id="steps">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="line" d="M14 6C60 2 96 16 78 34S8 40 22 62s70 2 66 30"/></svg>
+      <span class="step" style="left:2%;top:0">1 · Mô hình đề xuất</span>
+      <span class="step" style="right:6%;top:29%">2 · Kiểm tra quyền</span>
+      <span class="step" style="left:8%;top:57%">3 · Thực thi có giới hạn</span>
+      <span class="step" style="right:2%;top:89%">4 · Lưu bằng chứng</span>
+    </div>
+  </section>
+
+  <section class="fx">
+    <h2>4. Đóng dấu duyệt</h2>
+    <p class="why">Người xem tự bấm và thấy dấu đóng xuống. Hợp nhất với ý "bạn giữ quyền".</p>
+    <div class="req">
+      <code>rm -rf ./dist</code>
+      <button class="btn" type="button" data-say="ĐÃ DUYỆT" data-color="#178a4c">Cho phép</button>
+      <button class="btn" type="button" data-say="ĐÃ CHẶN" data-color="#c62f3b">Từ chối</button>
+      <span class="stamp" id="stamp" hidden></span>
+    </div>
+  </section>
+
+  <section class="fx">
+    <h2>5. Giấy ghi chú kéo được</h2>
+    <p class="why">Kéo thả bằng chuột hoặc ngón tay. Hợp cho phần giới thiệu các tính năng.</p>
+    <div class="desk">
+      <div class="note" style="left:2%;top:20px;background:#fff3a6;rotate:-4deg">Giám Thị<br>Dừng cả phiên khi có thay đổi lạ.</div>
+      <div class="note" style="left:34%;top:90px;background:#d9f7e4;rotate:3deg">Audit Chain<br>Sửa một dòng là bị phát hiện.</div>
+      <div class="note" style="left:64%;top:36px;background:#ffdcee;rotate:-2deg">Studio<br>Xem trước rồi mới duyệt.</div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("on")), { threshold: 0.4 });
+  document.querySelectorAll(".fx").forEach((s) => io.observe(s));
+
+  const noise = document.getElementById("noise");
+  let seed = 1;
+  if (!still) setInterval(() => noise.setAttribute("seed", (seed = (seed % 4) + 1)), 140);
+
+  const box = document.getElementById("steps"), line = document.getElementById("line");
+  const steps = box.querySelectorAll(".step");
+  const draw = () => {
+    const r = box.getBoundingClientRect();
+    const k = still ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
+    line.style.clipPath = "inset(-5% -5% " + (1 - k) * 100 + "% -5%)";
+    steps.forEach((s, i) => s.classList.toggle("lit", k >= i * 0.3));
+  };
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", draw);
+  draw();
+
+  const stamp = document.getElementById("stamp");
+  document.querySelectorAll(".btn").forEach((b) => b.addEventListener("click", () => {
+    stamp.hidden = false;
+    stamp.textContent = b.dataset.say;
+    stamp.style.color = b.dataset.color;
+    stamp.classList.remove("hit");
+    void stamp.offsetWidth; // restart the animation
+    stamp.classList.add("hit");
+  }));
+
+  let top = 1;
+  document.querySelectorAll(".note").forEach((n) => {
+    let from = null;
+    n.addEventListener("pointerdown", (e) => {
+      from = { x: e.clientX - n.offsetLeft, y: e.clientY - n.offsetTop };
+      n.style.zIndex = ++top;
+      n.setPointerCapture(e.pointerId);
+    });
+    n.addEventListener("pointermove", (e) => {
+      if (!from) return;
+      n.style.left = e.clientX - from.x + "px";
+      n.style.top = e.clientY - from.y + "px";
+    });
+    ["pointerup", "pointercancel"].forEach((t) => n.addEventListener(t, () => { from = null; }));
+  });
+})();
+</script>
+</body>
+</html>

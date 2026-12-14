@@ -1,0 +1,84 @@
+/* Yana — sketchbook theme layer for the content pages that keep their original layout CSS
+   (sakura-site / yana-white / ecosystem-pages). Loaded last: it re-points the shared
+   variables and redraws common components; layout rules stay with the original files. */
+html:root {
+  --canvas: #f7f7f5; --canvas-alt: #f1f0ec; --raised: #ffffff;
+  --ink: #111111; --muted: #4f4f4a; --faint: #6f6f69;
+  --pink: #6440f0; --pink-strong: #5a3fe0; --pink-soft: #e9e2ff; --pink-dark: #c9b8ff;
+  --line: rgba(29, 29, 29, 0.22); --line-strong: #1d1d1d;
+  --principle: #15152a; --principle-alt: #1f1f3a;
+  --display: "Patrick Hand", "Gaegu", "Caveat", "Comic Sans MS", cursive, system-ui, sans-serif;
+  --sans: "Patrick Hand", "Gaegu", "Comic Sans MS", cursive, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-card: 4px 5px 0 #1d1d1d;
+  --radius-sharp: 18px; --radius-soft: 20px; --radius-pill: 999px;
+  --sk-pen: #1d1d1d; --sk-yellow: #ffe27a; --sk-mint: #bdf5d3; --sk-sky: #c4e9ff; --sk-pink: #ffd0ee; --sk-lilac: #e9e2ff; --sk-peach: #ffd9b8;
+  --sk-card: 22px 10px 24px 12px / 12px 24px 10px 22px;
+}
+html body {
+  background-color: #f7f7f5;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.2) 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
+  color: #111; font-family: var(--sans); font-size: 19px; line-height: 1.55;
+}
+html body :is(h1, h2, h3, h4) { font-family: var(--display); font-weight: 400; letter-spacing: 0; color: #111; }
+html body :is(h1, h2, h3, h4) :is(em, i) { font-style: normal; font-family: "Caveat", "Gaegu", cursive; font-weight: 700;
+  background: linear-gradient(transparent 58%, var(--sk-yellow) 58%, var(--sk-yellow) 92%, transparent 92%); padding: 0 0.1em; }
+html body :is(p, li) { color: #2a2a28; }
+html body :is(code, kbd, pre, samp) { font-family: var(--mono); }
+:lang(ko) { word-break: keep-all; }
+:lang(ja), :lang(zh) { line-break: strict; }
+
+/* tiny uppercase labels → highlighter tags */
+html body .eyebrow {
+  display: inline-block; width: auto; padding: 2px 12px; font-family: var(--sans); font-size: 16px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: #111; background: var(--sk-yellow);
+  border: 2px solid var(--sk-pen); border-radius: 999px;
+}
+
+/* cards and framed surfaces */
+html body :is(.product-card, .visual-window, .panel, .callout, .auth-card, .legal-card, .table-wrap, .feature-visual > .visual-window,
+  .system-diagram, .diagram-node, .control-col, .provider-button, .card, .tier-surface, .tier-guard, .tier-audit, .tier-human, .tier-control, .tier-model) {
+  background: #fff; border: 2px solid var(--sk-pen); border-radius: var(--sk-card); box-shadow: 4px 5px 0 var(--sk-pen);
+}
+html body .product-card:nth-child(4n+1) { background: #fff; }
+html body .product-card:nth-child(4n+2) { background: #fbfaff; }
+html body .product-card:nth-child(4n+3) { background: #f8fffb; }
+html body .product-card:nth-child(4n) { background: #fffaf3; }
+html body .window-bar { border-bottom: 2px solid var(--sk-pen); background: var(--sk-mint); }
+html body .quote-band { background: #15152a; color: #f5f3ff; border-top: 2px solid var(--sk-pen); border-bottom: 2px solid var(--sk-pen); }
+html body .quote-band :is(h2, h3, p, blockquote) { color: #f5f3ff; }
+html body table { border-collapse: separate; border-spacing: 0; }
+html body th { font-weight: 400; background: var(--sk-yellow); border-bottom: 2px solid var(--sk-pen); }
+
+/* buttons: black pills (the liquid-metal plates are retired) */
+html body .liquid-plate { display: none; }
+html body .liquid-stage, html body .liquid-stage--cta { padding: 4px; }
+html body :is(.liquid-button, .btn-spring-2026, .btn-spring-primary, .btn-spring-secondary, .auth-submit, .provider-button, .button, .btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 22px;
+  font-family: var(--sans); font-size: 18px; font-weight: 400; letter-spacing: 0; text-decoration: none;
+  color: #fff; background: #111; border: 2px solid #111; border-radius: 999px; box-shadow: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s;
+}
+html body .liquid-button .lbl { color: inherit; font: inherit; }
+html body :is(.btn-spring-secondary, .provider-button) { color: #111; background: #fff; border-color: var(--sk-pen); }
+@media (hover: hover) {
+  html body :is(.liquid-button, .btn-spring-2026, .auth-submit, .button, .btn):hover { background: #6440f0; transform: rotate(-1deg) translateY(-1px); }
+  html body :is(.btn-spring-secondary, .provider-button):hover { background: var(--sk-yellow); }
+}
+html body :is(a, button, input, select, textarea):focus-visible { outline: 3px solid #6440f0; outline-offset: 3px; }
+
+/* form fields */
+html body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  font-family: var(--sans); font-size: 18px; color: #111; background: #fffdf6; border: 2px solid var(--sk-pen); border-radius: 16px;
+}
+
+/* in-text links */
+html body main p a:not([class]), html body main li a:not([class]) {
+  color: #111; text-decoration: none; border-bottom: 2px solid #6440f0;
+}
+html body main p a:not([class]):hover, html body main li a:not([class]):hover { background: var(--sk-yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body * { transition: none !important; }
+}

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yana Studio · 受治理的多智能体 IDE 2026</title>
+  <meta name="description" content="Yana Studio 基于 Code-OSS（VS Code）构建，遵循一条明确原则：AI 在你透明的监督与批准下工作。">
+
+  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Caveat (Handwritten) -->
+  <!-- Core 2026 Design System (Site26 + Studio26) -->
+  <link rel="stylesheet" href="assets/ecosystem-pages.css?v=20260926a">
+  <link rel="stylesheet" href="assets/sakura-site.css?v=20260926a">
+  <link rel="stylesheet" href="assets/yana-white.css?v=20261003ko">
+  <link rel="stylesheet" href="assets/yana-home-upgrade.css?v=20260930c">
+  <link rel="stylesheet" href="assets/yana-nav.css">
+  <link rel="stylesheet" href="assets/site26.css">
+  <link rel="stylesheet" href="assets/studio26.css">
+<link rel="stylesheet" href="assets/yana-polish26.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>html:lang(zh-Hans) body, html:lang(zh-Hans) body :not(code, pre, kbd, samp, code *, pre *, .c-cmd, .c-arg, .c-comment) {font-family: "Patrick Hand", "ZCOOL KuaiLe", cursive, system-ui, sans-serif !important}</style>
+<link rel="stylesheet" href="assets/yana-sketch-nav.css?v=4">
+<link rel="stylesheet" href="assets/yana-sketch-theme.css?v=4">
+<link rel="stylesheet" href="assets/yana-ending.css?v=18">
+</head>
+<body class="sakura-site home-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="sk-nav">
+  <a class="sk-brand" href="zh.html"><img src="yana-mark.svg" alt="" width="26" height="26">Yana</a>
+  <nav class="sk-links" aria-label="Yana"><a href="zh.html">首页</a><a href="whitepaper-zh.html">白皮书</a><a href="download-zh.html">下载</a><a href="jnmt/index.html">JNMT</a><a href="updates-zh.html">更新</a><a href="legal-notices-zh.html">法律</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <details class="sk-lang"><summary aria-label="语言">🌐 简体中文</summary><div class="sk-lang-menu"><a href="studio-en.html" hreflang="en" lang="en">English</a><a href="studio.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="studio-ko.html" hreflang="ko" lang="ko">한국어</a><a href="studio-ja.html" hreflang="ja" lang="ja">日本語</a><a href="studio-zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></div></details>
+  <a class="sk-pill" href="download-zh.html">下载 macOS 版</a>
+</header>
+
+
+  <!-- Nền Canvas Chấm Bi Mờ Rìa (Cố định, GPU < 2%) -->
+  <div class="site26-bg-canvas" aria-hidden="true"></div>
+
+  <!-- Thanh Menu Nổi Bo Tròn 2026 với LOGO MỚI CHÍNH THỨC -->
+    
+
+  <main id="main">
+    <!-- 1. Hero Section Studio (Sống động, Nét vẽ tay & Badge lơ lửng) -->
+    <section class="studio-hero-2026">
+      <div class="floating-hero-pill">
+        <span>✨ 2026 原生 Code-OSS IDE</span>
+        <span style="opacity: 0.4;">·</span>
+        <span style="color: #047857;">本地优先</span>
+      </div>
+      
+      <h1>
+        AI 的工作台。<br>
+        <span class="text-rainbow-2026" style="position: relative;">
+          决定权在你。
+          <svg class="hand-drawn-underline" viewBox="0 0 200 8" preserveAspectRatio="none">
+            <path d="M2,5 C50,2 150,7 198,4" />
+          </svg>
+        </span>
+        <span class="hand-note-tag">← 没人能取代你！</span>
+      </h1>
+
+      <p class="lead-text">
+        完整保留以下工具的能力与扩展： <strong>VS Code</strong>。在这里， <strong>做主的始终是你</strong>：未经你点头，AI 不得悄悄运行危险命令或覆盖文件。
+      </p>
+
+      <div style="display: flex; gap: 16px; justify-content: center; align-items: center; margin-bottom: 36px; flex-wrap: wrap;">
+        <a href="#horizontal-showcase" class="btn-spring-2026 btn-spring-primary">
+          浏览工作区（横向滚动）→
+        </a>
+        <a href="#comparison" class="btn-spring-2026 btn-spring-secondary">
+          Studio 如何治理 AI
+        </a>
+      </div>
+
+      <!-- Tab Switcher tương tác chọn video demo -->
+      <div class="studio-tab-bar" id="explore">
+        <button class="studio-tab-btn active" data-studio-tab="tab-work">🎥 IDE 与 AI 全貌</button>
+        <button class="studio-tab-btn" data-studio-tab="tab-terminal">💻 终端与运行时</button>
+        <button class="studio-tab-btn" data-studio-tab="tab-audit">🛡️ 控制与审计</button>
+      </div>
+
+      <!-- Khung Apple iMac M4 Chuẩn Tỷ Lệ 2000:1702 -->
+      <div class="imac-showcase-wrapper" id="imac-demo">
+        <div class="studio-imac-device">
+          
+          <!-- Màn hình bên trong: Nằm lọt khớp 100% trong bezel Apple -->
+          <div class="studio-imac-screen">
+            <div id="tab-work" class="studio-tab-panel active">
+              <video 
+                src="/videos/work-screen.mp4" 
+                poster="assets/work-screen-poster.webp" 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                preload="metadata"
+                aria-label="Yana Studio 录屏：Yana 请求运行 rm 命令，等待你批准，随后记入审计">
+              </video>
+            </div>
+
+            <div id="tab-terminal" class="studio-tab-panel">
+              <video 
+                src="/videos/screen-terminal.mp4" 
+                poster="assets/terminal-poster.webp" 
+                muted 
+                loop 
+                playsinline 
+                preload="none"
+                aria-label="终端会话示例：yana-rt chat 中 Yana 读取文件，请求运行 rm 命令并等待批准">
+              </video>
+            </div>
+
+            <div id="tab-audit" class="studio-tab-panel">
+              <video 
+                src="/videos/screen-capabilities-scrub.mp4" 
+                poster="assets/yana-studio-imac-screen.webp" 
+                muted 
+                loop 
+                playsinline 
+                preload="none"
+                aria-label="Yana Studio 中的权限控制与审计日志">
+              </video>
+            </div>
+          </div>
+
+          <!-- Lớp Bezel Apple iMac M4 Blue: Đè lên trên để viền máy và camera hiển thị sắc nét -->
+          <img class="studio-imac-bezel" src="assets/apple-imac-m4-blue.webp" alt="Apple iMac M4 显示器外框" width="2000" height="1702" loading="eager">
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dải Marquee 2 hàng chuyển động ngược chiều sống động (OneNotch/Framer Ticker) -->
+    <div class="studio-dual-marquee" aria-hidden="true">
+      <div class="marquee-line marquee-line-forward">
+        <div class="marquee-chip">⚡ Code-OSS 原生分支</div>
+        <div class="marquee-chip">🍎 Apple Silicon M 系列</div>
+        <div class="marquee-chip">🛡️ 危险命令需等你批准</div>
+        <div class="marquee-chip">🟢 read_file：已允许</div>
+        <div class="marquee-chip">🟠 run_command：等待你点击</div>
+        <div class="marquee-chip">🔴 write_file：等待你点击</div>
+        <div class="marquee-chip">🔗 审计链哈希日志</div>
+        <div class="marquee-chip">🦙 本机上的 Ollama 本地模型</div>
+        <div class="marquee-chip">⚡ Code-OSS 原生分支</div>
+        <div class="marquee-chip">🍎 Apple Silicon M 系列</div>
+        <div class="marquee-chip">🛡️ 危险命令需等你批准</div>
+        <div class="marquee-chip">🟢 read_file：已允许</div>
+        <div class="marquee-chip">🟠 run_command：等待你点击</div>
+        <div class="marquee-chip">🔴 write_file：等待你点击</div>
+      </div>
+
+      <div class="marquee-line marquee-line-reverse">
+        <div class="marquee-chip">✨ 通过 API 密钥使用 Claude</div>
+        <div class="marquee-chip">🧠 DeepSeek Reasoner</div>
+        <div class="marquee-chip">🌐 Tiếng Việt · English · 한국어</div>
+        <div class="marquee-chip">🔒 本地优先 · 密钥留在 keystore</div>
+        <div class="marquee-chip">📋 交互式 diff 审查</div>
+        <div class="marquee-chip">🎨 Visual Canvas 能力</div>
+        <div class="marquee-chip">✨ 通过 API 密钥使用 Claude</div>
+        <div class="marquee-chip">🧠 DeepSeek Reasoner</div>
+        <div class="marquee-chip">🌐 Tiếng Việt · English · 한국어</div>
+        <div class="marquee-chip">🔒 本地优先 · 密钥留在 keystore</div>
+        <div class="marquee-chip">📋 交互式 diff 审查</div>
+      </div>
+    </div>
+
+    <!-- 3. KHÚC CHUYỂN ĐỘNG TRƯỢT NGANG: ẢNH APP YANA STUDIO THẬT TRÊN MACBOOK PRO KHÔNG BỊ CẮT -->
+    <section class="studio-horizontal-section" id="horizontal-showcase">
+      <div class="studio-horizontal-sticky">
+        <div class="studio-horizontal-header">
+          <p class="studio26-eyebrow">滚动驱动动效</p>
+          <h2 style="font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: var(--ink-primary); margin: 0;">
+            Apple Silicon MacBook Pro 上真实的 Yana Studio IDE
+          </h2>
+        </div>
+
+        <div class="studio-horizontal-track">
+          
+          <!-- Thẻ 1: Màn hình Welcome Yana Studio thật do chính anh chụp -->
+          <div class="glass-panel-2026 horiz-card has-glow-2026">
+            <div>
+              <span class="horiz-card-tag">✨ 主屏幕 · 本地优先的 AI AGENT OS</span>
+              <h3>欢迎使用 Yana Studio · 本地优先</h3>
+              <p>真实的欢迎界面：Visual Canvas 设计、Yana Capabilities 面板、任务看板、内部 Runtime 连接和受监督的 AI 助手。</p>
+            </div>
+            
+            <div class="studio-macbook-device">
+              <div class="studio-macbook-screen">
+                <img src="assets/yana-studio-app-tam-welcome.webp" alt="MacBook Pro 上 Welcome to Yana Studio 的真实截图" loading="eager" width="1024" height="662">
+              </div>
+              <img class="studio-macbook-bezel" src="assets/apple-macbook-pro-14-silver.webp" alt="Apple MacBook Pro 边框" width="1930" height="1270" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Thẻ 2: Màn hình Cài đặt Models & Usage thật do chính anh chụp -->
+          <div class="glass-panel-2026 horiz-card has-glow-2026">
+            <div>
+              <span class="horiz-card-tag">🛡️ 设置与监督 · 19 个供应商</span>
+              <h3>模型与用量 · 真实 token 遥测</h3>
+              <p>真实的设置界面：管理当前供应商的配额与 token 遥测，直接连接 Ollama（本机）、LM Studio 以及二进制程序 <code>yana-rt</code>.</p>
+            </div>
+            
+            <div class="studio-macbook-device">
+              <div class="studio-macbook-screen">
+                <img src="assets/yana-studio-app-tam-settings.webp" alt="MacBook Pro 上 Yana Settings Models &amp; Usage 的真实截图" loading="lazy" width="1024" height="662">
+              </div>
+              <img class="studio-macbook-bezel" src="assets/apple-macbook-pro-14-silver.webp" alt="Apple MacBook Pro 边框" width="1930" height="1270" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Thẻ 3: Tự do chọn Model không lo lộ dữ liệu -->
+          <div class="glass-panel-2026 horiz-card has-glow-2026" style="width: clamp(360px, 40vw, 500px);">
+            <div>
+              <span class="horiz-card-tag">🦙 多种智能</span>
+              <h3>离线运行，或连接云端</h3>
+              <p>自由选择：用本地模型把代码留在自己机器上，或借助领先的推理模型。</p>
+            </div>
+            <div class="horiz-preview-box">
+              <span style="color: #a78bfa;">• Ollama 本地：</span> Llama 3.2、Qwen 2.5、DeepSeek R1<br>
+              <span style="color: #38bdf8;">• Anthropic：</span> Claude 系列模型<br>
+              <span style="color: #34d399;">• OpenAI：</span> GPT 系列模型<br>
+              <span style="color: #f59e0b;">• 边界治理：</span> <code>yana-rt <span data-ver-num="rt">1.5.6</span></code>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BẢNG SO SÁNH TRỰC TIẾP: Yana Studio vs Cursor / Copilot -->
+    <section class="studio26-section" id="comparison">
+      <div class="studio26-head">
+        <p class="studio26-eyebrow">控制方式</p>
+        <h2>同样的 VS Code 底座，<br><span class="text-rainbow-2026">多一层管控 AI 行为的机制。</span></h2>
+        <p>Yana Studio 面向这样的人：想在 AI 动手前看清它要做什么，并保留事后可查的记录。</p>
+      </div>
+
+      <div class="glass-panel-2026" style="padding: 36px 30px; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: var(--font-body); font-size: 15px;">
+          <thead>
+            <tr style="border-bottom: 2px solid #e2e8f0;">
+              <th style="padding: 16px 20px; font-family: var(--font-display); font-size: 16px; color: var(--ink-primary); width: 25%;">对比项</th>
+              <th style="padding: 16px 20px; font-family: var(--font-display); font-size: 16px; color: #2563eb; width: 38%; background: rgba(37, 99, 235, 0.04); border-radius: 12px 12px 0 0;">✨ Yana Studio（Code-OSS + Runtime）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">核心基础</td>
+              <td style="padding: 18px 20px; color: var(--ink-primary); background: rgba(37, 99, 235, 0.04); font-weight: 600;">直接分支自 Code-OSS（标准 VS Code）</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">Shell 命令执行</td>
+              <td style="padding: 18px 20px; color: #047857; background: rgba(37, 99, 235, 0.04); font-weight: 600;">Yana 的命令经过控制层；危险命令等待你批准。没有任何过滤器能拦住所有破坏性命令。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">文件读写控制</td>
+              <td style="padding: 18px 20px; color: var(--ink-primary); background: rgba(37, 99, 235, 0.04); font-weight: 600;">清晰的 diff 预览，读写界限分明</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">安全与隐私</td>
+              <td style="padding: 18px 20px; color: var(--ink-primary); background: rgba(37, 99, 235, 0.04); font-weight: 600;">使用本地模型（Ollama、LM Studio、llama.cpp 等）可离线运行</td>
+            </tr>
+            <tr>
+              <td style="padding: 18px 20px; font-weight: 700; color: var(--ink-primary);">审计记录</td>
+              <td style="padding: 18px 20px; color: #2563eb; background: rgba(37, 99, 235, 0.04); border-radius: 0 0 12px 12px; font-weight: 600;">SHA-256 哈希链日志：任何一行被修改或删除都会被检测到</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Lộ Trình 4 Bước Hành Trình (Journey Steps) -->
+    <section class="studio26-section">
+      <div class="studio26-head">
+        <p class="studio26-eyebrow">清晰的工作流程</p>
+        <h2>从目标到结果，<br><span class="text-rainbow-2026">每一步都看得见。</span></h2>
+        <p>Studio 把项目、模型、工作和决定放在同一个空间。每一步各有其位，让你保持掌控。</p>
+      </div>
+
+      <div class="journey-steps-grid">
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">步骤 01 / 项目</span>
+          <h3>打开真实文件夹</h3>
+          <p>选择电脑上的项目。Studio 直接访问该文件夹，绝不把仓库复制到别处。</p>
+        </div>
+
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">步骤 02 / 模型</span>
+          <h3>选择智能</h3>
+          <p>从运行时目录查看云端或本地模型。更换模型绝不会悄悄改变底层的执行权限。</p>
+        </div>
+
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">步骤 03 / 工作</span>
+          <h3>带着上下文工作</h3>
+          <p>在同一个工作台上与 Yana 对话、在编辑器中打开文件、跟踪 Git 状态、使用自己的终端。</p>
+        </div>
+
+        <div class="glass-panel-2026 journey-step-card">
+          <span class="journey-step-num">步骤 04 / 审查</span>
+          <h3>决定权留在你手里</h3>
+          <p>当 AI 需要改动文件或运行系统命令时，Studio 会展示请求，供你审查和批准。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Ranh Giới Quyền Hạn (Two Separate Lanes) -->
+    <section class="studio26-section">
+      <div class="glass-panel-2026 boundary-box">
+        <div class="boundary-copy">
+          <p class="studio26-eyebrow">有边界的权限</p>
+          <h2>你的终端，<br>AI 的操作，<br><span class="text-rainbow-2026">两条独立的路。</span></h2>
+          <p>你可以直接在自己的 shell 终端里工作。Yana 要经过运行时和能力控制层。AI 输出绝不会自行变成 shell 命令。</p>
+          <a href="governance-zh.html" class="btn-spring-2026 btn-spring-secondary">
+            了解 Truth Gate 与 Action Gate ↗
+          </a>
+        </div>
+
+        <div class="boundary-lanes">
+          <div class="boundary-lane-item">
+            <small>你的通道（操作者通道）</small>
+            <strong>直接终端</strong>
+            <span>你输入的命令 → 你的 shell（完全控制）</span>
+          </div>
+
+          <div class="boundary-lane-item" style="border-left: 4px solid #3b82f6;">
+            <small>YANA 的通道（受监督的 AGENT 通道）</small>
+            <strong>Yana Runtime 与关卡</strong>
+            <span>提议 → 边界检查 → 等待你批准 → 审计记录</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Bảng Trạng Thái Minh Bạch (Đã có vs Đang xây) -->
+    <section class="studio26-section">
+      <div class="studio26-head">
+        <p class="studio26-eyebrow">当前状态</p>
+        <h2>现在能用什么？<br><span class="text-rainbow-2026">哪些还在开发？</span></h2>
+        <p>依据交接文档如实汇报，向用户公开产品的真实进度。</p>
+      </div>
+
+      <div class="status-grid">
+        <div class="glass-panel-2026 status-card">
+          <span class="status-tag ready">现已可用</span>
+          <h3>真实的工作区</h3>
+          <ul>
+            <li>本地项目与文件，编辑器可防范外部改动。</li>
+            <li>真正的终端，支持标签页、分屏、搜索和回滚。</li>
+            <li>经 Yana 运行时聊天、会话历史和即时停止按钮。</li>
+            <li>以安全视图查看 Git 状态、worktree 和 diff。</li>
+            <li>支持 Ollama 本地模型和云端模型 API。</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel-2026 status-card">
+          <span class="status-tag building">进行中</span>
+          <h3>下一层</h3>
+          <ul>
+            <li>Visual Canvas 设计仍处于实验阶段。</li>
+            <li>更详细的权限与证据界面正在开发。</li>
+            <li>面向 Apple 芯片的 macOS 版本 <a href="download-zh.html">可供下载</a>，采用 ad-hoc 签名，未经 Apple 公证。暂无 Windows 或 Linux 安装包。</li>
+            <li>不提供云同步（本地数据安全优先）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7.5. ĐIỀU KHOẢN PHÁP LÝ & MINH BẠCH BẢN QUYỀN (Legal Terms & Transparency) -->
+    <section class="studio-legal-section" id="legal">
+      <div class="legal-section-header">
+        <span class="tag-badge">🛡️ 透明度与法律条款</span>
+        <h2>来源清楚，<br><span class="text-rainbow-2026">最大限度保护你的权益。</span></h2>
+        <p>Yana AI 承诺严格遵守国际知识产权标准，保护用户源代码，尊重开源社区的版权。</p>
+      </div>
+
+      <div class="legal-cards-grid">
+        <!-- Card 1: Bản quyền Code-OSS -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-visual-studio-code.png" alt="VS Code 开源" width="160" height="160">
+            </div>
+            <div>
+              <h3>Code-OSS 开源与 MIT</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">Microsoft 开源归属声明</small>
+            </div>
+          </div>
+          <p>Yana Studio 基于开源项目构建： <strong>Code-OSS</strong> 由 Microsoft 发起，发布许可为 <strong>MIT License</strong>.</p>
+          <ul>
+            <li>Yana Studio 是独立产品，与 Microsoft Corporation 无隶属、赞助或官方认可关系。</li>
+            <li>“Visual Studio Code” 及相关标志是 Microsoft Corporation 的注册商标。</li>
+            <li>完全尊重所有上游贡献者的版权。</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Bảo mật & Không rò rỉ mã nguồn -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-system-settings.png" alt="隐私与安全" width="160" height="160">
+            </div>
+            <div>
+              <h3>数据保护</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">本地优先，界限清晰</small>
+            </div>
+          </div>
+          <p>项目源代码和商业机密是你最宝贵的资产。Yana Studio 的设计基于 <strong>本地优先</strong>.</p>
+          <ul>
+            <li>使用本地模型（Ollama、LM Studio、llama.cpp 等）时，提示词和代码绝不离开你的机器。选择云端供应商时，数据按其政策发送给该供应商。</li>
+            <li>Yana 没有任何接收你代码的服务器：Studio 直接调用模型，通过本机上的 <code>yana-rt</code> 完成。</li>
+            <li>API 密钥加密保存在操作系统 keystore 中，而不在项目文件里。</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Trách nhiệm AI & Giám sát con người -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-terminal.png" alt="人在回路" width="160" height="160">
+            </div>
+            <div>
+              <h3>AI 责任与代码版权</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">人在回路治理</small>
+            </div>
+          </div>
+          <p>Yana AI 只是技术助手； <strong>是否执行始终由你决定</strong>.</p>
+          <ul>
+            <li>需要权限的命令会等待你批准，你事先允许的除外（记住的批准、权限级别、Auto 模式）。获批命令以你账户的权限运行，且不做隔离。</li>
+            
+            <li>Yana Studio 以 GPL-3.0 许可发布。模型生成内容的权利取决于你所用模型供应商的条款。</li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Nhãn hiệu Apple & macOS Ecosystem -->
+        <div class="glass-panel-2026 legal-card">
+          <div class="legal-card-header">
+            <div class="legal-card-icon">
+              <img src="assets/mac-icons/icon-mac-finder.png" alt="macOS 兼容性" width="160" height="160">
+            </div>
+            <div>
+              <h3>macOS 兼容性与 Apple 商标</h3>
+              <small style="color: #64748b; font-family: var(--font-mono); font-size: 11px;">Apple Inc. 商标免责声明</small>
+            </div>
+          </div>
+          <p>Yana Studio 针对 macOS 和 Apple Silicon 处理器优化。</p>
+          <ul>
+            <li>macOS、MacBook Pro、iMac、Apple Silicon（M1/M2/M3/M4）是 Apple Inc. 在美国及其他国家的注册商标。</li>
+            <li>Yana AI 是独立软件项目，致力于在 macOS 上带来最好的受治理 IDE 体验。</li>
+            <li>所示 macOS 应用图标仅用于说明开发工具兼容性。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legal-cta-bar">
+        <span>需要了解保修承诺、免责声明和分发许可的详情？</span>
+        <button type="button" class="btn-spring-2026 btn-spring-secondary" id="btn-open-legal-modal" style="padding: 10px 24px; font-size: 14px;">
+          📜 阅读完整使用条款（EULA）↗
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. ĐOẠN KẾT: HỆ THỐNG CÁC ỨNG DỤNG MACOS QUAY QUANH LÕI YANA AI -->
+    <section class="studio-closing-2026">
+      <!-- Cụm Lõi Trung Tâm & 3 Vòng Quỹ Đạo Đồng Tâm -->
+      <div class="orbital-center-anchor">
+        <!-- Logo Lõi Con Thỏ Cyberpunk Xanh Neon Phát Sáng Hào Quang -->
+        <div class="studio-closing-emblem">
+          <img src="yana-mark.svg" alt="Yana Studio 核心徽标" width="150" height="150">
+        </div>
+
+        <!-- 3 Vòng Quỹ Đạo Xoay Quanh Lõi -->
+        <div class="orbital-system" aria-hidden="true">
+          <!-- Vòng 1: Cốt lõi phát triển (Bán kính 150px) -->
+          <div class="orbit-ring orbit-ring--1">
+            <div class="orbit-ring-track">
+              <div class="orbit-node" style="--angle: 0deg; --radius: 150px; --node-size: 44px;" title="macOS Finder">
+                <span class="orbit-tooltip">Finder</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-finder.png" alt="Finder" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 90deg; --radius: 150px; --node-size: 44px;" title="Terminal (zsh)">
+                <span class="orbit-tooltip">Terminal</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-terminal.png" alt="Terminal" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 180deg; --radius: 150px; --node-size: 44px;" title="Visual Studio Code">
+                <span class="orbit-tooltip">VS Code</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-visual-studio-code.png" alt="VS Code" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 270deg; --radius: 150px; --node-size: 44px;" title="Xcode Beta">
+                <span class="orbit-tooltip">Xcode</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-xcode-beta.png" alt="Xcode" width="160" height="160">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vòng 2: AI Engines & DevOps (Bán kính 260px) -->
+          <div class="orbit-ring orbit-ring--2">
+            <div class="orbit-ring-track">
+              <div class="orbit-node" style="--angle: 30deg; --radius: 260px; --node-size: 40px;" title="Claude AI">
+                <span class="orbit-tooltip">Claude AI</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-claude.png" alt="Claude" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 90deg; --radius: 260px; --node-size: 40px;" title="Google Gemini">
+                <span class="orbit-tooltip">Gemini AI</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-gemini.png" alt="Gemini" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 150deg; --radius: 260px; --node-size: 40px;" title="ChatGPT">
+                <span class="orbit-tooltip">ChatGPT</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-chatgpt.png" alt="ChatGPT" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 210deg; --radius: 260px; --node-size: 40px;" title="Docker Desktop">
+                <span class="orbit-tooltip">Docker</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-docker.png" alt="Docker" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 270deg; --radius: 260px; --node-size: 40px;" title="Warp AI Terminal">
+                <span class="orbit-tooltip">Warp Terminal</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-warp.png" alt="Warp" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 330deg; --radius: 260px; --node-size: 40px;" title="Figma Design">
+                <span class="orbit-tooltip">Figma</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-figma.png" alt="Figma" width="160" height="160">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vòng 3: Trình duyệt & Năng suất (Bán kính 380px) -->
+          <div class="orbit-ring orbit-ring--3">
+            <div class="orbit-ring-track">
+              <div class="orbit-node" style="--angle: 0deg; --radius: 380px; --node-size: 34px;" title="Safari">
+                <span class="orbit-tooltip">Safari</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-safari.png" alt="Safari" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 45deg; --radius: 380px; --node-size: 34px;" title="Google Chrome">
+                <span class="orbit-tooltip">Chrome</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-google-chrome.png" alt="Chrome" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 90deg; --radius: 380px; --node-size: 34px;" title="Ghostty">
+                <span class="orbit-tooltip">Ghostty</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-ghostty.png" alt="Ghostty" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 135deg; --radius: 380px; --node-size: 34px;" title="Cursor AI">
+                <span class="orbit-tooltip">Cursor</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-cursor.png" alt="Cursor" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 180deg; --radius: 380px; --node-size: 34px;" title="Obsidian">
+                <span class="orbit-tooltip">Obsidian</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-obsidian.png" alt="Obsidian" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 225deg; --radius: 380px; --node-size: 34px;" title="Discord">
+                <span class="orbit-tooltip">Discord</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-discord.png" alt="Discord" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 270deg; --radius: 380px; --node-size: 34px;" title="Telegram">
+                <span class="orbit-tooltip">Telegram</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-telegram.png" alt="Telegram" width="160" height="160">
+                </div>
+              </div>
+              <div class="orbit-node" style="--angle: 315deg; --radius: 380px; --node-size: 34px;" title="Zalo">
+                <span class="orbit-tooltip">Zalo</span>
+                <div class="orbit-node-inner">
+                  <img src="assets/mac-icons/icon-mac-zalo.png" alt="Zalo" width="160" height="160">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-closing-shell">
+        <h2>
+          准备好<br>
+          <span class="text-rainbow-2026">在你的 Mac 上试用 Yana Studio 了吗？</span>
+        </h2>
+
+        <p>
+          安全透明的本地优先 IDE 空间，一切决定由你做主。
+        </p>
+
+        <div class="studio-closing-actions">
+          <a href="download-zh.html" class="btn-spring-2026 btn-spring-primary" style="padding: 16px 36px; font-size: 16px;">
+            下载 macOS 版 Yana ↓
+          </a>
+          <a href="runtime-zh.html" class="btn-spring-2026 btn-spring-secondary" style="padding: 16px 32px; font-size: 16px;">
+            运行时架构 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<section class="sk-final" aria-labelledby="sk-final-title">
+  <div class="sk-field" aria-hidden="true"><span class="sk-tile sk-tile--l1" style="--x:22%;--y:26%;--rot:-8deg;--c2:#bbf7d0;--d:1.9s">✓</span><span class="sk-tile sk-tile--l0" style="--x:24%;--y:72%;--rot:6deg;--c2:#cbd5e1;--d:0.9s">&gt;_</span><span class="sk-tile sk-tile--l2" style="--x:12%;--y:48%;--rot:12deg;--c2:#ddd6fe;--d:3.9s">⛓</span><span class="sk-tile sk-tile--l1" style="--x:72%;--y:22%;--rot:10deg;--c2:#fde68a;--d:0.4s">🔒</span><span class="sk-tile sk-tile--l0" style="--x:74%;--y:70%;--rot:-6deg;--c2:#fecdd3;--d:3.2s">✋</span><span class="sk-tile sk-tile--l0" style="--x:85%;--y:36%;--rot:8deg;--c2:#a7f3d0;--d:2.2s"><b>ALLOW</b></span><span class="sk-tile sk-tile--l1" style="--x:33%;--y:90%;--rot:-10deg;--c2:#bfdbfe;--d:0.3s">🛡</span><span class="sk-tile sk-tile--l2" style="--x:58%;--y:82%;--rot:14deg;--c2:#fed7aa;--d:3.0s">⏸</span><span class="sk-tile sk-tile--l1" style="--x:8%;--y:74%;--rot:-12deg;--c2:#fecdd3;--d:0.2s"><b>DENY</b></span><span class="sk-tile sk-tile--l2" style="--x:90%;--y:66%;--rot:-4deg;--c2:#c7d2fe;--d:2.6s">🧠</span><span class="sk-tile sk-tile--l2" style="--x:36%;--y:14%;--rot:6deg;--c2:#bae6fd;--d:0.4s">📁</span><span class="sk-tile sk-tile--l1" style="--x:80%;--y:84%;--rot:10deg;--c2:#cbd5e1;--d:0.5s">⌘</span><span class="sk-tile sk-tile--l2" style="--x:18%;--y:86%;--rot:-14deg;--c2:#fef08a;--d:2.5s">🔑</span><span class="sk-tile sk-tile--l2" style="--x:94%;--y:14%;--rot:6deg;--c2:#fde68a;--d:5.0s"><b>ASK</b></span><span class="sk-tile sk-tile--l0" style="--x:4%;--y:28%;--rot:-10deg;--c2:#e9d5ff;--d:0.7s">📜</span><span class="sk-tile sk-tile--l2" style="--x:62%;--y:10%;--rot:-8deg;--c2:#99f6e4;--d:1.3s">🌐</span><span class="sk-tile sk-tile--l2" style="--x:50%;--y:92%;--rot:4deg;--c2:#cbd5e1;--d:3.8s">{ }</span><span class="sk-tile sk-tile--l2" style="--x:16%;--y:40%;--rot:10deg;--c2:#bfdbfe;--d:5.7s">🐇</span><span class="sk-tile sk-tile--l2" style="--x:86%;--y:50%;--rot:-6deg;--c2:#fde68a;--d:3.5s">⚠</span><span class="sk-tile sk-tile--l0" style="--x:96%;--y:90%;--rot:12deg;--c2:#fecdd3;--d:2.4s"><b>rm</b></span><span class="sk-tile sk-tile--l2" style="--x:2%;--y:92%;--rot:-8deg;--c2:#fecaca;--d:5.9s"><b>VI</b></span><span class="sk-tile sk-tile--l2" style="--x:48%;--y:4%;--rot:0deg;--c2:#ddd6fe;--d:0.3s">↺</span></div>
+  <div class="sk-final-inner">
+    <div class="sk-emblem" aria-hidden="true"><img src="yana-mark.svg" alt="" width="56" height="56"></div>
+    <h2 id="sk-final-title">看 Yana <em>运作</em>。</h2>
+    <div class="sk-final-actions"><a class="sk-dl" href="download-zh.html">下载 macOS 版 Yana ↓</a><a href="architecture-zh.html">了解架构 ↗</a></div>
+    <p class="sk-final-links"><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a><a href="updates-zh.html">关注开发历程 ↗</a></p>
+  </div>
+</section>
+<footer class="sk-site-footer">
+  <div class="sk-foot-inner">
+    <div class="sk-foot-brand"><a href="zh.html"><img src="yana-mark.svg" alt="" width="28" height="28">Yana</a><p>AI 负责工作，权限由你掌握。智能可以更换，权限始终稳固。</p><div class="sk-social"><button type="button" data-sk-share aria-label="分享此页面" title="分享此页面"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><a href="https://www.facebook.com/profile.php?id=61597146279055" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.8l.5-3.4h-3.3V8.500c0-1 .5-1.8 2-1.800h1.500V3.800c-.3 0-1.300-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.800H7.700V14h2.800v8z"/></svg></a><a href="https://x.com/yanavty" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.800 3h6.4l4.4 5.9zM16.7 19.200h1.7L7.4 4.700H5.600z"/></svg></a><a href="https://www.linkedin.com/in/t%C3%A2m-v%C5%A9-b6aa07402" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7v8h2.600v-8zm1.300-4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.500 10v8h2.600v-4.200c0-2.300 2.400-2.300 2.400 0V18H18v-5.100c0-3.600-3.700-3.500-4.900-1.700V10z" fill-rule="evenodd"/></svg></a><a href="https://www.youtube.com/@yanacuti1121" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M22 8.200a3 3 0 0 0-2.700-2.7C17.500 5.200 12 5.200 12 5.200s-5.500 0-7.300.3A3 3 0 0 0 2 8.200C1.800 10 1.800 12 1.800 12s0 2 .2 3.800a3 3 0 0 0 2.700 2.7c1.800.3 7.3.3 7.3.3s5.500 0 7.3-.3a3 3 0 0 0 2.700-2.7c.2-1.800.2-3.800.2-3.800s0-2-.2-3.800zM10 15V9l5.200 3z"/></svg></a><a href="https://www.instagram.com/yana.11214/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.700h.01"/></svg></a><a href="https://www.tiktok.com/@.yana018" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 3h3c.2 2.300 1.700 3.900 4 4.100v3.100c-1.5 0-2.900-.5-4-1.300v6.300a5.800 5.800 0 1 1-5.800-5.800c.3 0 .6 0 .9.100v3.200a2.7 2.7 0 1 0 1.9 2.500z"/></svg></a><a href="https://discord.gg/3jP8YfnC" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8.500 5c-1.500.2-2.900.7-4 1.400C2.600 9.400 2 13 2.200 16.700c1.500 1.200 3.100 2 4.800 2.300l1.100-1.800c-.6-.2-1.200-.5-1.700-.9 3.500 1.600 7.700 1.600 11.200 0-.5.4-1.100.7-1.700.9L17 19c1.700-.3 3.300-1.100 4.8-2.300.2-3.700-.4-7.300-2.300-10.300-1.100-.7-2.500-1.200-4-1.400l-.5 1.100a14 14 0 0 0-6 0zM8.800 10.500c1 0 1.700.9 1.700 1.900s-.7 1.9-1.700 1.9-1.700-.9-1.7-1.9.7-1.900 1.700-1.900zm6.4 0c1 0 1.7.9 1.7 1.900s-.7 1.9-1.7 1.9-1.700-.9-1.700-1.9.7-1.900 1.7-1.900z"/></svg></a><a href="https://zalo.me/0374955390" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><span aria-hidden="true" class="sk-zalo">Zalo</span></a><a href="mailto:phamlongh230@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></div>
+    <nav class="sk-foot-col" aria-label="产品"><strong>产品</strong>
+      <a href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">Yana Studio</a><a href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">Yana Wheelbot</a><a href="download-zh.html">Download &amp; CLI</a>
+      <a href="updates-zh.html">更新</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CURRENT-MILESTONE.md" target="_blank" rel="noopener noreferrer">CURRENT-MILESTONE.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="文档与技术"><strong>文档与技术</strong>
+      <a href="whitepaper-zh.html"><strong>技术白皮书</strong></a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">PHILOSOPHY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="资源"><strong>资源</strong>
+      <a href="support-zh.html">支持与联系</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md" target="_blank" rel="noopener noreferrer">Acknowledgements ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/docs/history/LINEAGE.md" target="_blank" rel="noopener noreferrer">Lineage ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="法律"><strong>法律</strong>
+      <a href="legal-notices-zh.html">法律声明与版权</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License ↗</a>
+      <a href="https://github.com/Horonomos-laps/yana-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://vutam.link/" target="_blank" rel="noopener noreferrer">vutam.link ↗</a></nav>
+  </div>
+  <div class="sk-foot-bottom">© 2026 Yana AI · Vũ Văn Tâm · 开源组件仍遵循其各自的许可证。</div>
+</footer>
+<script src="assets/yana-share.js" defer></script>
+<script src="assets/yana-orbit.js?v=12" defer></script>
+<section class="sk-legal" aria-labelledby="sk-legal-title">
+  <h2 id="sk-legal-title">本网站使用条款</h2>
+  <ul><li><b>版权与许可证。</b> Yana AI（CLI 与运行时）采用 Apache 2.0 许可证；Yana Studio 与本网站采用 GPL-3.0 许可证。本网站的内容与界面 © 2026 Yana。开源组件仍遵循其各自的许可证。</li><li><b>商标。</b> Yana 名称、标志与品牌识别不在源代码许可证范围内（参见 Apache 2.0 第 6 条；GPL-3.0 不授予商标使用权）。未经书面许可，不得以使人误认为你的产品就是 Yana 或获得 Yana 认可的方式使用它们。</li><li><b>示例说明。</b> 本网站上的界面、命令与审批框仅在浏览器中运行以作演示，不会在你的电脑上执行任何命令。</li><li><b>Apple 商标。</b> Apple、iMac、MacBook 与 macOS 是 Apple Inc. 在美国及其他国家注册的商标。iMac 与 MacBook Pro 机身框架取自 Apple Design Resources。Yana 与 Apple 无关联，也未获得 Apple 认可。</li><li><b>图片。</b> 设备屏幕上的壁纸是版权归 Apple Inc. 所有的 iMac 壁纸。</li><li><b>字体。</b> Nunito、Plus Jakarta Sans、Patrick Hand、Caveat 与 JetBrains Mono 来自 Google Fonts，遵循 SIL Open Font License。</li></ul>
+  <p class="sk-legal-links">阅读全文： <a href="legal-notices-zh.html">法律声明</a><a href="privacy-zh.html">隐私</a><a href="acknowledgements-zh.html">致谢</a></p>
+</section>
+
+
+  <!-- 9. Chân Trang Chuẩn Đầy Đủ (Footer) với LOGO MỚI CHÍNH THỨC -->
+  <p class="studio-ack" style="max-width:1100px;margin:0 auto;padding:0 24px 28px;color:#4b5563;font-size:.92rem;line-height:1.65">Yana Studio 基于 Code-OSS（开源版 Visual Studio Code）构建，遵循 MIT 许可。</p>
+  
+
+  <!-- Script tương tác 2026 -->
+  <script src="assets/site26.js?v=20261020k"></script>
+
+  <!-- MODAL ĐIỀU KHOẢN PHÁP LÝ & THỎA THUẬN NGƯỜI DÙNG TOÀN VĂN (EULA) -->
+  <div class="legal-modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="legal-modal-content">
+      <div class="legal-modal-header">
+        <h3 id="modal-title">服务条款、版权与用户协议</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-modal" aria-label="关闭对话框">✕</button>
+      </div>
+      <div class="legal-modal-body">
+        <p style="color: #64748b; font-size: 13px;">版本 1.6 · 2026年10月20日生效 · 适用于 Yana Studio 与 Yana AI 生态。</p>
+
+        <h4>1. 法律依据与 Code-OSS 开源版权</h4>
+        <p>Yana Studio 是独立的集成开发环境（IDE），开发自开源项目 <strong>Code-OSS</strong> 由 Microsoft Corporation 发起，许可为 <strong>MIT License</strong>。Code-OSS 源代码的使用、修改和分发完全遵守 MIT License。Yana AI 不代表 Microsoft Corporation，也未获其赞助、官方合作或认可。“Visual Studio Code” 商标和 VS Code 标志归 Microsoft Corporation 所有。</p>
+
+        <h4>2. 隐私承诺与源代码数据安全</h4>
+        <p>Yana Studio 采用本地优先的安全架构（Local-First Architecture）：</p>
+        <p>• 连接本地 AI 模型（Ollama、Apple Silicon Metal 本地 LLM）时，文件、提示词、git diff 和命令历史不会发送到设备之外。</p>
+        <p>• 使用你自备 API 密钥的云端模型（Bring Your Own Key，BYOK）时，数据只发送到你所选供应商的 API 端点。</p>
+        <p>• Yana 不运行任何接收你源代码的服务器。</p>
+
+        <h4>3. 人工监督原则与执行免责声明（Human-in-the-Loop）</h4>
+        <p>Yana Studio 内置分 6 个风险级别（L0 至 L5）的 Action Gate。需要权限的操作等待你确认，你通过记住的批准、权限级别或 Auto 模式事先允许的除外。没有过滤器能检测所有破坏性操作，获批命令以你账户的权限运行，不做隔离。</p>
+        <p>系统发出警告后，用户仍自行批准破坏性命令而造成的损失，Yana AI 不承担责任。</p>
+
+        <h4>4. 生成代码的知识产权</h4>
+        <p>对你用 Yana Studio 创作的内容，Yana AI 不主张任何许可权利或费用。AI 模型生成内容的权利取决于模型供应商条款和适用法律；本页不代其作任何法律承诺。</p>
+
+        <h4>5. macOS 商标声明与 Apple 硬件</h4>
+        <p>Apple、macOS、MacBook Pro、iMac 和 Apple Silicon（M1、M2、M3、M4）是 Apple Inc. 在美国及其他国家的注册商标。Yana Studio 在技术上针对 Apple Silicon 硬件性能优化，但它是独立软件，与 Apple Inc. 无任何商业关系。</p>
+
+        <h4>6. 哈希链审计日志（Audit Chain Hash Log）</h4>
+        <p>Yana Studio 把命令审批会话历史以本地 SHA-256 哈希链保存在你的机器上。修改或删除任意一行都会被检测到；这是检测机制，并非绝对防篡改保护。该记录是供组织进行信息安全合规审计（Compliance Audit）的透明技术证据。</p>
+
+        <h4>7. 保修限制与软件使用条款</h4>
+        <p>本软件按“原样（AS IS）”提供，不附带任何明示或默示担保。Yana AI 团队持续通过官方开源仓库发布安全补丁和质量改进。</p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-spring-2026 btn-spring-primary" id="btn-modal-agree" style="padding: 10px 24px; font-size: 14px;">
+          我已理解并同意
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Xử lý mở/đóng Modal Điều khoản Pháp lý
+    const legalModal = document.getElementById("legal-modal");
+    const btnOpenModal = document.getElementById("btn-open-legal-modal");
+    const btnCloseModal = document.getElementById("btn-close-modal");
+    const btnModalAgree = document.getElementById("btn-modal-agree");
+
+    function openLegalModal() {
+      if (legalModal) {
+        legalModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function closeLegalModal() {
+      if (legalModal) {
+        legalModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    }
+
+    if (btnOpenModal) btnOpenModal.addEventListener("click", openLegalModal);
+    if (btnCloseModal) btnCloseModal.addEventListener("click", closeLegalModal);
+    if (btnModalAgree) btnModalAgree.addEventListener("click", closeLegalModal);
+
+    // Đóng khi click ngoài hộp thoại
+    if (legalModal) {
+      legalModal.addEventListener("click", (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+    }
+
+    // Đóng khi nhấn phím Escape
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && legalModal && legalModal.classList.contains("open")) {
+        closeLegalModal();
+      }
+    });
+  </script>
+
+  <script src="assets/sakura-site.js"></script>
+  <script src="assets/release-facts.js" defer></script>
+<script src="assets/yana-cursors.js?v=6" defer></script>
+</body>
+</html>

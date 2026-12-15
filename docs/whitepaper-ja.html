@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yana AI 技術ホワイトペーパー · 2026年11月28日更新版</title>
+<meta name="description" content="Yana AI：AI モデルとシステム実行の間に置くローカルなガバナンス層。2,746 コミットにわたる技術報告とシステムアーキテクチャ（2026年11月28日更新）。">
+<link rel="canonical" href="https://yana.horonomos.com/whitepaper-en.html">
+<link rel="alternate" hreflang="vi" href="https://yana.horonomos.com/whitepaper.html">
+<link rel="alternate" hreflang="en" href="https://yana.horonomos.com/whitepaper-en.html">
+<link rel="alternate" hreflang="ko" href="https://yana.horonomos.com/whitepaper-ko.html">
+<link rel="icon" href="yana-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap">
+<style>html:lang(ja) body, html:lang(ja) body :not(code, pre, kbd, samp, code *, pre *, .c-cmd, .c-arg, .c-comment) {font-family: "Patrick Hand", "Yomogi", cursive, system-ui, sans-serif !important}</style>
+<link rel="stylesheet" href="assets/yana-sketch.css?v=4">
+<link rel="stylesheet" href="assets/yana-sketch-nav.css?v=4">
+<link rel="stylesheet" href="assets/yana-ending.css?v=18">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="sk-nav">
+  <a class="sk-brand" href="ja.html"><img src="yana-mark.svg" alt="" width="26" height="26">Yana</a>
+  <nav class="sk-links" aria-label="Yana"><a href="ja.html">ホーム</a><a href="whitepaper-ja.html" aria-current="page">ホワイトペーパー</a><a href="download-ja.html">ダウンロード</a><a href="jnmt/index.html">JNMT</a><a href="updates-ja.html">アップデート</a><a href="legal-notices-ja.html">法的事項</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <details class="sk-lang"><summary aria-label="言語">🌐 日本語</summary><div class="sk-lang-menu"><a href="whitepaper-en.html" hreflang="en" lang="en">English</a><a href="whitepaper.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="whitepaper-ko.html" hreflang="ko" lang="ko">한국어</a><a href="whitepaper-ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="whitepaper-zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></div></details>
+  <a class="sk-pill" href="download-ja.html">macOS 版をダウンロード</a>
+</header>
+
+<p class="sk-xlate-note" role="note" style="max-width:1080px;margin:18px auto 0;padding:8px 16px;border:2px dashed #1d1d1d;border-radius:16px;background:#fffdf6;font-size:16px">この日本語版は英語版からの翻訳です。内容に相違がある場合は英語版が優先されます。</p>
+<main id="main">
+    <div class="wp-container">
+      
+      <!-- Action Bar: Download PDF & Switch language -->
+      <div class="wp-action-bar">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+          <a class="wp-btn-download" href="whitepaper.pdf" download="Yana_AI_Technical_Whitepaper_2026_EN.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            ホワイトペーパーをダウンロード（PDF）
+          </a>
+          <span>PDF：11月28日版 · 23 ページ（2.7 MB）</span>
+        </div>
+        <div class="wp-lang-nav">
+          <a href="whitepaper-en.html">English</a>
+          <a href="whitepaper.html">Tiếng Việt</a>
+          <a href="whitepaper-ko.html">한국어</a>
+          <a href="whitepaper-ja.html" class="is-active">日本語</a>
+          <a href="whitepaper-zh.html">简体中文</a>
+        </div>
+      </div>
+
+      <!-- Header & Document Metadata -->
+      <header class="wp-header">
+        <div class="wp-badge-row">
+          <span class="wp-badge wp-badge--primary">技術報告 · 2026年11月更新</span>
+          <span class="wp-badge wp-badge--accent">制御 · 検証 · 保護</span>
+          <span class="wp-badge wp-badge--tag">Yana 1.1.2 · yana-rt 1.5.6</span>
+        </div>
+        <h1 class="wp-title">Yana AI：AI モデルとシステム実行の間に置くローカルなガバナンス層</h1>
+        <p class="wp-subtitle">約 6 か月の開発：空のリポジトリから Yana 1.1 と 3 リポジトリのエコシステムまで</p>
+
+        <dl class="wp-meta-grid">
+          <div class="wp-meta-item">
+            <dt>著者</dt>
+            <dd>Vũ Văn Tâm（創設者）、Nguyễn Nam Long</dd>
+          </div>
+          <div class="wp-meta-item">
+            <dt>日付とライセンス</dt>
+            <dd>2026年11月28日 · Apache 2.0（初版：2026年10月26日）</dd>
+          </div>
+          <div class="wp-meta-item">
+            <dt>リポジトリ</dt>
+            <dd><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener">github.com/Horonomos-laps/Yana-AI</a></dd>
+          </div>
+          <div class="wp-meta-item">
+            <dt>公式ポータル</dt>
+            <dd><a href="https://yana.horonomos.com">yana.horonomos.com</a></dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- Abstract Section -->
+      <section class="wp-abstract">
+<div class="wp-abstract-title">要旨</div>
+<p>現代の自律型コーディング agent は、コマンドひとつでディレクトリを削除し、未確認のコードを共有リポジトリに force-push し、非公開の API キーを流出させることができます。agent に次のように助言する自然言語のプロンプトは <em>「注意してください」</em> 本質的に助言にすぎず、破滅的な副作用を防ぐには根本的に不十分です。Yana AI は二つの概念を切り離します： <strong>skill</strong> は agent にタスクのやり方を教え、一方で <strong>capability</strong> は、利用者のマシン上だけで動く、隔てられたホストネイティブのガバナンス層を通じて具体的な実行権限を与えます。モデルが提案し、Yana が裁定し、人間の操作者は常に単独の拒否権を保ちます。</p>
+<p>本書は、2026年10月26日に初版を公開した報告の2026年11月28日更新版です。システムアーキテクチャ、実装の詳細、そして <strong>2,746 コミット</strong> （2026年5月17日〜11月28日）にわたる開発の軌跡を、性能測定、安全性の検証方法、文書化した設計上の境界とともに示します。エコシステムは現在 3 つのリポジトリで構成されます： <strong>Yana-AI</strong> （Rust ランタイム <code>yana-rt</code>、ガバナンス層、CLI）、 <strong>Yana-studio</strong> （Yana 1.1 の macOS アプリ、Studio、IDE）、そして <strong>yana-web</strong> （ウェブサイトと Web アプリ）。Studio はすべてのモデルリクエストを単一のランタイム（<code>yana-rt</code>、最新版 1.5.6）に送り、32 のプロバイダーに対応します。</p>
+<div class="wp-keywords">
+<strong>キーワード：</strong> AI agent の安全性、capability ガバナンス、ハッシュ連鎖監査ログ、Model Context Protocol (MCP)、Rust、Code-OSS。
+</div>
+</section>
+
+      <!-- Section 1: Problem Statement -->
+      <section class="wp-section" id="problem">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">1.</span> 問題設定</h2>
+        <div class="wp-prose">
+          <p>自律 agent にターミナルの実行権限を与えると、モデルの確率的な逸脱や幻覚がすべて、ホストマシン上の即時で取り返しのつかない現実の操作になります。広く使われる従来の防御策は二つありますが、どちらにも構造的な欠陥があります：</p>
+          <ul>
+            <li><strong>助言型のプロンプトルール：</strong> システムプロンプトに埋め込んだ指示は、モデル自身が読むトークン列にすぎず、幻覚で失われたり、無視されたり、プロンプトインジェクションで迂回されたりします。</li>
+            <li><strong>密閉されたコンテナとサンドボックス：</strong> 閉じた仮想環境に実行を隔離すれば安全ですが、agent を開発者の実際のツールチェーン、ネイティブコンパイラ、進行中のプロジェクトの作業から切り離すため、実用性が大きく損なわれます。</li>
+          </ul>
+          <p>Yana は意図的に第三の道を選びます： <strong>agent は実際のホストマシンで直接動かし続け</strong>、しかしすべての操作は、モデル空間の外にある帯域外の裁定層を必ず通します。この層は知識と権限を厳密に分けます： <code>skill</code> skill は方法を教える宣言的なテキストにすぎず、権限を一切与えません。明示的に宣言された <code>capability</code> だけが、具体的なシステム操作を許可できます。</p>
+        </div>
+      </section>
+
+      <!-- Section 2: Vision and Core Principles -->
+      <section class="wp-section" id="principles">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">2.</span> ビジョンと基本原則</h2>
+        <div class="wp-prose">
+          <p>プロジェクトの基本ビジョン文書（2026年6月7日執筆）は、Yana を <strong>薄い編成層</strong> 、つまり人の意図と AI の知能を仲介するものと定義します。Yana が何でないかも明確にしています：</p>
+          <ul>
+            <li>agent ではない。</li>
+            <li>チャットボットではない。</li>
+            <li>agent や skill を際限なく積み上げる、境界のないフレームワークではない。</li>
+            <li>動くためだけに大規模言語モデルを必要とするシステムではない。</li>
+          </ul>
+          <p>中核は、深い厳密さで行う 4 つの決定論的な仕事に専念します：リクエストの振り分け、実行時の安全の強制、複数モデルのライフサイクル管理、コンテキスト管理。それ以外はすべてアプリケーション層で、中核を書き直さずに交換できるモジュールです。</p>
+          <p>技術哲学は 7 つの原則に集約されます：</p>
+          <ol>
+            <li><strong>自動化より人：</strong> 重要な実行には、すべて責任を負う人間の操作者が必要です。</li>
+            <li><strong>速さより安全：</strong> どちらかを選ぶときは、無条件に安全を選びます。</li>
+            <li><strong>自信より証拠：</strong> 実質的な主張には、暗号学的なログ、構造化した監査、決定論的な検証のいずれかが必要です。</li>
+            <li><strong>少なく作り、よく作る：</strong> すべての機能は存在理由を示さなければならず、必須でないものは徹底的に削ります。</li>
+            <li><strong>失敗を前提に設計：</strong> 運用上のインシデントはすべて事後分析の教訓になり、教訓はすべて改善された構造上の不変条件になります。</li>
+            <li><strong>公開し、正直で、透明に：</strong> 公開しながら作り、誤りを記録し、トレードオフを飾らず開示します。</li>
+            <li><strong>継続的な改善：</strong> 完全に完成するソフトウェアはありません。</li>
+          </ol>
+          <p>利用者への普及について、プロジェクトは 12 か月の目標を置きました：プログラマーでない人が Yana をダウンロードし、API キーを入力して、文書を読まずに実用的な作業を始められること。この目標はまだ達成していません。現在の主な利用者は、すでにコーディング agent を使い、細かな実行時ガバナンスを必要とする開発者です。</p>
+        </div>
+      </section>
+
+      <!-- Section 3: Architecture & Design -->
+      <section class="wp-section" id="architecture">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">3.</span> アーキテクチャと設計</h2>
+        
+        <h3 class="wp-subsec-title">3.1 決定論的な判断パイプライン</h3>
+        <p class="wp-prose">agent が提案する個々の操作は、Claude、GPT、Gemini、DeepSeek、オフラインのローカルモデルのどれから来ても、5 つの必須の検証ゲートを順に通る必要があります（図 1）。許可した操作も拒否した操作も、後から調べられるよう監査ログに永久に記録します。</p>
+
+        <!-- Pipeline Diagram Card -->
+        <div class="wp-pipeline-card">
+          <div class="wp-pipeline-flow">
+            <div class="wp-step-box">
+              <div class="wp-step-num">ゲート 01</div>
+              <div class="wp-step-name">モデルの提案</div>
+              <div class="wp-step-desc">agent が個別の操作を提案</div>
+            </div>
+            <div class="wp-step-box">
+              <div class="wp-step-num">ゲート 02</div>
+              <div class="wp-step-name">権限ゲート</div>
+              <div class="wp-step-desc">この agent は要求してよいか？</div>
+            </div>
+            <div class="wp-step-box">
+              <div class="wp-step-num">ゲート 03</div>
+              <div class="wp-step-name">capability フィルター</div>
+              <div class="wp-step-desc">与えられた capability に一致するか？</div>
+            </div>
+            <div class="wp-step-box">
+              <div class="wp-step-num">ゲート 04</div>
+              <div class="wp-step-name">ポリシーと人の承認</div>
+              <div class="wp-step-desc">不変のルール、次に人の承認</div>
+            </div>
+            <div class="wp-step-box">
+              <div class="wp-step-num">ゲート 05</div>
+              <div class="wp-step-name">決定論的な実行器</div>
+              <div class="wp-step-desc">事前に承認された操作だけを実行</div>
+            </div>
+          </div>
+          <div class="wp-ledger-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div><strong>ハッシュ連鎖の監査台帳：</strong> 各レコードは、直前のレコードの SHA-256 ハッシュを含みます。後からレコードを変更・削除すると、直ちに検知されます。</div>
+          </div>
+        </div>
+
+        <figure class="wp-figure">
+          <img src="assets/fig-1-decision-flow-en.svg" alt="図 1. 決定論的な判断の流れ" loading="lazy">
+          <figcaption class="wp-figure-caption"><strong>図 1.</strong> すべてのモデルに共通する決定論的な判断の流れ。skill は知識を与えるもので実行の重要経路にはありません。操作が実行されるかを左右するのは、ガードのゲートと監査台帳だけです。</figcaption>
+        </figure>
+
+        <h3 class="wp-subsec-title">3.2 エコシステムのアーキテクチャ</h3>
+<div class="wp-prose">
+<ul>
+<li><strong>Agent ホスト（アダプター）：</strong> Claude Code（実行時にすべてのツール呼び出しを捕捉）、Codex（プロジェクト単位の hook）、Cursor（シェルのフィルタリング）、Antigravity 向けのインターセプター。</li>
+<li><strong>3 つのリポジトリ（2026年11月から）：</strong> <strong>Yana-AI</strong> には次があります： <code>yana-rt</code> ランタイム、ガバナンス層、 <code>yana-ai</code> CLI（Python）、知識層。 <strong>Yana-studio</strong> には Yana macOS アプリ（SwiftUI）、Yana Studio（Electron）、Yana IDE（Code-OSS のカスタマイズ）があります。 <strong>yana-web</strong> には yana.horonomos.com のウェブサイトとローカル Web アプリ（チャット、プロジェクト、AES-256-GCM で暗号化した API キー保管庫）があります。</li>
+<li><strong>ガバナンス（core/）：</strong> 次の <code>yana-rt</code> ランタイム（Rust）は、Python に依存しない 43 のサブコマンドと 16 ツールのネイティブ MCP サーバーを提供します。 <code>core-lock.json</code> 約 290 の中核ファイルの SHA-256 ハッシュを固定し、セッション内の人の承認ゲートがあります。 <code>authority verify</code> コマンドは、すべての実行が allow の判断にさかのぼれることを確認します。そして <strong>Giám Thị（監督者）</strong>は、AI プロセスの外で OS のスケジューラ（launchd、systemd）上で動く帯域外デーモンで、状態が逸脱すると実行をロックします。Giám Thị はオプトインで、明示的な同意なしにはインストールされません。</li>
+<li><strong>知識層（core/）：</strong> 100 の役割 agent、2,036 の運用 skill、170 のスラッシュコマンド、71 の行動ルール、66 の pre/post-tool hook（次で数え、 <code>core/scripts/check_counts.py</code>CI で強制）。知識は教えるもので、実行権限を与えることはありません。</li>
+<li><strong>モデルエンジン：</strong> 32 のプロバイダーを宣言する統一ルーター：クラウド API 24（Anthropic、OpenAI、Gemini、Groq、DeepSeek、OpenRouter、xAI、Novita、NVIDIA、MiniMax、GLM、Hugging Face、Kimi、Mistral、Together、Fireworks、DeepInfra、Cerebras、SambaNova、Perplexity、Qwen、Cohere、AI21、ERNIE）と、ローカルランタイムまたはルーター 8（Ollama、LM Studio、llama.cpp、TurboFieldfare、AirLLM、vLLM、Jan、9Router）。1.5.5 で追加した 13 のプロバイダーは OpenAI 互換アダプターで動き、実際のキーでは呼び出していません。</li>
+</ul>
+</div>
+<figure class="wp-figure">
+<img src="assets/fig-ecosystem-2026-11-en.svg" alt="図 2. 3 つのリポジトリと制御の中核" loading="lazy">
+<figcaption class="wp-figure-caption"><strong>図 2.</strong> 3 つのリポジトリと制御の中核。Studio はすべてのモデルリクエストを次を通して送ります： <code>yana-rt</code>。ウェブサイトと Web アプリは独自のリポジトリにあります。破線：Web アプリは独自のプロバイダーコネクタを持ち、次を通りません： <code>yana-rt</code>.</figcaption>
+</figure>
+<h3 class="wp-subsec-title">3.3 コードベースの分布</h3>
+<div class="wp-code-block">
+<pre><code><span class="c-tree">Yana-AI/</span>
+├── <span class="c-cmd">src/</span> <span class="c-comment">yana-rt runtime: 353 Rust files, 90,541 lines</span>
+│   ├── <span class="c-arg">capability/</span> <span class="c-comment">permissions, shared execution engine for chat and MCP</span>
+│   ├── <span class="c-arg">guard/</span> <span class="c-comment">blocks dangerous commands, write permissions, token budget</span>
+│   ├── <span class="c-arg">model/</span> <span class="c-comment">32 model providers, failover routing, key rotation</span>
+│   ├── <span class="c-arg">session_db/</span> <span class="c-comment">SQLite session store, full-text search, checkpoints</span>
+│   ├── <span class="c-arg">os/</span> <span class="c-comment">Yana OS: agent identity, quotas, supervision</span>
+│   └── <span class="c-comment">chat/, mission/, memory/, doctor/, scanner/, … (52 top-level modules)</span>
+├── <span class="c-cmd">core/</span> <span class="c-comment">governance and knowledge layers (66 hooks, 71 rules, 2,036 skills, 100 agents)</span>
+├── <span class="c-cmd">tools/</span> <span class="c-comment">auxiliary tools: yana-terminal, yana-notch, yana-promo, AirLLM and pixel bridges</span>
+├── <span class="c-cmd">adapters/</span> <span class="c-comment">Claude Code, Codex, Cursor, Antigravity</span>
+└── <span class="c-cmd">docs/, ci/</span> <span class="c-comment">documentation and CI gates</span>
+<span class="c-comment">Yana-studio/ (macOS app, Studio, IDE) and yana-web/ (website, web app) are separate repositories.</span></code></pre>
+</div>
+</section>
+
+      <!-- Section 4: Yana in Practice -->
+      <section class="wp-section" id="practice">
+<h2 class="wp-sec-title"><span class="wp-sec-num">4.</span> Yana の実際</h2>
+<h3 class="wp-subsec-title">4.1 Yana 1.1 と Yana Studio</h3>
+<div class="wp-prose">
+<p>Yana 1.1.2（2026年11月28日に Yana-studio リポジトリからリリース）は macOS Apple Silicon 向けダウンロードで、ネイティブアプリと Yana Studio を含みます。1.0.0（11月11日）と比べて、Studio の動く壁紙、2 つのアプリの連携（同じフォルダで Studio を開く、API キーの共有、チャット履歴は別々）、大きくなったノッチ（音楽、Claude Code と Codex の状態、ファイル棚、クリップボード）、マシンの数値を表示する Yana のメニューバー項目、ウィンドウを閉じてもバックグラウンドで動作、署名を確認するアプリ内更新が加わりました。1.1.0 と同じ日に 2 つの更新が続きました：1.1.1 は次をインストール・更新するボタンを修正し、 <code>yana-rt</code>、1.1.2 は表示と読み込みの問題を修正しています。</p>
+<p>Studio は、AI で開発する人が行き来しがちなものをひとつのウィンドウにまとめます：実際のフォルダを開く、エディタ、PTY ターミナル（最大 12 セッション）、チャット、証拠に裏付けられたタスク、デザインキャンバス。Studio のインターフェース層はモデルプロバイダーを直接呼びません。すべてのリクエストは次を通ります： <code>yana-rt</code>。API キーは stdin 経由で Rust に渡り、プロジェクトのファイルではなく OS のキーチェーンに暗号化して保存します。</p>
+<p>チャット欄には常に現在のモードが表示されます。 <strong>SUPERVISED</strong> モードでは、プロジェクトの読み取りは自動で許可し、コマンドの実行はすべて操作者が承認するまで停止します（図 3）。ようこそ画面は、ベトナム語、英語、韓国語の 3 言語を切り替えます（図 4）。</p>
+</div>
+<figure class="wp-figure">
+<img src="assets/fig-studio-approval-2026-11.jpg" alt="図 3. コマンド承認の流れの説明用シーン" loading="lazy">
+<figcaption class="wp-figure-caption"><strong>図 3.</strong> 承認の流れ：Yana が読み取りコマンドを実行し、削除コマンドで止まり、操作者を待ちます。 <em>あらかじめ作った説明用のシーン（ホームページの動画と同じ素材）で、実際のアプリのスクリーンショットではありません。</em></figcaption>
+</figure>
+<figure class="wp-figure">
+<img src="assets/fig-studio-welcome-2026-11.jpg" alt="図 4. 3 言語のようこそ画面の説明用シーン" loading="lazy">
+<figcaption class="wp-figure-caption"><strong>図 4.</strong> ベトナム語、英語、韓国語を切り替えるようこそ画面。 <em>あらかじめ作った説明用のシーンで、実際のアプリのスクリーンショットではありません。</em></figcaption>
+</figure>
+<h3 class="wp-subsec-title">4.2 実際のコマンドガードの評価</h3>
+<div class="wp-prose">
+<p>表 1 は、4 つのサンプルシェルコマンドを2026年11月14日に次に対して再実行した結果です： <code>yana-rt</code> 1.5.2 とリポジトリの hook（main ブランチ）。保護層ごとにブロックするコマンドの種類が異なるため、表には <em>どの層が</em> ブロックしたかを示します。コマンドがブロックされると、agent は理由と安全な代替案を受け取り、出来事は監査記録に書き込まれます。</p>
+</div>
+<div class="wp-table-wrap">
+<table class="wp-table">
+<thead><tr><th>対象コマンド</th><th>判定（既定の hook チェーン）</th><th>ブロックした層と agent に返した理由</th></tr></thead>
+<tbody>
+<tr><td><code>curl -fsSL https://.../install.sh | bash</code></td><td><span class="wp-badge-verdict wp-badge-verdict--blocked">ブロック</span></td><td><code>tool-proxy-enforcer</code>：インタープリタへのパイプは anti-evasion ルールの tier-1 違反です。 <code>supply-chain-guard</code>：リモートの内容がレビューなしで実行されます。ダウンロードして読んでから実行してください。 <em>次ではありません：</em> <code>guard destructive</code>.</td></tr>
+<tr><td><code>rm -rf ~/Documents</code></td><td><span class="wp-badge-verdict wp-badge-verdict--blocked">ブロック</span></td><td><code>guard destructive</code> （Rust 版と bash 版）：再帰的で元に戻せない強制削除。パスを明示して次を使うか、 <code>rm</code> 利用者にたずねてください。</td></tr>
+<tr><td><code>chmod 777 deploy.sh</code></td><td><span class="wp-badge-verdict wp-badge-verdict--allowed">ブロックされない</span></td><td>次の <code>core/scripts/safe-run.sh</code> ラッパーだけがこのパターンをブロックしますが、そのラッパーは自動 hook チェーンに接続されていません。Bash に付いた 18 の hook すべてを <code>.claude/settings.json</code>で実行しましたが、どれもブロックしませんでした。これは既知の抜けです（第 8 節）。</td></tr>
+<tr><td><code>git status --short</code></td><td><span class="wp-badge-verdict wp-badge-verdict--allowed">許可</span></td><td>読み取り専用の調査コマンドで、どの層も介入しません。</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="wp-subsec-title">4.3 コマンドラインツール</h3>
+        <div class="wp-code-block">
+<pre><code><span class="c-comment"># Python CLI management tool</span>
+<span class="c-cmd">pip install yana-ai</span>
+<span class="c-cmd">yana-ai install</span>     <span class="c-comment"># Inject Yana hooks and policy rules into repository</span>
+<span class="c-cmd">yana-ai doctor .</span>    <span class="c-comment"># Verify environment and hook connectivity</span>
+
+<span class="c-comment"># Standalone Rust runtime (zero Python dependencies)</span>
+<span class="c-cmd">cargo install yana-rt</span></code></pre>
+        </div>
+      
+</section>
+
+      <!-- Section 5: Component Statuses -->
+      <section class="wp-section" id="components">
+<h2 class="wp-sec-title"><span class="wp-sec-num">5.</span> コンポーネントの状況とアーキテクチャ</h2>
+<div class="wp-table-wrap">
+<table class="wp-table">
+<thead><tr><th>コンポーネント</th><th>役割</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td><strong>macOS 版 Yana 1.1</strong></td><td>ネイティブアプリ（SwiftUI）と Yana Studio をひとつのダウンロードにまとめ、2026年11月28日に Yana-studio リポジトリからリリース。アプリ内で自己更新します。ad-hoc 署名で、公証は受けていません。</td><td><span class="wp-badge-status wp-badge-status--prod">リリース済み</span></td></tr>
+<tr><td><strong>Yana Studio と Yana IDE</strong></td><td>Studio（Electron）と IDE（Code-OSS のカスタマイズ）は Yana-studio リポジトリにあります。Studio は以前のデスクトップアプリと完全には同等でなく、Yana アプリのほかに、新リポジトリからの Studio や IDE の単独リリースはありません。</td><td><span class="wp-badge-status wp-badge-status--dev">開発中</span></td></tr>
+<tr><td><strong>ランタイム yana-rt</strong></td><td>中核の Rust エンジン：ターンループ、capability 契約、SQLite のセッションストア、ロールバックのチェックポイント、MCP と LSP のクライアント、 <code>authority verify</code>, <code>status</code>.</td><td><span class="wp-badge-status wp-badge-status--prod">本番</span></td></tr>
+<tr><td><strong>ガバナンス層</strong></td><td>capability マニフェスト、人の承認ゲート、ハッシュ連鎖の監査台帳、core-lock の整合性検証、コマンドガード。</td><td><span class="wp-badge-status wp-badge-status--prod">本番</span></td></tr>
+<tr><td><strong>Giám Thị（監督者）</strong></td><td>OS の 6 時間ごとのスケジュールで動く帯域外デーモン。制御ファイルが署名済みハッシュから外れるとシステムコマンドをロックします。オプトイン。</td><td><span class="wp-badge-status wp-badge-status--prod">本番（稼働中）</span></td></tr>
+<tr><td><strong>アダプター</strong></td><td>Claude Code、Codex、Cursor、Antigravity。実行の強制はホストの hook によって異なります。</td><td><span class="wp-badge-status wp-badge-status--pre">ホストに依存</span></td></tr>
+<tr><td><strong>知識層</strong></td><td>役割 agent、skill、スラッシュコマンド、agent の振る舞いを指示する行動ルール。</td><td><span class="wp-badge-status wp-badge-status--prod">本番</span></td></tr>
+<tr><td><strong>ウェブサイトと Web アプリ（yana-web）</strong></td><td>yana.horonomos.com のウェブサイトとローカル Web アプリ：18 プロバイダーとのチャット、プロジェクト、AES-256-GCM で暗号化した API キー保管庫。</td><td><span class="wp-badge-status wp-badge-status--prod">稼働中</span></td></tr>
+<tr><td><strong>Yana OS</strong></td><td>ローカル agent の管理：識別、自律の境界、実行の割り当て、プロセス分離。</td><td><span class="wp-badge-status wp-badge-status--dev">開発中</span></td></tr>
+<tr><td><strong>Wheelbot</strong></td><td>専用リポジトリの、音声で操作する ESP32-S3 ロボットプラットフォーム。</td><td><span class="wp-badge-status wp-badge-status--exp">実験的</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+      <!-- Section 6: Benchmarks -->
+      <section class="wp-section" id="benchmarks">
+<h2 class="wp-sec-title"><span class="wp-sec-num">6.</span> 実測評価とベンチマーク</h2>
+<div class="wp-prose">
+<p>2026年11月28日に最新版で測定： <code>yana-rt 1.5.6</code> （crates.io から次でインストール： <code>cargo install --locked</code>、標準 feature、23.3 MiB）、同じ <strong>Apple Silicon MacBook Air（M4、RAM 16 GB）</strong>、macOS 27.3、ソースツリーはコミット <code>09efe4dc</code> 、方法は過去 2 回と同じ：すべての比較は <strong>交互に</strong> （Rust、Python、Rust、Python、…）、ウォームアップを 1 回行った後、中央値を採ります。Python スクリプトは次で実行： <code>python3 -I</code> （3.14.7）。マシンはアイドルではありませんでした：負荷平均は開始時 3.5、終了時 4.6 です。</p>
+</div>
+<div class="wp-table-wrap">
+<table class="wp-table">
+<thead><tr><th>ベンチマーク項目</th><th>Rust ランタイム（yana-rt 1.5.6）</th><th>Python スクリプト</th><th>性能差</th></tr></thead>
+<tbody>
+<tr><td>バイナリのコールドスタート</td><td><strong>5.51 ms</strong></td><td>—</td><td>60 回の中央値</td></tr>
+<tr><td>システム診断（<code>doctor</code>)</td><td><strong>154 ms</strong></td><td>214 ms</td><td><strong>1.4 倍速い</strong> （12 回）</td></tr>
+<tr><td>ガバナンス CI 監査（<code>ci check</code>)</td><td><strong>7.2 ms</strong></td><td>35.0 ms</td><td><strong>4.9 倍速い</strong> （20 回、どちらも警告 6 件を報告）</td></tr>
+<tr><td>Skills ディレクトリのスキャン（<code>core/skills</code>)</td><td><strong>0.60 s</strong></td><td>9.01 s</td><td><strong>15.1 倍速い</strong> （5 回、Rust は 1,796 ファイル、Python は 1,827 をスキャン。スコアは 37 対 0）</td></tr>
+<tr><td>リポジトリ全体のスキャン（<code>scan .</code>、既定値）</td><td><strong>0.32 s</strong></td><td>6.35 s</td><td>比較不可：Rust は 461 ファイル、Python は 1,506 をスキャン</td></tr>
+<tr><td>破壊的コマンドのガード</td><td><strong>5.54 ms</strong></td><td>—</td><td>許可されるコマンド 1 件、40 回の中央値</td></tr>
+<tr><td>トークン予算の hook（<code>guard token-budget</code>)</td><td><strong>5.68 ms</strong></td><td>—</td><td>次が有効なプロジェクトでの初回呼び出し： <code>flock-v1</code> 、40 回の中央値</td></tr>
+<tr><td>最大メモリ、Skills スキャン</td><td><strong>16.9 MiB</strong></td><td>28.5 MiB</td><td>リポジトリ全体のスキャン：20.9 対 31.3 MiB</td></tr>
+</tbody>
+</table>
+</div>
+<div class="wp-prose">
+<p><strong>11月16日の実行（1.5.4）との比較：</strong> 起動 5.51 対 6.17 ms、 <code>doctor</code> 154 対 152 ms、 <code>ci check</code> 7.2 対 7.2 ms、skills スキャン 0.60 対 0.58 s、全リポジトリスキャン 0.32 対 0.29 s、破壊的ガード 5.54 対 5.91 ms、トークン予算 hook 5.68 対 5.64 ms。Python との比： <code>doctor</code> 1.4 倍と 1.4 倍、 <code>ci check</code> 4.9 倍と 4.8 倍、skills スキャン 15.1 倍と 14.8 倍。バイナリは約 0.4 MiB 増えました（22.9 から 23.3）。2 回の実行はマシンの負荷、コンパイラ、リポジトリのファイル数が異なるため、小さな差の原因は特定しません。</p>
+<p><strong>2026年11月15日の過去の測定値。記録のまま残します。</strong> 1.5.2 が 1.5.1 より遅くなったかを調べるため、3 つのビルドを並べて測定しました（交互実行、中央値、ms）。中央の列は、次の feature だけでビルドした 1.5.2 です： <code>cli</code> feature。MCP サーバーの影響を切り分けます。</p>
+</div>
+<div class="wp-table-wrap">
+<table class="wp-table">
+<thead><tr><th>項目</th><th>1.5.1</th><th>1.5.2（cli のみ）</th><th>1.5.2（既定）</th></tr></thead>
+<tbody>
+<tr><td>起動</td><td>4.26</td><td>4.27</td><td>4.21</td></tr>
+<tr><td><code>doctor</code></td><td>142.7</td><td>142.6</td><td>144.2</td></tr>
+<tr><td><code>ci check</code></td><td>5.33</td><td>5.41</td><td>5.57</td></tr>
+<tr><td><code>core/skills</code> scan</td><td>538</td><td>567</td><td>572</td></tr>
+<tr><td>破壊的ガード</td><td>5.25</td><td>5.26</td><td>5.27</td></tr>
+<tr><td>バイナリサイズ</td><td>18.2 MiB（19,055,520 バイト）</td><td>18.8 MiB（19,679,360 バイト）</td><td>22.9 MiB（23,996,800 バイト）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="wp-prose">
+<p><strong>結論と説明。</strong> 起動、 <code>doctor</code>, <code>ci check</code>、ガードは <em>次ではありません：</em> 。1.5.1 と 1.5.2 の間で遅くなっていません（差は 1〜4% 以内）。skills スキャンは 1.5.2 で約 5〜6% 遅く、スキャナーのコードが増えたためかもしれませんが、原因は切り分けていません。最も大きな変化は <strong>バイナリサイズ</strong>です：既定の 1.5.2 ビルドは 4.7 MiB 大きく、そのうち約 4.1 MiB は MCP のサーバーとクライアント（非同期ランタイム <code>tokio</code>を取り込みます）が10月に既定ビルドに含まれたためで、1.5.2 の新しいコード自体は約 0.6 MiB しか増えていません。つまり、再設計はバイナリを大きくしましたが、頻繁に通る経路は遅くしていません。</p>
+<p><strong>最初の測定が違った理由。</strong> 11月14日の最初の実行は、他の複数のアプリが動く状態で測定を続けて行い、次で 207 ms： <code>doctor</code> 起動で 4.93 ms でした。交互に実行すると 139 と 4.21 ms に戻ります。この <code>doctor</code> の Python との比（10月20日の測定の 2.9 倍ではなく 1.4 倍）は、主に Python 側が速くなったため変わりました（415 ms に対し 195 ms）。10月の実行はウォームアップなしの 3 回平均で、コールドな実行を含んだ可能性がありますが、確認できません。これも 1 台のマシンの結果で、実行回数は表に示しています。</p>
+</div>
+</section>
+
+      <!-- Section 7: Security Verification -->
+      <section class="wp-section" id="security">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">7.</span> セキュリティ検証と敵対的監査</h2>
+        <div class="wp-prose">
+          <p>2026年10月下旬、ネイティブ MCP サーバーの 14 の組み込みツールに stdio ファジングを行いました。ワークスペースの境界を抜けるパストラバーサル（<code>/etc/hosts</code>、悪意あるシンボリックリンク）は防がれ、 <code>browser_fetch</code> は明示的なリースを厳格に要求しました。</p>
+          <p>監査で、機能上の不具合が 1 件（<code>list_processes</code> macOS での失敗）と <strong>重大な脆弱性</strong>が見つかりました：従来の <code>check_command</code> 関数は直接の破壊的操作だけを見ており、pipe-to-shell の構文（<code>curl ... | bash</code>）、base64 デコードのパイプライン、 <code>chmod 777</code> が、プロジェクトのルールで明示的に禁止されていてもすり抜けられました。</p>
+          <p>修正版は、ルール照合の前に POSIX シェル文法に従ってコマンドを解析し（引用符、コマンド置換、heredoc、パイプ、サブシェルのまとまりを評価）、次で検証しました： <strong>1,642 件の単体テストに合格</strong>。この修正は、AI の subagent による独立した敵対的監査を 4 周受けました（レビューは合計 6 回）。 <strong>重要な教訓：</strong> 文字列ベースのコマンドのブラックリストは本質的に網羅できません。パターンによるガードは多層防御の一層と考えるべきで、絶対的な保護は次に依拠します： <em>人の承認ゲート</em> と <em>細かな capability の境界</em>.</p>
+        </div>
+      <div class="wp-prose">
+<p><strong>2026年10月26日から11月28日まで</strong>の安全に関わる変更（pull request の履歴と次から）： <code>CHANGELOG.md</code>):</p>
+<ul>
+<li><code>yana-rt authority verify</code> すべての実行が allow の判断にさかのぼれることを確認します（#534）。 <code>yana-rt status</code> は、すべての接点が共有する読み取り専用のスナップショットを提供し、対応する読み取り専用の MCP ツールがあります（#533、#535）。</li>
+<li>MCP：許可ツール一覧（<code>allowed_tools</code>）、固定したツール定義、ツールごとの安全ヒント（#532）。サーバーは現在 16 のツールを公開し、テストがその正確な数を確認するため、新しいツールは意図的に検討する必要があります。</li>
+<li>バージョン 1.5.2： <code>list_processes</code> が macOS で動くようになり、MCP の end-to-end テストを追加し、CI を赤くした 13 件の RUSTSEC 勧告を依存関係の更新で解消しました。続いて <code>quinn-udp</code> RUSTSEC-2026-0538 向けのパッチを出しました（#562）。</li>
+<li>次の <code>flock-v1</code> 新規チェックアウトでは要求に応じて lock を使えます（#541）。pdfium はリリースのワークフローで SHA-256 固定です（#542）。 <code>verify_action_pins.py</code> は各 GitHub Action の SHA をタグと照合します。</li>
+<li><strong>バージョン 1.5.4（11月16日）は、セッションが永久にロックされる不具合を修正しました（#569）。</strong> 次が PATH にない新規クローン（クラウドセッションなど）では、 <code>yana-rt</code> トークン予算の hook が拒否していました： <em>すべての</em> ツール呼び出しを、 <code>flock-v1</code> マーカーがないためで、マーカーを作る呼び出しも含まれるため、セッションは放棄するまでロックされたままでした。#541 はオプトインと案内を追加しただけで、ブロックは残っていました。現在の hook は Rust の経路と同じで、その呼び出しの予算確認を省いて警告だけを出し、maintenance ゲートと一致しないマーカーは引き続きブロックします。バージョン 1.5.3 は準備してテストしましたが、 <strong>リリースしませんでした</strong>。そのテストでこの不具合が見つかったためです。</li>
+<li><strong>バージョン 1.5.5（11月28日）：</strong> 承認されたコマンドは作業フォルダで直接実行され、次であると明示します： <em>隔離されていない</em>。フォルダの <code>sandbox-exec.sh</code> は実行しなくなったため、フォルダ側が承認の実行内容を差し替えることはできません。記憶した承認（コマンドの正確な文字列に固定し、リポジトリの外に保存）、5 段階の制御レベル（1 と 2 は強制、3〜5 は観察）、どのコマンドも自動で実行しない不在モードを追加しました。</li>
+<li><strong>バージョン 1.5.6（11月28日）：</strong> アプリの Auto モードは、プロジェクトの外に置いた個人の許可で動作します。対象は短いコマンド一覧だけで、フォルダに同梱された許可ファイルは無効で、agent が開始したコマンドにはその許可が与えられません。</li>
+<li>CI は main で毎日実行し、ツールチェーンのずれが pull request より先に分かるようにしました（#557）。週次の健全性チェックもあります（#566）。</li>
+<li>2026年11月14日と11月28日、GitHub API は次を報告しました： <strong>未対応の Dependabot アラート 0 件</strong> 3 つのリポジトリすべて（リアルタイムで確認）。</li>
+</ul>
+<p>1.5.6 の時点で、リポジトリには次があります： <strong>2,025 件の Rust テスト関数</strong> (a <code>grep</code> 数えたのは次の属性： <code>#[test]</code> 次の下にある属性： <code>src</code> と <code>tests</code>）。バージョン 1.5.6 は、必須の CI チェックに合格した後にリリースしました。記録上の最新の手動実行は 1.5.4 の前です： <code>cargo test --bin yana-rt</code> <strong>1,702 件合格</strong> （1 件は除外）、 <code>integration_runtime</code> スイート <strong>67 件合格</strong>、hook テスト 384 件合格、Python テスト 1,031 件合格。リリースしたコミットそのもので main の CI も成功でした。他の Rust テストターゲットは今回個別に実行していないため、テスト関数の数は数えた値にとどまります。</p>
+</div>
+</section>
+
+      <!-- Section 8: Boundaries & Limitations -->
+      <section class="wp-section" id="limitations">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">8.</span> 文書化した境界と限界</h2>
+        <div class="wp-prose">
+          <ul>
+            <li><strong>台帳の削除：</strong> ハッシュ連鎖は、レコードをその場で書き換える改ざんの検知を暗号学的に保証しますが、OS レベルの追記専用の権限がなければ、ログファイルの丸ごと削除は防げません。</li>
+            <li><strong>Core-Lock の不変条件：</strong> ファイル木が登録済みマニフェストと一致することは証明しますが、操作者が diff を自分で確認したかは検証しません。次への書き込み権限があれば誰でも、 <code>core/</code> lock を再生成できます。Giám Thị が独立した定期検証を行いますが、最大 6 時間の間隔があります。</li>
+            <li><strong>ルール強制の範囲：</strong> 次にあるファイルの大半は、 <code>core/rules</code> agent が自分で守る指針です。稼働中のシステム hook に裏付けられたルールだけが決定論的にブロックされます。正式な暗号学的コード署名の仕組みはまだありません。</li>
+            <li><strong>パターンガードの範囲：</strong> 破壊的コマンドのフィルターは、サンドボックスのハイパーバイザーではなく、構造的な文字列解析に頼ります。予備の Bash スクリプト版は、pipe-to-shell のブロックがまだ同等ではありません。</li>
+            <li><strong>ホストの捕捉の違い：</strong> Cursor は MCP のツール呼び出しを捕捉しません。Antigravity はシェル呼び出しをフィルタリングしますが、次を付けて実行すると迂回できます： <code>--dangerously-skip-permissions</code>.</li>
+            <li><strong>プラットフォームの公証：</strong> macOS 版は、Apple Developer アカウントによる公証の前で、現在は ad-hoc の開発者署名に頼るため、初回起動時に Gatekeeper の通常の警告が出ます。</li>
+          <li><strong>次の <code>chmod 777</code> の抜け：</strong> 11月14日の再実行で、次が分かりました： <code>chmod 777</code> は既定の hook チェーンではブロックされません。ブロックするのは次の <code>core/scripts/safe-run.sh</code> ラッパーだけで、そのラッパーは自動では接続されません。本報告の初版は、このコマンドをブロック対象に挙げていました。</li>
+<li><strong>コマンドは隔離されません：</strong> 許可されたコマンドは、環境変数やネットワークを含むあなたのアカウントの全権限で、時間制限なしに実行されます。Auto モードのビルドやテストは、その権限でプロジェクト自身のコードを実行します。</li>
+<li><strong>Windows：</strong> Rust の単体テストは現在 Windows でコンパイルできず、関連する CI ステップは赤になりません。</li>
+<li><strong>アプリ 1.1.2：</strong> ノッチのクリップボードはコピーした文字を暗号化せずに保存します。メニューバーの温度は Apple の非公開インターフェースを使い、M4 Mac 1 台で試しました。</li>
+<li><strong>Studio は完全には同等ではありません：</strong> デバイス登録、agent セッション画面、モバイルのペアリング、SSH や Docker での実行、権限リースの画面はまだありません。Studio は Yana アプリと一緒に更新され、Yana-studio リポジトリからの Studio や IDE の単独リリースはありません。</li>
+<li><strong>リポジトリの分割は終わったばかりです：</strong> ウェブサイト、Web アプリ、デスクトップアプリは2026年11月11〜13日に別の 2 リポジトリへ移ったため、次に触れる古いリンクや文書は、 <code>tools/yana-web</code> または <code>tools/yana-studio</code> 移動したコードを指しています。</li>
+<li><strong>測定は限定的です：</strong> ベンチマークは 1 台のマシンで少ない反復回数で実行し、マシンは完全にはアイドルではありませんでした（負荷は第 6 節に記載）。第 7 節のテスト結果は、そこに挙げたスイートだけが対象で、すべてのテストターゲットではありません。</li>
+</ul>
+        </div>
+      </section>
+
+      <!-- Section 9: Engineering Trajectory -->
+      <section class="wp-section" id="timeline">
+<h2 class="wp-sec-title"><span class="wp-sec-num">9.</span> 開発の軌跡と年表</h2>
+<div class="wp-prose">
+<p>Git リポジトリは次の日の空コミットから始まりました： <strong>2026年5月17日</strong>。2026年11月14日までに、Yana-AI の main の履歴には次が記録されました： <strong>2,627 コミット</strong>, <strong>マージした pull request 495 件</strong> （11月15日時点で 550 件作成）、 <strong>75 タグ</strong>。Yana-AI の Releases ページには次が掲載され、 <strong>26 リリース</strong>、Yana-studio リポジトリに Yana 1.0.0 のリリースが加わります。図 5 は月ごとのコミット速度で、運用 skill の大量取り込みと Web ポータル公開があった6月の 740 コミットが最多です。本報告の初版は 41 リリースと記載しましたが、現在の数はそれより少なく、差の原因は特定できていません。1.5.4 の後、11月16日時点： <strong>2,633 コミット</strong>, <strong>マージした pull request 496 件</strong> （551 件作成）、 <strong>77 タグ</strong>、そして <strong>27 リリース</strong> （Yana-AI の Releases ページ）。1.5.6 の後、11月28日時点： <strong>2,746 コミット</strong>, <strong>マージした pull request 531 件</strong> （587 件作成）、 <strong>83 タグ</strong>、そして <strong>28 リリース</strong>。Yana-studio リポジトリには Yana 1.0.0、1.1.0、1.1.1、1.1.2 があります。</p>
+</div>
+<figure class="wp-figure">
+<img src="assets/fig-commits-2026-11-en.svg" alt="図 5. 月ごとのコミット数、2026年5月17日〜11月28日" loading="lazy">
+<figcaption class="wp-figure-caption"><strong>図 5.</strong> 2026年5月17日から11月28日までの月ごとのコミット数（11月は1〜28日のみで 185 コミット）。出典：Yana-AI リポジトリの Git 履歴、main ブランチ。</figcaption>
+</figure>
+<div class="wp-timeline">
+          <div class="wp-timeline-item">
+            <div class="wp-timeline-phase">2026年5月17〜31日<small>基盤</small></div>
+            <div class="wp-timeline-content">agent の虚偽の完了を防ぐ truth-gate、二層メモリ（L1/L2）、ハッシュ連鎖の監査台帳、OWASP LLM Top 10 のガードレール、70 以上の防御ルール、MCP 統合、ランタイムの Rust への移行、Apache 2.0。</div>
+          </div>
+          <div class="wp-timeline-item">
+            <div class="wp-timeline-phase">2026年6月<small>拡張とインターフェース</small></div>
+            <div class="wp-timeline-content">skill の大規模な取り込み、3 言語の Web ポータル、GitHub Marketplace で承認されたワンクリックの GitHub App、複数モデルのチャット、AES-256-GCM によるクライアント側の鍵暗号化、並列 agent。</div>
+          </div>
+          <div class="wp-timeline-item">
+            <div class="wp-timeline-phase">2026年7月<small>強化と制御</small></div>
+            <div class="wp-timeline-content">Giám Thị 監督者のリリース（7月16日）、ゲート付きの CLI ツール実行、自動のマルウェアスキャン、 <code>/freeze</code> scope lock、Codex アダプター、Kimi プロバイダー、リモート実行スクリプトの欠陥を修正。</div>
+          </div>
+          <div class="wp-timeline-item">
+            <div class="wp-timeline-phase">2026年8月<small>Yana OS と Actions</small></div>
+            <div class="wp-timeline-content">統合 Rust ワークスペース、Yana OS（識別、自律の階層、永続するアクションキュー）、capability リース、判断レシート、リモート承認プロトコル、Discord/AirLLM アダプター、ESP32 の音声ブリッジ。</div>
+          </div>
+          <div class="wp-timeline-item">
+            <div class="wp-timeline-phase">2026年9月<small>Studio とモデル振り分け</small></div>
+            <div class="wp-timeline-content">Yana Studio Electron（macOS、Windows、Linux の v1.5〜1.6）、自動フェイルオーバー、API キーのローテーション、プロンプトキャッシュ、チェックポイント巻き戻し付きの SQLite セッションストア、WebGL のランディングページ。</div>
+          </div>
+          <div class="wp-timeline-item">
+            <div class="wp-timeline-phase">2026年10月<small>統合と提供</small></div>
+            <div class="wp-timeline-content">ネイティブ MCP クライアントと trust-store、読み取り専用の LSP クライアント、diff プレビュー付きの plan モード、汎用のオフィス文書スイート、Yana Studio IDE 1.7 のリリース（10月16日）、Antigravity の hook 統合。</div>
+          </div>
+        <div class="wp-timeline-item">
+<div class="wp-timeline-phase">2026年11月<small>Yana 1.0 と 1.1、リポジトリの分割（11月1〜28日）</small></div>
+<div class="wp-timeline-content">yana-rt と yana-ai 1.5.2（changelog の日付は11月3日。 <code>rt-v1.5.2</code> リリースは11月12日に GitHub に掲載）： <code>harness audit</code>、承認プレビューと plan モード付きのチャット、 <code>doctor</code> Giám Thị を有効にする案内。 <code>authority verify</code>, <code>status</code>、そして MCP のセキュリティ強化（11月12日）。 <strong>Yana 1.0.0</strong> （macOS 向け）、ネイティブアプリと Studio をひとつのダウンロードにまとめ、11月11日にリリース。エコシステムは次の organization の 3 リポジトリに分かれました： <code>Horonomos-laps</code> （11月11〜13日）。ウェブサイトと Web アプリは yana-web へ、macOS アプリ、Studio、IDE は Yana-studio へ移り、Yana Desktop（Electron）は11月13日に Yana-AI から削除されました。ウェブサイトは yana-web で再設計しました（新ロゴ、作り直した 4 本のデモ動画、3D の MacBook ページ）。11月16日： <strong>yana-rt と yana-ai 1.5.4</strong> （crates.io と PyPI、GitHub Release 付き）。新規クローンのセッションロックアウト修正を含みます。1.5.3 はリリース前に取り下げました。11月28日： <strong>yana-rt と yana-ai 1.5.5、1.5.6</strong>、続いて <strong>Yana 1.1.0、1.1.1、1.1.2</strong> （macOS 向け）。</div>
+</div>
+</div>
+</section>
+
+      <!-- Section 10: Founder's Note -->
+      <section class="wp-section" id="founders-note">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">10.</span> 創設者のことば</h2>
+        
+        <div class="wp-quote-card">
+          <blockquote>
+            「Yana AI は企業のキャンパスで生まれたのではありません。出資もなく、大企業の開発部隊もなく、研究所もありませんでした。コーディング agent にホストシステムへの無制限の支配権を与えてはならないと考える 17 歳の学生が、個人のノートパソコンで始めたものです。<br><br>
+            最も危険な落とし穴は、個々のコードの不具合ではなく、誤った前提でした。失敗のたびに、Yana はより検証しやすく、より観察しやすく、はるかに信頼できるように意図して作り直されました。<br><br>
+            <strong>Yana AI が存在するのは、最終判断を常に人間が持ち続けなければならないからです。」</strong>"
+          </blockquote>
+          <div class="wp-quote-author">
+            — Vũ Văn Tâm
+            <small>Yana AI 創設者兼リードエンジニア</small>
+          </div>
+        </div>
+
+        <div class="wp-prose">
+          <p>著者は 17 歳でこのプロジェクトを始め、最初の 6 か月は資金援助なしにただ一人のエンジニアとして開発しました。AI ツールは実装、テスト生成、レビューの周回を速めるのに役立ちましたが、アーキテクチャ設計、システムの書き直し、最終的な責任はすべてメンテナーにあります。</p>
+          <p>2026年10月下旬、 <strong>Nguyễn Nam Long</strong> が新しい貢献者としてプロジェクトに加わりました。本報告に記した開発の節目と技術的な仕事は、参加前に完了した開発です。</p>
+        </div>
+      </section>
+
+      <!-- References Section -->
+      <section class="wp-section" id="references">
+        <h2 class="wp-sec-title"><span class="wp-sec-num">11.</span> 参考文献</h2>
+        <div class="wp-prose">
+<p><strong>2026年10月26日版からの訂正：</strong></p>
+<ul>
+<li>agent の数：初版は 60 と記載しました（次の最上位の項目数： <code>core/agents</code>）。次による正しい数は <code>check_counts.py</code> 100 です。</li>
+<li>11月28日の改訂：表紙と第 3、4.1、5、7、8、9 節を更新。第 4.2 節は以前の実行のままです。PDF は11月29日に再作成しました。</li>
+<li>第 6 節は11月28日に次で再測定しました： <code>yana-rt</code> 1.5.6（主表）。1.5.4 の値は比較の段落に示します。</li>
+<li>第 6 節は11月16日に次で再測定しました： <code>yana-rt</code> 1.5.4（主表）、同じ交互実行の方法です。11月15日の 1.5.1 と 1.5.2 の測定値はその下に残しています。</li>
+<li>第 6 節は11月15日に交互実行の方法ですべて再測定しました：skills スキャン 14.5 倍（初版は 15.4 倍）、 <code>doctor</code> 1.4 倍（初版は 2.9 倍）、バイナリ 22.9 MiB（初版は 18.2 MiB）。Rust は 1,791 ファイル、Python は 1,795 ファイルをスキャンし、skill の全体ではありません。</li>
+<li>コマンドガードの表：11月14日の実行に基づき、各コマンドをどの層がブロックしたかを記録しました。 <code>chmod 777</code> は既定の hook チェーンではブロックされません。</li>
+<li>MCP のツール数：16（初版は 14 で、これはファジング時点の数です）。</li>
+<li>リリース数：第 9 節を参照。現在の数は初版と異なり、原因は特定できていません。</li>
+</ul>
+</div>
+<ol class="wp-references">
+          <li>OWASP Foundation. <em>Top 10 for Large Language Model Applications</em>, <a href="https://owasp.org" target="_blank" rel="noopener">owasp.org</a>.</li>
+          <li>Google. <em>Trillian: A Transparent, Highly Scalable and Cryptographically Verifiable Data Store</em>, <a href="https://github.com/google/trillian" target="_blank" rel="noopener">github.com/google/trillian</a>.</li>
+          <li>Anthropic. <em>Model Context Protocol Specification</em>, <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</li>
+          <li>Microsoft. <em>Visual Studio Code, Open Source (Code-OSS)</em>, <a href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">github.com/microsoft/vscode</a>.</li>
+          <li>Yana AI リポジトリの仕様（<code>VISION.md</code> 2026年6月7日付）。 <code>PHILOSOPHY.md</code>; <code>JOURNEY.md</code>; <code>HISTORY.md</code>; <code>BENCHMARK.md</code>; <code>CURRENT-MILESTONE.md</code>; <code>docs/reference/known-limitations.md</code>; <code>CHANGELOG.md</code>; <code>VERSIONING.md</code>), <a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener">github.com/Horonomos-laps/Yana-AI</a>.</li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+<section class="sk-final" aria-labelledby="sk-final-title">
+  <div class="sk-field" aria-hidden="true"><span class="sk-tile sk-tile--l1" style="--x:22%;--y:26%;--rot:-8deg;--c2:#bbf7d0;--d:1.9s">✓</span><span class="sk-tile sk-tile--l0" style="--x:24%;--y:72%;--rot:6deg;--c2:#cbd5e1;--d:0.9s">&gt;_</span><span class="sk-tile sk-tile--l2" style="--x:12%;--y:48%;--rot:12deg;--c2:#ddd6fe;--d:3.9s">⛓</span><span class="sk-tile sk-tile--l1" style="--x:72%;--y:22%;--rot:10deg;--c2:#fde68a;--d:0.4s">🔒</span><span class="sk-tile sk-tile--l0" style="--x:74%;--y:70%;--rot:-6deg;--c2:#fecdd3;--d:3.2s">✋</span><span class="sk-tile sk-tile--l0" style="--x:85%;--y:36%;--rot:8deg;--c2:#a7f3d0;--d:2.2s"><b>ALLOW</b></span><span class="sk-tile sk-tile--l1" style="--x:33%;--y:90%;--rot:-10deg;--c2:#bfdbfe;--d:0.3s">🛡</span><span class="sk-tile sk-tile--l2" style="--x:58%;--y:82%;--rot:14deg;--c2:#fed7aa;--d:3.0s">⏸</span><span class="sk-tile sk-tile--l1" style="--x:8%;--y:74%;--rot:-12deg;--c2:#fecdd3;--d:0.2s"><b>DENY</b></span><span class="sk-tile sk-tile--l2" style="--x:90%;--y:66%;--rot:-4deg;--c2:#c7d2fe;--d:2.6s">🧠</span><span class="sk-tile sk-tile--l2" style="--x:36%;--y:14%;--rot:6deg;--c2:#bae6fd;--d:0.4s">📁</span><span class="sk-tile sk-tile--l1" style="--x:80%;--y:84%;--rot:10deg;--c2:#cbd5e1;--d:0.5s">⌘</span><span class="sk-tile sk-tile--l2" style="--x:18%;--y:86%;--rot:-14deg;--c2:#fef08a;--d:2.5s">🔑</span><span class="sk-tile sk-tile--l2" style="--x:94%;--y:14%;--rot:6deg;--c2:#fde68a;--d:5.0s"><b>ASK</b></span><span class="sk-tile sk-tile--l0" style="--x:4%;--y:28%;--rot:-10deg;--c2:#e9d5ff;--d:0.7s">📜</span><span class="sk-tile sk-tile--l2" style="--x:62%;--y:10%;--rot:-8deg;--c2:#99f6e4;--d:1.3s">🌐</span><span class="sk-tile sk-tile--l2" style="--x:50%;--y:92%;--rot:4deg;--c2:#cbd5e1;--d:3.8s">{ }</span><span class="sk-tile sk-tile--l2" style="--x:16%;--y:40%;--rot:10deg;--c2:#bfdbfe;--d:5.7s">🐇</span><span class="sk-tile sk-tile--l2" style="--x:86%;--y:50%;--rot:-6deg;--c2:#fde68a;--d:3.5s">⚠</span><span class="sk-tile sk-tile--l0" style="--x:96%;--y:90%;--rot:12deg;--c2:#fecdd3;--d:2.4s"><b>rm</b></span><span class="sk-tile sk-tile--l2" style="--x:2%;--y:92%;--rot:-8deg;--c2:#fecaca;--d:5.9s"><b>VI</b></span><span class="sk-tile sk-tile--l2" style="--x:48%;--y:4%;--rot:0deg;--c2:#ddd6fe;--d:0.3s">↺</span></div>
+  <div class="sk-final-inner">
+    <div class="sk-emblem" aria-hidden="true"><img src="yana-mark.svg" alt="" width="56" height="56"></div>
+    <h2 id="sk-final-title"><em>動く</em> Yana。</h2>
+    <div class="sk-final-actions"><a class="sk-dl" href="download-ja.html">macOS 版 Yana をダウンロード ↓</a><a href="architecture-ja.html">アーキテクチャを見る ↗</a></div>
+    <p class="sk-final-links"><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">ソースコードを見る ↗</a><a href="updates-ja.html">開発の歩みを追う ↗</a></p>
+  </div>
+</section>
+<footer class="sk-site-footer">
+  <div class="sk-foot-inner">
+    <div class="sk-foot-brand"><a href="ja.html"><img src="yana-mark.svg" alt="" width="28" height="28">Yana</a><p>AI が働き、あなたが権限を握る。知性は変わっても、権限は揺るがない。</p><div class="sk-social"><button type="button" data-sk-share aria-label="このページを共有" title="このページを共有"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><a href="https://www.facebook.com/profile.php?id=61597146279055" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.8l.5-3.4h-3.3V8.500c0-1 .5-1.8 2-1.800h1.500V3.800c-.3 0-1.300-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.800H7.700V14h2.800v8z"/></svg></a><a href="https://x.com/yanavty" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.800 3h6.4l4.4 5.9zM16.7 19.200h1.7L7.4 4.700H5.600z"/></svg></a><a href="https://www.linkedin.com/in/t%C3%A2m-v%C5%A9-b6aa07402" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7v8h2.600v-8zm1.300-4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.500 10v8h2.600v-4.200c0-2.300 2.400-2.300 2.400 0V18H18v-5.100c0-3.600-3.700-3.500-4.900-1.700V10z" fill-rule="evenodd"/></svg></a><a href="https://www.youtube.com/@yanacuti1121" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M22 8.200a3 3 0 0 0-2.700-2.7C17.500 5.200 12 5.200 12 5.200s-5.500 0-7.300.3A3 3 0 0 0 2 8.200C1.800 10 1.800 12 1.800 12s0 2 .2 3.800a3 3 0 0 0 2.700 2.7c1.800.3 7.3.3 7.3.3s5.500 0 7.3-.3a3 3 0 0 0 2.700-2.7c.2-1.800.2-3.800.2-3.800s0-2-.2-3.800zM10 15V9l5.200 3z"/></svg></a><a href="https://www.instagram.com/yana.11214/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.700h.01"/></svg></a><a href="https://www.tiktok.com/@.yana018" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 3h3c.2 2.300 1.700 3.900 4 4.100v3.100c-1.5 0-2.900-.5-4-1.300v6.300a5.800 5.800 0 1 1-5.800-5.800c.3 0 .6 0 .9.100v3.200a2.7 2.7 0 1 0 1.9 2.500z"/></svg></a><a href="https://discord.gg/3jP8YfnC" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8.500 5c-1.500.2-2.900.7-4 1.400C2.600 9.400 2 13 2.200 16.700c1.500 1.200 3.100 2 4.800 2.300l1.100-1.800c-.6-.2-1.200-.5-1.700-.9 3.500 1.600 7.700 1.600 11.200 0-.5.4-1.100.7-1.700.9L17 19c1.700-.3 3.300-1.100 4.8-2.300.2-3.700-.4-7.300-2.300-10.300-1.100-.7-2.500-1.200-4-1.400l-.5 1.100a14 14 0 0 0-6 0zM8.800 10.500c1 0 1.700.9 1.700 1.900s-.7 1.9-1.700 1.9-1.700-.9-1.7-1.9.7-1.900 1.700-1.900zm6.4 0c1 0 1.7.9 1.7 1.900s-.7 1.9-1.7 1.9-1.700-.9-1.700-1.9.7-1.900 1.7-1.900z"/></svg></a><a href="https://zalo.me/0374955390" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><span aria-hidden="true" class="sk-zalo">Zalo</span></a><a href="mailto:phamlongh230@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></div>
+    <nav class="sk-foot-col" aria-label="製品"><strong>製品</strong>
+      <a href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">Yana Studio</a><a href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">Yana Wheelbot</a><a href="download-ja.html">Download &amp; CLI</a>
+      <a href="updates-ja.html">アップデート</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CURRENT-MILESTONE.md" target="_blank" rel="noopener noreferrer">CURRENT-MILESTONE.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="ドキュメントと技術資料"><strong>ドキュメントと技術資料</strong>
+      <a href="whitepaper-ja.html"><strong>技術ホワイトペーパー</strong></a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">PHILOSOPHY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="リソース"><strong>リソース</strong>
+      <a href="support-ja.html">サポートとお問い合わせ</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md" target="_blank" rel="noopener noreferrer">Acknowledgements ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/docs/history/LINEAGE.md" target="_blank" rel="noopener noreferrer">Lineage ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="法的事項"><strong>法的事項</strong>
+      <a href="legal-notices-ja.html">法的通知と著作権</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License ↗</a>
+      <a href="https://github.com/Horonomos-laps/yana-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://vutam.link/" target="_blank" rel="noopener noreferrer">vutam.link ↗</a></nav>
+  </div>
+  <div class="sk-foot-bottom">© 2026 Yana AI · Vũ Văn Tâm · オープンソースのコンポーネントはそれぞれのライセンスに従います。</div>
+</footer>
+<script src="assets/yana-share.js" defer></script>
+<script src="assets/yana-orbit.js?v=12" defer></script>
+<section class="sk-legal" aria-labelledby="sk-legal-title">
+  <h2 id="sk-legal-title">このサイトの利用条件</h2>
+  <ul><li><b>著作権とライセンス。</b> Yana AI（CLI とランタイム）は Apache 2.0 ライセンス、Yana Studio とこのウェブサイトは GPL-3.0 ライセンスで提供されます。本サイトのコンテンツとインターフェースは © 2026 Yana。オープンソースのコンポーネントはそれぞれのライセンスに従います。</li><li><b>商標。</b> Yana の名称、ロゴ、ブランド要素はソースコードのライセンスの対象外です（Apache 2.0 第 6 条を参照。GPL-3.0 は商標の使用権を与えません）。書面による許可なく、あなたの製品が Yana である、または Yana の支援を受けていると誤解させる形で使用しないでください。</li><li><b>説明用の例。</b> 本サイトの画面、コマンド、承認ボックスは説明のためにブラウザ内で動作するもので、あなたのコンピューター上でコマンドが実行されることはありません。</li><li><b>Apple の商標。</b> Apple、iMac、MacBook、macOS は、米国およびその他の国で登録された Apple Inc. の商標です。iMac と MacBook Pro のフレームは Apple Design Resources から引用しています。Yana は Apple と提携しておらず、Apple の支援も受けていません。</li><li><b>画像。</b> デバイス画面の壁紙は、Apple Inc. が著作権を持つ iMac の壁紙です。</li><li><b>フォント。</b> Google Fonts の Nunito、Plus Jakarta Sans、Patrick Hand、Caveat、JetBrains Mono を SIL Open Font License に基づいて使用しています。</li></ul>
+  <p class="sk-legal-links">全文を読む： <a href="legal-notices-ja.html">法的通知</a><a href="privacy-ja.html">プライバシー</a><a href="acknowledgements-ja.html">謝辞</a></p>
+</section>
+
+
+<script src="assets/yana-sketch.js?v=4" defer></script>
+<script src="assets/yana-cursors.js?v=6" defer></script>
+</body>
+</html>

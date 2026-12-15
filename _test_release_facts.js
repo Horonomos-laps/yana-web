@@ -114,7 +114,7 @@ for (const page of ['download.html', 'download-en.html', 'download-ko.html']) {
   assert.ok(html.includes('data-dl-dmg'), `${page}: the macOS download is still there`);
   assert.ok(html.includes('[hidden]{display:none!important}'), `${page}: hidden wins over inline display, or the unavailable download would show`);
   const sectionStart = html.indexOf('id="whats-new-113"');
-  const pills = [...html.matchAll(/class="floating-hero-pill" style="margin-bottom: 12px;">([^<]+)<\/p>/g)].filter(m => m.index > sectionStart).map(m => m[1]);
+  const pills = [...html.matchAll(/class="floating-hero-pill" style="margin-bottom: 12px;?">([^<]+)<\/p>/g)].filter(m => m.index > sectionStart).map(m => m[1]);
   assert.strictEqual(new Set(pills.slice(0, 2)).size, 2, `${page}: the new and the earlier block have different labels`);
   const newTitle = html.slice(sectionStart, html.indexOf('</h2>', sectionStart));
   assert.ok(newTitle.includes('1.1.3'), `${page}: the first block is the 1.1.3 one`);

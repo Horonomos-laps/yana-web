@@ -1,5 +1,5 @@
 /* Yana — shared page ending (closing CTA with floating stickers, full footer, terms of use).
-   Self-contained so it can sit under any page, including home-v3.html. */
+   Self-contained so it can sit under any page, including index.html. */
 .sk-final, .sk-site-footer, .sk-legal {
   --e-pen: #1d1d1d; --e-violet: #6440f0; --e-violet-ink: #5a3fe0; --e-yellow: #ffe27a; --e-sub: #5f5f5a;
   --e-hand: "Patrick Hand", "Gaegu", "Caveat", "Comic Sans MS", cursive, system-ui, sans-serif;

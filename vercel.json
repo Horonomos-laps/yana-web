@@ -1,6 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "ignoreCommand": "pwd; git log --oneline -2; git diff --quiet HEAD^ HEAD -- ':/docs' ':/vercel.json' || exit 1",
+  "redirects": [
+    { "source": "/home-v3.html", "destination": "/", "permanent": false },
+    { "source": "/home-en-v3.html", "destination": "/en.html", "permanent": false },
+    { "source": "/home-ko-v3.html", "destination": "/ko.html", "permanent": false },
+    { "source": "/home-ja-v3.html", "destination": "/ja.html", "permanent": false },
+    { "source": "/home-zh-v3.html", "destination": "/zh.html", "permanent": false },
+    { "source": "/contact.html", "destination": "/support.html", "permanent": false },
+    { "source": "/contact-en.html", "destination": "/support-en.html", "permanent": false },
+    { "source": "/contact-ko.html", "destination": "/support-ko.html", "permanent": false },
+    { "source": "/(.*)-v3\\.html", "destination": "/$1.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/whitepaper", "destination": "/whitepaper.html" },
     { "source": "/whitepaper-en", "destination": "/whitepaper-en.html" },

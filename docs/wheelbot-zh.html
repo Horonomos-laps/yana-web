@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yana Wheelbot — 实体 AI 机器人 ESP32-S3 2026</title>
+  <link rel="icon" type="image/svg+xml" href="yana-mark.svg">
+  <link rel="stylesheet" href="assets/ecosystem-pages.css?v=20260926a">
+  <link rel="stylesheet" href="assets/sakura-site.css?v=20260926a">
+  <link rel="stylesheet" href="assets/yana-white.css?v=20261003ko">
+  <link rel="stylesheet" href="assets/yana-home-upgrade.css?v=20260930c">
+  <link rel="stylesheet" href="assets/yana-nav.css">
+  <link rel="stylesheet" href="assets/site26.css">
+  <link rel="stylesheet" href="assets/studio26.css">
+  <style>
+    .wb-hero {
+      text-align: center;
+      padding: 120px 24px 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .wb-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1080px;
+      margin: 40px auto 60px;
+      padding: 0 24px;
+    }
+    .wb-media-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 24px;
+      padding: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px -2px rgba(0,0,0,0.03);
+    }
+    .wb-media-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 16px;
+      border: 1px solid #f1f5f9;
+    }
+    .wb-media-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .wb-media-desc {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+    .wb-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #2563eb !important;
+      font-weight: 700;
+      font-size: 13.5px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .wb-action-btn:hover {
+      background: #2563eb;
+      color: #fff !important;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .spec-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .spec-card small {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .spec-card strong {
+      font-size: 16px;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .spec-card p {
+      font-size: 13.5px;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.5;
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>html:lang(zh-Hans) body, html:lang(zh-Hans) body :not(code, pre, kbd, samp, code *, pre *, .c-cmd, .c-arg, .c-comment) {font-family: "Patrick Hand", "ZCOOL KuaiLe", cursive, system-ui, sans-serif !important}</style>
+<link rel="stylesheet" href="assets/yana-sketch-nav.css?v=4">
+<link rel="stylesheet" href="assets/yana-sketch-theme.css?v=4">
+<link rel="stylesheet" href="assets/yana-ending.css?v=18">
+</head>
+<body class="sakura-site home-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="sk-nav">
+  <a class="sk-brand" href="zh.html"><img src="yana-mark.svg" alt="" width="26" height="26">Yana</a>
+  <nav class="sk-links" aria-label="Yana"><a href="zh.html">首页</a><a href="whitepaper-zh.html">白皮书</a><a href="download-zh.html">下载</a><a href="jnmt/index.html">JNMT</a><a href="updates-zh.html">更新</a><a href="legal-notices-zh.html">法律</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <details class="sk-lang"><summary aria-label="语言">🌐 简体中文</summary><div class="sk-lang-menu"><a href="wheelbot-en.html" hreflang="en" lang="en">English</a><a href="wheelbot.html" hreflang="vi" lang="vi">Tiếng Việt</a><a href="wheelbot-ko.html" hreflang="ko" lang="ko">한국어</a><a href="wheelbot-ja.html" hreflang="ja" lang="ja">日本語</a><a href="wheelbot-zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></div></details>
+  <a class="sk-pill" href="download-zh.html">下载 macOS 版</a>
+</header>
+
+  <div class="site26-bg-canvas" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+
+  <main id="main">
+    <section class="wb-hero">
+      <div class="floating-hero-pill">
+        <span>🤖 实体 AI 平台</span>
+        <span style="opacity: 0.4;">·</span>
+        <span style="color: #059669;">ESP32-S3 双后端</span>
+      </div>
+      <h1 class="studio-hero-2026" style="padding:0;margin:16px 0 20px;">AI 走出屏幕。<br><span class="text-rainbow-2026">实体 AI 机器人 Yana Wheelbot。</span></h1>
+      <p class="lead-text" style="margin:0 auto 20px;">Yana 生态系统的开源 ESP32-S3 机器人分支：通过 WebSocket + MCP 协议连接 AI 模型，配备 ToF 防跌落传感器和可 3D 打印的 Bambu Studio 套件。</p>
+    </section>
+
+    <!-- Showcase Cards with 3D depth and mouse spotlight -->
+    <section class="wb-showcase-grid perspective-container-2026">
+      
+      <!-- Concept Robot -->
+      <div class="wb-media-card has-glow-2026 card-3d-interactive">
+        <div style="position: relative;">
+          <img src="assets/yana-wheelbot-concept-v2.webp" alt="Yana Wheelbot 概念图" loading="eager">
+          <span class="organic-badge-pulse" style="position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.95); backdrop-filter: blur(4px);">
+            ESP32-S3 实体 AI
+          </span>
+          <span class="hand-note-tag" style="position: absolute; bottom: 22px; right: 16px; background: rgba(254, 243, 199, 0.95); padding: 4px 10px; border-radius: 8px; border: 1px dashed #d97706; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+            ← 表情丰富的 ST7735 屏幕！
+          </span>
+        </div>
+        <h2 class="wb-media-title">Yana Wheelbot 2026 概念</h2>
+        <p class="wb-media-desc">差速两轮驱动底盘、表达情绪的 ST7735 屏幕，以及前置 ToF 防跌落检测阵列。</p>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <a href="downloads/yana-wheelbot-firmware.bin" class="btn-spring-2026 btn-spring-primary" style="padding: 10px 20px; font-size: 13.5px;">
+            下载固件 (.bin) ↓
+          </a>
+          <span style="font-size: 12.5px; color: #64748b; font-family: var(--font-mono);">v1.2.0 · 端口 8080</span>
+        </div>
+      </div>
+
+      <!-- File in 3D Bambu Studio -->
+      <div class="wb-media-card has-glow-2026 card-3d-interactive">
+        <div style="position: relative;">
+          <img src="assets/yana-wheelbot-print-plates.webp" alt="15 块 Bambu Studio 打印板" loading="lazy">
+          <span class="organic-badge-pulse" style="position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.95); backdrop-filter: blur(4px);">
+            Bambu Lab 3MF
+          </span>
+          <span class="hand-note-tag" style="position: absolute; bottom: 22px; right: 16px; background: rgba(239, 246, 255, 0.95); color: #2563eb; padding: 4px 10px; border-radius: 8px; border: 1px dashed #3b82f6; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+            ← 15 块打印板，可直接 3D 打印！
+          </span>
+        </div>
+        <h2 class="wb-media-title">3D 打印组装套件 (Bambu Studio)</h2>
+        <p class="wb-media-desc">底盘、外壳和舵机支架共 15 块排版好的打印板，可直接在家 3D 打印。</p>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <a href="downloads/yana-wheelbot-print-kit.3mf" class="btn-spring-2026 btn-spring-secondary" style="padding: 10px 20px; font-size: 13.5px;">
+            下载 3D 套件 (.3mf) ↓
+          </a>
+          <span style="font-size: 12.5px; color: #64748b; font-family: var(--font-mono);">15 块打印板 · PLA / PETG</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Technical Specifications 3D Tiles -->
+    <div class="spec-grid perspective-container-2026">
+      <div class="spec-card has-glow-2026 card-3d-interactive">
+        <small>微控制器</small>
+        <strong>ESP32-S3 N16R8</strong>
+        <p>双核 240MHz MCU，16MB Flash，8MB PSRAM，可在本地低延迟解析 AI 协议。</p>
+      </div>
+      <div class="spec-card has-glow-2026 card-3d-interactive">
+        <small>防跌落传感器</small>
+        <strong>VL53L0X Time-of-Flight</strong>
+        <p>实时激光测距，在到达边缘落差之前自动紧急制动。</p>
+      </div>
+      <div class="spec-card has-glow-2026 card-3d-interactive">
+        <small>控制协议</small>
+        <strong>WebSocket + MCP 子集</strong>
+        <p>在安全的本地局域网中与 Yana Studio 直接通信（端口 8080，JSON-RPC 2.0）。</p>
+      </div>
+      <div class="spec-card has-glow-2026 card-3d-interactive">
+        <small>设计渊源</small>
+        <strong>参考 Kênh Sáng Tạo</strong>
+        <p>在 KST AI Robot 架构的基础上扩展，增加了硬件安全门和受监督的控制。</p>
+      </div>
+    </div>
+  </main>
+
+<section class="sk-final" aria-labelledby="sk-final-title">
+  <div class="sk-field" aria-hidden="true"><span class="sk-tile sk-tile--l1" style="--x:22%;--y:26%;--rot:-8deg;--c2:#bbf7d0;--d:1.9s">✓</span><span class="sk-tile sk-tile--l0" style="--x:24%;--y:72%;--rot:6deg;--c2:#cbd5e1;--d:0.9s">&gt;_</span><span class="sk-tile sk-tile--l2" style="--x:12%;--y:48%;--rot:12deg;--c2:#ddd6fe;--d:3.9s">⛓</span><span class="sk-tile sk-tile--l1" style="--x:72%;--y:22%;--rot:10deg;--c2:#fde68a;--d:0.4s">🔒</span><span class="sk-tile sk-tile--l0" style="--x:74%;--y:70%;--rot:-6deg;--c2:#fecdd3;--d:3.2s">✋</span><span class="sk-tile sk-tile--l0" style="--x:85%;--y:36%;--rot:8deg;--c2:#a7f3d0;--d:2.2s"><b>ALLOW</b></span><span class="sk-tile sk-tile--l1" style="--x:33%;--y:90%;--rot:-10deg;--c2:#bfdbfe;--d:0.3s">🛡</span><span class="sk-tile sk-tile--l2" style="--x:58%;--y:82%;--rot:14deg;--c2:#fed7aa;--d:3.0s">⏸</span><span class="sk-tile sk-tile--l1" style="--x:8%;--y:74%;--rot:-12deg;--c2:#fecdd3;--d:0.2s"><b>DENY</b></span><span class="sk-tile sk-tile--l2" style="--x:90%;--y:66%;--rot:-4deg;--c2:#c7d2fe;--d:2.6s">🧠</span><span class="sk-tile sk-tile--l2" style="--x:36%;--y:14%;--rot:6deg;--c2:#bae6fd;--d:0.4s">📁</span><span class="sk-tile sk-tile--l1" style="--x:80%;--y:84%;--rot:10deg;--c2:#cbd5e1;--d:0.5s">⌘</span><span class="sk-tile sk-tile--l2" style="--x:18%;--y:86%;--rot:-14deg;--c2:#fef08a;--d:2.5s">🔑</span><span class="sk-tile sk-tile--l2" style="--x:94%;--y:14%;--rot:6deg;--c2:#fde68a;--d:5.0s"><b>ASK</b></span><span class="sk-tile sk-tile--l0" style="--x:4%;--y:28%;--rot:-10deg;--c2:#e9d5ff;--d:0.7s">📜</span><span class="sk-tile sk-tile--l2" style="--x:62%;--y:10%;--rot:-8deg;--c2:#99f6e4;--d:1.3s">🌐</span><span class="sk-tile sk-tile--l2" style="--x:50%;--y:92%;--rot:4deg;--c2:#cbd5e1;--d:3.8s">{ }</span><span class="sk-tile sk-tile--l2" style="--x:16%;--y:40%;--rot:10deg;--c2:#bfdbfe;--d:5.7s">🐇</span><span class="sk-tile sk-tile--l2" style="--x:86%;--y:50%;--rot:-6deg;--c2:#fde68a;--d:3.5s">⚠</span><span class="sk-tile sk-tile--l0" style="--x:96%;--y:90%;--rot:12deg;--c2:#fecdd3;--d:2.4s"><b>rm</b></span><span class="sk-tile sk-tile--l2" style="--x:2%;--y:92%;--rot:-8deg;--c2:#fecaca;--d:5.9s"><b>VI</b></span><span class="sk-tile sk-tile--l2" style="--x:48%;--y:4%;--rot:0deg;--c2:#ddd6fe;--d:0.3s">↺</span></div>
+  <div class="sk-final-inner">
+    <div class="sk-emblem" aria-hidden="true"><img src="yana-mark.svg" alt="" width="56" height="56"></div>
+    <h2 id="sk-final-title">看 Yana <em>运作</em>。</h2>
+    <div class="sk-final-actions"><a class="sk-dl" href="download-zh.html">下载 macOS 版 Yana ↓</a><a href="architecture-zh.html">了解架构 ↗</a></div>
+    <p class="sk-final-links"><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a><a href="updates-zh.html">关注开发历程 ↗</a></p>
+  </div>
+</section>
+<footer class="sk-site-footer">
+  <div class="sk-foot-inner">
+    <div class="sk-foot-brand"><a href="zh.html"><img src="yana-mark.svg" alt="" width="28" height="28">Yana</a><p>AI 负责工作，权限由你掌握。智能可以更换，权限始终稳固。</p><div class="sk-social"><button type="button" data-sk-share aria-label="分享此页面" title="分享此页面"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><a href="https://www.facebook.com/profile.php?id=61597146279055" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.8l.5-3.4h-3.3V8.500c0-1 .5-1.8 2-1.800h1.500V3.800c-.3 0-1.300-.2-2.400-.2-2.500 0-4.100 1.500-4.100 4.200v2.800H7.700V14h2.800v8z"/></svg></a><a href="https://x.com/yanavty" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.800 3h6.4l4.4 5.9zM16.7 19.200h1.7L7.4 4.700H5.600z"/></svg></a><a href="https://www.linkedin.com/in/t%C3%A2m-v%C5%A9-b6aa07402" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 7v8h2.600v-8zm1.300-4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.500 10v8h2.600v-4.200c0-2.300 2.400-2.300 2.400 0V18H18v-5.100c0-3.600-3.700-3.500-4.900-1.700V10z" fill-rule="evenodd"/></svg></a><a href="https://www.youtube.com/@yanacuti1121" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M22 8.200a3 3 0 0 0-2.700-2.7C17.500 5.200 12 5.200 12 5.200s-5.500 0-7.300.3A3 3 0 0 0 2 8.200C1.800 10 1.800 12 1.800 12s0 2 .2 3.800a3 3 0 0 0 2.700 2.7c1.800.3 7.3.3 7.3.3s5.500 0 7.3-.3a3 3 0 0 0 2.700-2.7c.2-1.800.2-3.800.2-3.800s0-2-.2-3.800zM10 15V9l5.200 3z"/></svg></a><a href="https://www.instagram.com/yana.11214/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.700h.01"/></svg></a><a href="https://www.tiktok.com/@.yana018" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 3h3c.2 2.300 1.700 3.900 4 4.100v3.100c-1.5 0-2.900-.5-4-1.300v6.300a5.800 5.800 0 1 1-5.800-5.800c.3 0 .6 0 .9.100v3.200a2.7 2.7 0 1 0 1.9 2.500z"/></svg></a><a href="https://discord.gg/3jP8YfnC" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8.500 5c-1.500.2-2.900.7-4 1.400C2.600 9.400 2 13 2.200 16.700c1.500 1.200 3.100 2 4.800 2.300l1.100-1.800c-.6-.2-1.200-.5-1.700-.9 3.500 1.600 7.700 1.600 11.200 0-.5.4-1.100.7-1.700.9L17 19c1.700-.3 3.300-1.100 4.8-2.300.2-3.700-.4-7.300-2.300-10.300-1.100-.7-2.500-1.200-4-1.400l-.5 1.100a14 14 0 0 0-6 0zM8.800 10.500c1 0 1.700.9 1.700 1.900s-.7 1.9-1.700 1.9-1.700-.9-1.7-1.9.7-1.900 1.700-1.900zm6.4 0c1 0 1.7.9 1.7 1.900s-.7 1.9-1.7 1.9-1.700-.9-1.700-1.9.7-1.900 1.7-1.900z"/></svg></a><a href="https://zalo.me/0374955390" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><span aria-hidden="true" class="sk-zalo">Zalo</span></a><a href="mailto:phamlongh230@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></div>
+    <nav class="sk-foot-col" aria-label="产品"><strong>产品</strong>
+      <a href="https://github.com/Horonomos-laps/Yana-studio" target="_blank" rel="noopener noreferrer">Yana Studio</a><a href="https://github.com/Horonomos-laps/yana-wheelbot" target="_blank" rel="noopener noreferrer">Yana Wheelbot</a><a href="download-zh.html">Download &amp; CLI</a>
+      <a href="updates-zh.html">更新</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CURRENT-MILESTONE.md" target="_blank" rel="noopener noreferrer">CURRENT-MILESTONE.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="文档与技术"><strong>文档与技术</strong>
+      <a href="whitepaper-zh.html"><strong>技术白皮书</strong></a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">ARCHITECTURE.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">PHILOSOPHY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="资源"><strong>资源</strong>
+      <a href="support-zh.html">支持与联系</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+      <a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/ACKNOWLEDGEMENTS.md" target="_blank" rel="noopener noreferrer">Acknowledgements ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/docs/history/LINEAGE.md" target="_blank" rel="noopener noreferrer">Lineage ↗</a></nav>
+    <nav class="sk-foot-col" aria-label="法律"><strong>法律</strong>
+      <a href="legal-notices-zh.html">法律声明与版权</a><a href="https://github.com/Horonomos-laps/Yana-AI/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License ↗</a>
+      <a href="https://github.com/Horonomos-laps/yana-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License ↗</a><a href="https://github.com/Horonomos-laps/Yana-AI" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://vutam.link/" target="_blank" rel="noopener noreferrer">vutam.link ↗</a></nav>
+  </div>
+  <div class="sk-foot-bottom">© 2026 Yana AI · Vũ Văn Tâm · 开源组件仍遵循其各自的许可证。</div>
+</footer>
+<script src="assets/yana-share.js" defer></script>
+<script src="assets/yana-orbit.js?v=12" defer></script>
+<section class="sk-legal" aria-labelledby="sk-legal-title">
+  <h2 id="sk-legal-title">本网站使用条款</h2>
+  <ul><li><b>版权与许可证。</b> Yana AI（CLI 与运行时）采用 Apache 2.0 许可证；Yana Studio 与本网站采用 GPL-3.0 许可证。本网站的内容与界面 © 2026 Yana。开源组件仍遵循其各自的许可证。</li><li><b>商标。</b> Yana 名称、标志与品牌识别不在源代码许可证范围内（参见 Apache 2.0 第 6 条；GPL-3.0 不授予商标使用权）。未经书面许可，不得以使人误认为你的产品就是 Yana 或获得 Yana 认可的方式使用它们。</li><li><b>示例说明。</b> 本网站上的界面、命令与审批框仅在浏览器中运行以作演示，不会在你的电脑上执行任何命令。</li><li><b>Apple 商标。</b> Apple、iMac、MacBook 与 macOS 是 Apple Inc. 在美国及其他国家注册的商标。iMac 与 MacBook Pro 机身框架取自 Apple Design Resources。Yana 与 Apple 无关联，也未获得 Apple 认可。</li><li><b>图片。</b> 设备屏幕上的壁纸是版权归 Apple Inc. 所有的 iMac 壁纸。</li><li><b>字体。</b> Nunito、Plus Jakarta Sans、Patrick Hand、Caveat 与 JetBrains Mono 来自 Google Fonts，遵循 SIL Open Font License。</li></ul>
+  <p class="sk-legal-links">阅读全文： <a href="legal-notices-zh.html">法律声明</a><a href="privacy-zh.html">隐私</a><a href="acknowledgements-zh.html">致谢</a></p>
+</section>
+
+
+  
+
+  <script src="assets/sakura-site.js"></script>
+  <script src="assets/site26.js"></script>
+<script src="assets/yana-cursors.js?v=6" defer></script>
+</body>
+</html>

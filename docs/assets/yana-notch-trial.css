@@ -1,4 +1,4 @@
-/* Trial look for home-notch-v3.html only, using the design tokens the user pasted:
+/* Trial look for home-notch.html only, using the design tokens the user pasted:
    Hanken Grotesk, 8-50px radii, soft shadows, 140-300ms motion. Content is unchanged. */
 :root {
   --t-text: #1d1d1f; --t-muted: #55555c; --t-surface: #ffffff; --t-page: #f5f5f7; --t-line: #e3e3e8;
